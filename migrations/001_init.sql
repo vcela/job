@@ -1,6 +1,6 @@
 -- Core: users, auth tokens, rate limits, blog, analytics events, settings.
 
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   email VARCHAR(190) NOT NULL,
   password_hash VARCHAR(255) NOT NULL,
@@ -16,7 +16,7 @@ CREATE TABLE users (
   KEY idx_users_created (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
 
-CREATE TABLE user_tokens (
+CREATE TABLE IF NOT EXISTS user_tokens (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   user_id INT UNSIGNED NOT NULL,
   purpose ENUM('verify','reset') NOT NULL,
@@ -29,7 +29,7 @@ CREATE TABLE user_tokens (
   CONSTRAINT fk_token_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
 
-CREATE TABLE consents (
+CREATE TABLE IF NOT EXISTS consents (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   user_id INT UNSIGNED NOT NULL,
   type VARCHAR(40) NOT NULL,
@@ -40,7 +40,7 @@ CREATE TABLE consents (
   CONSTRAINT fk_consent_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
 
-CREATE TABLE rate_limits (
+CREATE TABLE IF NOT EXISTS rate_limits (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   bucket VARCHAR(40) NOT NULL,
   key_hash CHAR(64) NOT NULL,
@@ -49,7 +49,7 @@ CREATE TABLE rate_limits (
   KEY idx_rl_exp (expires_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
 
-CREATE TABLE article_categories (
+CREATE TABLE IF NOT EXISTS article_categories (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   slug VARCHAR(80) NOT NULL,
   name_cs VARCHAR(80) NOT NULL,
@@ -58,7 +58,7 @@ CREATE TABLE article_categories (
   UNIQUE KEY uq_cat_slug (slug)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
 
-CREATE TABLE articles (
+CREATE TABLE IF NOT EXISTS articles (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   lang CHAR(2) NOT NULL DEFAULT 'cs',
   translation_of INT UNSIGNED NULL,
@@ -84,7 +84,7 @@ CREATE TABLE articles (
   CONSTRAINT fk_article_tr FOREIGN KEY (translation_of) REFERENCES articles(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
 
-CREATE TABLE article_tags (
+CREATE TABLE IF NOT EXISTS article_tags (
   article_id INT UNSIGNED NOT NULL,
   tag VARCHAR(60) NOT NULL,
   PRIMARY KEY (article_id, tag),
@@ -92,7 +92,7 @@ CREATE TABLE article_tags (
   CONSTRAINT fk_tag_article FOREIGN KEY (article_id) REFERENCES articles(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
 
-CREATE TABLE events (
+CREATE TABLE IF NOT EXISTS events (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   user_hash CHAR(32) NULL,
   type VARCHAR(64) NOT NULL,
@@ -103,13 +103,13 @@ CREATE TABLE events (
   KEY idx_events_time (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
 
-CREATE TABLE app_settings (
+CREATE TABLE IF NOT EXISTS app_settings (
   `key` VARCHAR(80) NOT NULL PRIMARY KEY,
   `value` TEXT NOT NULL,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
 
-INSERT INTO article_categories (slug, name_cs, name_en, sort) VALUES
+INSERT IGNORE INTO article_categories (slug, name_cs, name_en, sort) VALUES
  ('budoucnost-profesi', 'Budoucnost profesí', 'Future of jobs', 1),
  ('ai-a-prace', 'AI a práce', 'AI and work', 2),
  ('ikigai', 'Ikigai', 'Ikigai', 3),

@@ -1,0 +1,38 @@
+<?php $mail = '<a href="mailto:ondrej.huk@gmail.com">ondrej.huk@gmail.com</a>'; ?>
+<p class="legal-updated">Naposledy aktualizováno 16. 12. 2026</p>
+<h2>Kdo údaje zpracovává</h2>
+<p>Správcem osobních údajů je <strong>Ondřej „Andy“ Huk</strong>, podnikající fyzická osoba se sídlem v České republice, provozovatel webu czech-this.com a aplikace JOB na czech-this.com/job. Napsat mi můžeš kdykoli na <?= $mail ?>.</p>
+
+<h2>Jaké údaje a proč</h2>
+<ul>
+  <li><strong>Účet:</strong> e-mail, jméno (nepovinné) a heslo, které ukládám jen jako otisk (hash), takže ho nikdo nepřečte. K tomu datum registrace, posledního přihlášení a souhlasu s podmínkami.</li>
+  <li><strong>Obsah, který do aplikace zadáš:</strong> profil, dovednosti, odpovědi v dotaznících, sledované firmy a nabídky, podklady pro životopis. Slouží jen k tomu, aby ti aplikace mohla radit.</li>
+  <li><strong>Veřejný profil:</strong> jen pokud ho sám zapneš. Pak je vidět to, co do něj vybereš (text, fotky, videa). Kdykoli ho můžeš skrýt.</li>
+  <li><strong>Produktová analytika:</strong> jaké funkce se používají (třeba „vyplněn dotazník“), bez e-mailu, jména a IP adresy. Ukládá se pod pseudonymem, ze kterého tě nejde přímo poznat.</li>
+  <li><strong>Bezpečnost:</strong> počty pokusů o přihlášení a registraci, aby se nedala hesla hádat. Ukládají se jen jako otisk a mažou se nejpozději do 24 hodin.</li>
+</ul>
+
+<h2>Na základě čeho</h2>
+<ul>
+  <li>Účet a funkce aplikace: plnění smlouvy, tedy podmínek užívání, které při registraci přijímáš (čl. 6 odst. 1 písm. b GDPR).</li>
+  <li>Bezpečnost, ochrana proti zneužití a anonymní statistiky: můj oprávněný zájem provozovat službu bezpečně a vědět, co se na ní používá (čl. 6 odst. 1 písm. f GDPR).</li>
+  <li>Veřejný profil a upozornění (notifikace): tvůj souhlas, který můžeš kdykoli vypnout (čl. 6 odst. 1 písm. a GDPR).</li>
+</ul>
+
+<h2>AI funkce (OpenAI)</h2>
+<p>Některé funkce, třeba návrh kariérních cest nebo odhad vlivu AI na profesi, využívají službu OpenAI. Spustí se jen tehdy, když je sám použiješ. OpenAI pošlu jen text potřebný pro danou odpověď (například popis dovedností), nikdy e-mail ani jméno. OpenAI sídlí v USA; předání probíhá na základě rámce EU–USA pro ochranu údajů a standardních smluvních doložek a data poslaná přes API OpenAI podle svých podmínek nepoužívá k trénování modelů. Odpovědi AI jsou jen orientační.</p>
+
+<h2>Jak dlouho údaje mám</h2>
+<p>Údaje účtu a obsah, který zadáš, držím, dokud účet používáš. Když účet zrušíš, smažu je do 30 dnů; v zálohách mohou vydržet nejdéle dalších 30 dnů. Odkazy pro ověření e-mailu a obnovu hesla platí jen krátce a po použití propadnou.</p>
+
+<h2>Komu se dostanou</h2>
+<p>Aplikace i e-mail běží na <strong>hostingu Webglobe</strong> (český poskytovatel), který data ukládá v EU jako zpracovatel. Pro AI funkce je zpracovatelem OpenAI (viz výše). Nikomu dalšímu údaje nepředávám ani je neprodávám a nepoužívám je k reklamě.</p>
+
+<h2>Cookies</h2>
+<p>Aplikace používá jedinou <strong>nezbytnou cookie</strong> (<code>job_sid</code>). Vznikne až ve chvíli, kdy otevřeš formulář nebo se přihlásíš, drží přihlášení a chrání formuláře proti podvržení. Po zavření prohlížeče nebo odhlášení zaniká. Reklamní ani sledovací cookies tu nejsou, proto aplikace nemá cookies lištu.</p>
+
+<h2>Měření návštěvnosti</h2>
+<p>Návštěvnost měřím vlastním nástrojem přímo na svém serveru, bez cookies a bez služeb třetích stran. Ukládá se, kterou stránku sis prohlédl(a), odkud jsi přišel(a) (třeba vyhledávač nebo odkaz), typ zařízení, prohlížeč a systém, jazyk prohlížeče, země a jak dlouho byla stránka na obrazovce. IP adresu neukládám: zemi z ní zjistím v okamžiku návštěvy a pak ji zahodím. Návštěvníka poznám jen v rámci jednoho dne, podle otisku, který se každý den mění, takže tvé návštěvy z různých dnů nejde propojit. Podrobné záznamy mažu po 13 měsících, dál zůstávají jen denní součty. Údaje nikomu nepředávám.</p>
+
+<h2>Tvoje práva</h2>
+<p>Máš právo na přístup ke svým údajům, jejich opravu nebo výmaz, omezení zpracování, vznesení námitky i na přenositelnost a souhlas můžeš kdykoli odvolat. Stačí napsat na <?= $mail ?>. Pokud bys měl(a) pocit, že s údaji nakládám špatně, můžeš se obrátit na <a href="https://uoou.gov.cz" rel="noopener">Úřad pro ochranu osobních údajů</a>.</p>

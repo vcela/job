@@ -21,8 +21,16 @@ final class Setup extends Controller
         if ($token === '' || !hash_equals($token, $given)) {
             throw new HttpException(404);
         }
-        $ran = Migrator::run();
-        if (Db::value("SELECT id FROM users WHERE role = 'admin' LIMIT 1")) {
+        // The page is behind the setup token, so the database error may be shown to help the install.
+        try {
+            $ran = Migrator::run();
+            $hasAdmin = (bool) Db::value("SELECT id FROM users WHERE role = 'admin' LIMIT 1");
+        } catch (\Throwable $e) {
+            error_log((string) $e);
+            $this->view('pages/admin/setup', ['meta' => ['title' => 'Instalace', 'robots' => 'noindex'], 'ran' => [], 'error' => 'Databáze hlásí chybu: ' . $e->getMessage(), 'token' => $given, 'dbFailed' => true], 'admin-bare');
+            return;
+        }
+        if ($hasAdmin) {
             throw new HttpException(404);
         }
         $error = '';
