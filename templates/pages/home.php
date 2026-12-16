@@ -1,0 +1,102 @@
+<?php
+use App\Core\Lang;
+
+$faq = [];
+for ($i = 1; $i <= 4; $i++) {
+    $faq[] = ['q' => t("home.q$i"), 'a' => t("home.a$i")];
+}
+?>
+<script type="application/ld+json" nonce="<?= e(App\Core\Security::nonce()) ?>"><?= json_encode([
+    '@context' => 'https://schema.org',
+    '@graph' => [
+        [
+            '@type' => 'WebApplication',
+            'name' => 'JOB',
+            'url' => abs_url('/'),
+            'applicationCategory' => 'BusinessApplication',
+            'operatingSystem' => 'Web',
+            'inLanguage' => Lang::current(),
+            'description' => t('home.meta_description'),
+            'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'CZK'],
+            'publisher' => ['@type' => 'Organization', 'name' => 'Czech Th!s', 'url' => 'https://czech-this.com/'],
+        ],
+        [
+            '@type' => 'FAQPage',
+            'mainEntity' => array_map(static fn($f) => ['@type' => 'Question', 'name' => $f['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']]], $faq),
+        ],
+    ],
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
+
+<section class="hero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__text">
+    <p class="eyebrow eyebrow--pill"><span class="eyebrow__dot" aria-hidden="true"></span><?= e(mb_strtoupper(t('home.eyebrow'))) ?></p>
+    <h1 class="hero__title"><?= e(t('home.h1_a')) ?> <em><?= e(t('home.h1_em')) ?></em> <?= e(t('home.h1_b')) ?></h1>
+    <p class="hero__lede"><?= e(t('home.lede')) ?></p>
+    <div class="hero__actions">
+      <a class="btn btn--accent" href="<?= e(url('/registrace')) ?>"><?= e(t('home.cta_primary')) ?></a>
+      <a class="btn btn--ghost" href="#radar"><?= icon('radar', 'btn__icon') ?><?= e(t('home.cta_secondary')) ?></a>
+    </div>
+    <p class="hero__trust"><span class="dot dot--ok" aria-hidden="true"></span><?= e(t('home.trust')) ?></p>
+  </div>
+  <div class="hero__visual reveal">
+    <p class="eyebrow">[ <?= e(mb_strtoupper(t('home.ikigai_eyebrow'))) ?> ]</p>
+    <?= component('ikigai-diagram') ?>
+  </div>
+</section>
+
+<section class="section" id="funkce" aria-labelledby="funkce-h">
+  <?= component('section-head', ['eyebrow' => t('home.features_eyebrow'), 'title' => t('home.features_h2'), 'id' => 'funkce-h', 'icon' => 'cesty']) ?>
+  <div class="grid grid--3">
+    <?php foreach ([['profil-verejny', 1], ['cesty', 2], ['radar', 3], ['firmy', 4], ['simulator', 5], ['tracker', 6]] as [$ic, $n]): ?>
+      <?= component('feature-card', ['icon' => $ic, 'title' => t("home.f{$n}_t"), 'text' => t("home.f{$n}_d")]) ?>
+    <?php endforeach; ?>
+  </div>
+</section>
+
+<section class="section" id="radar" aria-labelledby="kroky-h">
+  <?= component('section-head', ['eyebrow' => t('home.steps_eyebrow'), 'title' => t('home.steps_h2'), 'id' => 'kroky-h', 'icon' => 'simulator']) ?>
+  <ol class="grid grid--4 steps">
+    <?php foreach ([['ikigai', 1], ['cesty', 2], ['simulator', 3], ['cv', 4]] as [$ic, $n]): ?>
+      <li><?= component('feature-card', ['icon' => $ic, 'step' => sprintf('%02d', $n), 'title' => t("home.s{$n}_t"), 'text' => t("home.s{$n}_d")]) ?></li>
+    <?php endforeach; ?>
+  </ol>
+</section>
+
+<section class="section split" id="profil" aria-labelledby="profil-h">
+  <div class="split__text">
+    <?= component('section-head', ['eyebrow' => t('home.profile_eyebrow'), 'title' => t('home.profile_h2'), 'id' => 'profil-h', 'icon' => 'profil-verejny', 'lede' => t('home.profile_p')]) ?>
+    <a class="btn btn--primary" href="<?= e(url('/registrace')) ?>"><?= e(t('home.cta_button')) ?></a>
+  </div>
+  <div class="split__card card-dark" aria-hidden="true">
+    <div class="card-dark__avatar"><?= icon('profil-verejny', 'card-dark__icon') ?></div>
+    <?php $cs = Lang::current() === 'cs'; ?>
+    <p class="card-dark__name"><?= $cs ? 'Ukázka profilu' : 'Sample profile' ?></p>
+    <p class="card-dark__role"><?= $cs ? 'Web developer → foto a drony' : 'Web developer → photo and drones' ?></p>
+    <ul class="card-dark__tags"><?php foreach ($cs ? ['Letecké foto', 'Moto video', 'Produktové foto'] : ['Aerial photo', 'Moto video', 'Product photo'] as $tag): ?><li><?= e($tag) ?></li><?php endforeach; ?></ul>
+  </div>
+</section>
+
+<section class="section" id="blog" aria-labelledby="blog-h">
+  <?= component('section-head', ['eyebrow' => t('home.blog_eyebrow'), 'title' => t('home.blog_h2'), 'id' => 'blog-h', 'icon' => 'blog', 'link' => ['href' => url('/blog'), 'label' => t('home.blog_all')]]) ?>
+  <?php if ($articles): ?>
+    <div class="grid grid--3">
+      <?php foreach ($articles as $a): ?><?= component('article-card', ['article' => $a]) ?><?php endforeach; ?>
+    </div>
+  <?php else: ?>
+    <p class="empty"><?= e(t('home.blog_empty')) ?></p>
+  <?php endif; ?>
+</section>
+
+<section class="section section--narrow" id="faq" aria-labelledby="faq-h">
+  <?= component('section-head', ['eyebrow' => t('home.faq_eyebrow'), 'title' => t('home.faq_h2'), 'id' => 'faq-h', 'icon' => 'contact']) ?>
+  <?= component('faq', ['items' => $faq]) ?>
+</section>
+
+<section class="section">
+  <div class="cta-panel">
+    <p class="eyebrow eyebrow--on-accent">[ <?= e(mb_strtoupper(t('home.cta_eyebrow'))) ?> ]</p>
+    <h2 class="cta-panel__title"><?= e(t('home.cta_h2')) ?></h2>
+    <a class="btn btn--primary" href="<?= e(url('/registrace')) ?>"><?= e(t('home.cta_button')) ?></a>
+  </div>
+</section>

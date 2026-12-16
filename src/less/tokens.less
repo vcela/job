@@ -1,0 +1,71 @@
+// Design tokens – single source of truth (values from the Czech Th!s design system).
+
+@bp-sm: 600px;
+@bp-md: 960px;
+@bp-lg: 1280px;
+
+@font-display: 'Montserrat Alternates', system-ui, -apple-system, 'Segoe UI', sans-serif;
+@font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+:root {
+  --bg: #e7eaef;
+  --nl: #fff;
+  --nd: #c6cbd4;
+  --ink: #23262c;
+  --ink-b: #2b2f36;
+  --text: #3a3e46;
+  --muted: #595e67;
+  --faint: #646973;
+  --accent: #ffb800;
+  --accent-ink: #23262c;
+  --accent-deep: #d19700;
+  --accent-strong: #a87800;
+  --accent-text: #664a00;
+  --accent-soft: #fff1c7;
+  --dark: #23262c;
+  --dark-2: #2f333b;
+  --on-dark: #eff2f6;
+  --on-dark-muted: #b7bcc6;
+  --success: #2f8f63;
+  --error: #b3261e;
+  --line: #d2d6de;
+
+  --font-display: @font-display;
+  --font-mono: @font-mono;
+
+  --size-h1: clamp(34px, 4.2vw, 58px);
+  --size-h2: clamp(26px, 3.2vw, 44px);
+  --size-h3: clamp(19px, 1.8vw, 22px);
+  --size-lede: clamp(16px, 1.3vw, 18px);
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 72px;
+  --section-y: clamp(48px, 7vw, 96px);
+  --gutter: clamp(18px, 4vw, 56px);
+  --max-w: 1240px;
+  --grid-gap: clamp(16px, 2vw, 24px);
+
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 30px;
+  --r-pill: 999px;
+
+  --out-sm: -4px -4px 10px var(--nl), 4px 4px 10px var(--nd);
+  --out: -7px -7px 16px var(--nl), 7px 7px 16px var(--nd);
+  --out-lg: -12px -12px 28px var(--nl), 12px 12px 28px var(--nd);
+  --inset-sm: inset 2px 2px 5px var(--nd), inset -2px -2px 5px var(--nl);
+  --inset: inset 3px 3px 7px var(--nd), inset -3px -3px 7px var(--nl);
+  --drop-dark: 0 12px 26px -8px rgba(35, 38, 44, .5);
+  --drop-accent: 0 12px 24px -10px rgba(209, 151, 0, .7);
+
+  --ease: cubic-bezier(.22, .7, .3, 1);
+  --ease-pop: cubic-bezier(.34, 1.4, .5, 1);
+  --dur: .2s;
+}

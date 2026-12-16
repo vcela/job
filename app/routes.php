@@ -1,0 +1,38 @@
+<?php
+declare(strict_types=1);
+
+// [methods, path, 'Controller@method', options]
+return [
+    ['GET', '/', 'Home@index'],
+    ['GET', '/blog', 'Blog@index'],
+    ['GET', '/blog/feed.xml', 'Blog@feed'],
+    ['GET', '/blog/kategorie/{slug}', 'Blog@category'],
+    ['GET', '/blog/{slug}', 'Blog@show'],
+
+    ['GET|POST', '/registrace', 'Account@register'],
+    ['GET|POST', '/prihlaseni', 'Account@login'],
+    ['POST', '/odhlaseni', 'Account@logout'],
+    ['GET', '/overeni/{token}', 'Account@verify'],
+    ['GET|POST', '/zapomenute-heslo', 'Account@forgot'],
+    ['GET|POST', '/nove-heslo/{token}', 'Account@reset'],
+
+    ['GET', '/app', 'Dashboard@index', ['auth' => 'user']],
+
+    ['GET', '/podminky', 'Pages@terms'],
+    ['GET', '/soukromi', 'Pages@privacy'],
+    ['GET', '/sitemap.xml', 'Seo@sitemap'],
+    ['GET', '/llms.txt', 'Seo@llms'],
+
+    ['GET|POST', '/admin/prihlaseni', 'Account@adminLogin'],
+    ['GET|POST', '/admin/setup', 'Admin\\Setup@index'],
+    ['GET', '/admin', 'Admin\\Overview@index', ['auth' => 'admin']],
+    ['GET', '/admin/navstevnost', 'Admin\\Traffic@index', ['auth' => 'admin']],
+    ['GET', '/admin/uzivatele', 'Admin\\Users@index', ['auth' => 'admin']],
+    ['GET', '/admin/analytika', 'Admin\\Analytics@index', ['auth' => 'admin']],
+    ['GET', '/admin/clanky', 'Admin\\Articles@index', ['auth' => 'admin']],
+    ['GET|POST', '/admin/clanky/novy', 'Admin\\Articles@create', ['auth' => 'admin']],
+    ['POST', '/admin/obrazek', 'Admin\\Articles@upload', ['auth' => 'admin']],
+    ['GET|POST', '/admin/clanky/{id}', 'Admin\\Articles@edit', ['auth' => 'admin']],
+    ['POST', '/admin/clanky/{id}/smazat', 'Admin\\Articles@delete', ['auth' => 'admin']],
+    ['GET|POST', '/admin/databaze', 'Admin\\Database@index', ['auth' => 'admin']],
+];

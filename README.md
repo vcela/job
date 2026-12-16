@@ -1,0 +1,52 @@
+# JOB · kariérní navigátor (czech-this.com/job)
+
+Veřejná webová aplikace, která pomáhá najít práci se smyslem i budoucností: profil, ikigai, AI radar profesí, kariérní cesty, hlídání nabídek v ČR a šesti zemích Evropy, tracker a CV. Plán a rozsah jsou v [PLAN.md](PLAN.md), mapa obrazovek ve [wireframes/README.md](wireframes/README.md).
+
+## Stav
+
+Fáze F2 (MVP) – hotový základ:
+- landing page (CZ/EN) s 6 posledními články,
+- blog: výpis s kategoriemi a stránkováním, detail s obsahem a sdílením, RSS, sitemap, llms.txt,
+- účty: registrace, přihlášení, ověření e-mailu, obnova hesla,
+- administrace: přehled, uživatelé, pseudonymní produktová analytika, správa článků s blokovým editorem a nahráváním obrázků (WebP), migrace databáze,
+- PWA základ: manifest, service worker (push handler připravený, odběr notifikací zatím ne).
+
+Statistiky návštěvnosti v administraci mají vyhrazené místo pro Andyho modul „Statistiky návštěvnosti“.
+
+## Stack
+
+- PHP 8.3 bez frameworku (vlastní router, PDO, šablony), MariaDB (utf8mb4)
+- LESS s BEM → minifikované CSS, vanilla JS (ES moduly → jeden bundle přes esbuild)
+- Build jen lokálně (Node 18+), na server jde hotové `assets/`
+- Fonty lokálně (Montserrat Alternates, IBM Plex Mono, WOFF2), ikony jako SVG sprite
+
+## Struktura
+
+```
+index.php              front controller
+.htaccess              přepis URL, zákaz privátních složek, cache
+app/                   jádro (Core/), kontrolery, repozitáře, routes.php
+components/<název>/    komponenty: <název>.php + .less + .js
+templates/             layouty, stránky, feedy
+lang/                  překlady cs/en
+migrations/            SQL migrace (spouští Admin → Databáze nebo tools/migrate.php)
+src/less, src/js       zdroje stylů a skriptů
+src/icons              origami ikony (zdroj spritu)
+assets/                sestavené CSS/JS, fonty, ikony, obrázky
+uploads/               nahrané obrázky (bez spouštění skriptů)
+storage/               logy a cache
+tools/                 CLI nástroje, dev router, testovací skript serveru
+```
+
+## Lokální spuštění
+
+```bash
+npm install
+npm run build                 # nebo npm run watch
+cp config.example.php config.php   # vyplnit DB, env = development, base_url = http://localhost:8000
+php tools/migrate.php
+php tools/create-admin.php you@example.com "Jméno"
+cd .. && php -S localhost:8000 job/tools/dev-router.php
+```
+
+Aplikace pak běží na http://localhost:8000/job/, administrace na /job/admin. V režimu `development` se e-maily nezasílají, ale zapisují do `storage/logs/mail.log`.

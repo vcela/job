@@ -1,0 +1,20 @@
+@import (reference) '../../src/less/tokens.less';
+
+.admin-nav {
+  display: flex; flex-direction: column; gap: var(--sp-5); padding: var(--sp-5) var(--sp-4);
+  box-shadow: 6px 0 20px -14px var(--nd);
+  @media (min-width: @bp-md) { position: sticky; top: 0; height: 100vh; }
+  &__brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 20px; font-weight: 800; text-decoration: none;
+    small { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--muted); } }
+  &__mark { width: 32px; height: 32px; }
+  &__list { display: grid; gap: 4px;
+    @media (max-width: (@bp-md - 1)) { display: flex; overflow-x: auto; } }
+  &__link { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border-radius: var(--r-md); color: var(--text); font-weight: 600; text-decoration: none; white-space: nowrap;
+    &:hover { color: var(--ink); box-shadow: var(--out-sm); }
+    &[aria-current='page'] { color: var(--ink); box-shadow: var(--inset); } }
+  &__icon { width: 24px; height: 24px; }
+  &__foot { display: grid; gap: var(--sp-2); margin-top: auto;
+    @media (max-width: (@bp-md - 1)) { display: flex; flex-wrap: wrap; align-items: center; } }
+  &__site { font-size: 14px; }
+  &__user { font-family: var(--font-mono); font-size: 11px; word-break: break-all; }
+}

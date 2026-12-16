@@ -1,0 +1,33 @@
+# Secrets and local config
+config.php
+.env
+*.pem
+*.key
+
+# Dependencies and build tooling
+node_modules/
+vendor/
+
+# Runtime data
+storage/logs/*
+storage/cache/*
+!storage/logs/.gitkeep
+!storage/cache/.gitkeep
+uploads/*
+!uploads/.htaccess
+!uploads/.gitkeep
+
+# Database dumps and backups
+*.sql.gz
+*.dump
+backup/
+backups/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.log

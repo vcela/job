@@ -1,0 +1,32 @@
+# JOB – front controller for czech-this.com/job
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /job/
+
+    # Private files never reachable over HTTP
+    RewriteRule ^(config\.php|config\.example\.php|composer\.(json|lock)|package(-lock)?\.json|README\.md|DEPLOY\.md|\.git.*)$ - [R=404,L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|woff2|svg|webp|avif|png|jpg|ico)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+        Header set X-Content-Type-Options "nosniff"
+    </FilesMatch>
+    <Files "sw.js">
+        Header set Cache-Control "no-cache"
+        Header set Service-Worker-Allowed "/job/"
+    </Files>
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/xml text/plain application/manifest+json
+</IfModule>
+
+AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest

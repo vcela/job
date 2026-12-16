@@ -1,0 +1,11 @@
+@import (reference) '../../src/less/tokens.less';
+
+.site-footer {
+  margin-top: var(--section-y); border-top: 1px solid var(--line);
+  &__inner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4) var(--sp-6); max-width: calc(var(--max-w) + 2 * var(--gutter)); margin: 0 auto; padding: var(--sp-6) var(--gutter); }
+  &__brand { display: flex; align-items: center; gap: var(--sp-3); margin-right: auto; }
+  &__mark { width: 30px; height: 30px; }
+  &__note, &__copy { font-family: var(--font-mono); font-size: 12px; }
+  &__links { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4);
+    a { display: inline-block; padding: 8px 0; color: var(--text); font-size: 14px; } }
+}

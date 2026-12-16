@@ -1,0 +1,17 @@
+{
+  "name": "JOB · kariérní navigátor",
+  "short_name": "JOB",
+  "description": "Najdi práci, která má smysl i budoucnost.",
+  "lang": "cs",
+  "start_url": "/job/app?source=pwa",
+  "scope": "/job/",
+  "display": "standalone",
+  "background_color": "#e7eaef",
+  "theme_color": "#e7eaef",
+  "icons": [
+    { "src": "/job/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/job/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/job/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/job/assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

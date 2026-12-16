@@ -1,0 +1,15 @@
+.block-editor {
+  display: grid; gap: var(--sp-3);
+  &__list { display: grid; gap: var(--sp-3); }
+  &__block { display: grid; gap: var(--sp-2); padding: var(--sp-3); border-radius: var(--r-md); box-shadow: var(--out-sm);
+    &--h2 .block-editor__text, &--h3 .block-editor__text { font-weight: 800; font-size: 19px; }
+    &--quote, &--callout { border-left: 4px solid var(--accent); } }
+  &__tools { display: flex; gap: var(--sp-2); align-items: center; }
+  &__type { min-height: 36px; padding: 0 10px; border: 0; border-radius: var(--r-sm); background: var(--bg); box-shadow: var(--inset-sm); font-size: 13px; font-weight: 600; margin-right: auto; }
+  &__btn { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-sm); box-shadow: var(--out-sm); font-weight: 700;
+    &:disabled { opacity: .35; cursor: default; } }
+  &__body { display: grid; gap: var(--sp-2); }
+  &__preview { max-height: 220px; width: auto; border-radius: var(--r-sm); }
+  &__add { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  &__add-label { font-family: var(--font-mono); font-size: 12px; }
+}

@@ -1,0 +1,80 @@
+# Nasazení a provoz – JOB (Webglobe, czech-this.com/job)
+
+## Příkazy
+
+| Účel | Příkaz |
+|---|---|
+| Instalace nástrojů pro build | `npm install` |
+| Build (CSS, JS, ikony) | `npm run build` |
+| Vývoj se sledováním změn | `npm run watch` |
+| Lokální migrace DB | `php tools/migrate.php` |
+| Lokální admin | `php tools/create-admin.php email "Jméno"` |
+| Lokální server | ze složky nad `job/`: `php -S localhost:8000 job/tools/dev-router.php` |
+
+Composer zatím není potřeba (žádné PHP závislosti). Až přibude (PDF, web push), spustí se lokálně a složka `vendor/` se nahraje přes FTP.
+
+## 0. Ověření serveru (jednorázově, před prvním nasazením)
+
+1. V `tools/env-check.php` nastav `const KEY` na náhodný řetězec.
+2. Nahraj soubor přes FTP jako `/job/env-check.php` (mimo složku `tools/`, ta je pro web zamčená).
+3. Otevři `https://czech-this.com/job/env-check.php?key=…` a výsledek pošli Claudovi.
+4. **Soubor hned smaž ze serveru.**
+
+## 1. Co se nahrává na FTP do `/job/`
+
+Nahrát:
+- `index.php`, `.htaccess`, `sw.js`, `manifest.webmanifest`
+- `app/`, `components/` (stačí `.php`), `templates/`, `lang/`, `migrations/`
+- `assets/` (po `npm run build`)
+- `storage/` a `uploads/` jen se soubory `.htaccess` / `.gitkeep` (obsah na serveru nepřepisovat)
+- `tools/.htaccess` (složka zamčená; CLI skripty na serveru nejsou potřeba)
+- `config.php` – jen při prvním nasazení nebo změně, nikdy ne do Gitu
+
+Nenahrávat: `node_modules/`, `src/`, `build.mjs`, `package*.json`, `.git/`, `README.md`, `DEPLOY.md`, `PLAN.md`, `wireframes/`, `tools/*.php`.
+
+Složky `storage/logs`, `storage/cache` a `uploads/` musí být zapisovatelné pro PHP.
+
+## 2. Konfigurace (`config.php`)
+
+Vytvoř z `config.example.php`. Klíče (jen názvy, hodnoty patří jen na server):
+- `env` = `production`, `base_url` = `https://czech-this.com`, `base_path` = `/job`
+- `db.host`, `db.name`, `db.user`, `db.pass` – MariaDB z administrace Webglobe
+- `mail.from`, `mail.from_name` – odesílatel; doména musí mít SPF/DKIM
+- `security.app_key` – 64 hex znaků (`php -r "echo bin2hex(random_bytes(32));"`), slouží k pseudonymizaci analytiky; **po spuštění neměnit**
+- `security.hsts` – `true` až po ověření, že HTTPS funguje
+- `setup_token` – náhodný řetězec jen pro první instalaci, potom vymazat
+- `openai.api_key`, `vapid.*` – zatím nevyužité (další fáze)
+
+## 3. Databáze a první spuštění (bez SSH)
+
+1. V administraci Webglobe vytvoř databázi (utf8mb4, kolace `utf8mb4_czech_ci`).
+2. Do `config.php` vyplň přístup a `setup_token`.
+3. Otevři `https://czech-this.com/job/admin/setup?token=…` → proběhnou migrace a vytvoříš prvního administrátora.
+4. Vymaž `setup_token` v `config.php` (prázdný = instalace vypnutá).
+5. Další migrace po aktualizaci kódu: **Admin → Databáze → Provést migrace**.
+
+## 4. Hlavní web czech-this.com
+
+- Do `robots.txt` hlavního webu přidat řádek `Sitemap: https://czech-this.com/job/sitemap.xml`.
+- Ověřit, že `.htaccess` hlavního webu nepřepisuje požadavky do `/job/` (podsložka má vlastní `.htaccess`).
+- `llms.txt` JOBu je na `/job/llms.txt`; odkaz na něj lze přidat do `llms.txt` hlavního webu.
+
+## 5. Bezpečnost
+
+- Hlavičky (CSP s nonce, nosniff, Referrer-Policy, Permissions-Policy, frame-ancestors, COOP) nastavuje centrálně `app/Core/Security.php` pro všechny stránky včetně adminu a chyb.
+- Hesla: Argon2id. Přihlášení, registrace a obnova hesla mají limity pokusů (tabulka `rate_limits`).
+- Administrace má `noindex` a není v sitemap.
+- Nahrané obrázky se převádí do WebP (metadata se zahodí), ve `uploads/` se nespouští skripty.
+
+## 6. Cron
+
+Zatím žádný. Další fáze (stahování nabídek, notifikace, úklid) přidají `tools/cron.php` – interval nastavíme v administraci Webglobe.
+
+## 7. Zálohy
+
+- Databáze: denní záloha z administrace Webglobe; před každou migrací ruční export.
+- Soubory: `uploads/` a `config.php` (config uložit mimo Git, např. ve správci hesel).
+
+## 8. Logy
+
+PHP chyby: `storage/logs/php-error.log` (pro web zamčeno). V `development` se e-maily zapisují do `storage/logs/mail.log`.

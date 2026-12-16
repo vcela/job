@@ -1,0 +1,6 @@
+.pagination {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--sp-3); margin-top: var(--sp-7);
+  &__list { display: flex; gap: var(--sp-2); }
+  &__page, &__step { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: var(--r-md); box-shadow: var(--out-sm); color: var(--ink); font-weight: 700; text-decoration: none;
+    &[aria-current='page'] { box-shadow: var(--inset); color: var(--accent-text); } }
+}
