@@ -1,7 +1,7 @@
 <?php $mail = '<a href="mailto:ondrej.huk@gmail.com">ondrej.huk@gmail.com</a>'; ?>
 <p class="legal-updated">Last updated 16 December 2026</p>
 <h2>Who processes your data</h2>
-<p>The controller is <strong>Ondřej “Andy” Huk</strong>, a self-employed person based in the Czech Republic, who runs czech-this.com and the JOB app at czech-this.com/job. You can reach me any time at <?= $mail ?>.</p>
+<p>The controller is <strong>Ondřej “Andy” Huk</strong>, a self-employed person, company ID (IČO) 88259081, registered at Bendova 28, 301 00 Plzeň, Czech Republic, who runs czech-this.com and the JOB app at czech-this.com/job. You can reach me any time at <?= $mail ?>.</p>
 
 <h2>What data and why</h2>
 <ul>

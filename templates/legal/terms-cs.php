@@ -1,7 +1,7 @@
 <?php $mail = '<a href="mailto:ondrej.huk@gmail.com">ondrej.huk@gmail.com</a>'; ?>
 <p class="legal-updated">Naposledy aktualizováno 16. 12. 2026</p>
 <h2>O službě</h2>
-<p>JOB je webová aplikace na czech-this.com/job, která pomáhá najít práci se smyslem i budoucností: profil a ikigai dotazník, kariérní cesty, odhad vlivu AI na profese, hlídání nabídek, sledování firem, přehled přihlášek a životopis. Provozuje ji <strong>Ondřej „Andy“ Huk</strong>, podnikající fyzická osoba se sídlem v České republice, kontakt <?= $mail ?>.</p>
+<p>JOB je webová aplikace na czech-this.com/job, která pomáhá najít práci se smyslem i budoucností: profil a ikigai dotazník, kariérní cesty, odhad vlivu AI na profese, hlídání nabídek, sledování firem, přehled přihlášek a životopis. Provozuje ji <strong>Ondřej „Andy“ Huk</strong>, podnikající fyzická osoba, IČO 88259081, se sídlem Bendova 28, 301 00 Plzeň, kontakt <?= $mail ?>.</p>
 
 <h2>Cena</h2>
 <p>Používání je zdarma. Pokud někdy přibudou placené funkce, dozvíš se to předem a za nic, co sám nezapneš, platit nebudeš.</p>

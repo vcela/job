@@ -1,7 +1,7 @@
 <?php $mail = '<a href="mailto:ondrej.huk@gmail.com">ondrej.huk@gmail.com</a>'; ?>
 <p class="legal-updated">Naposledy aktualizováno 16. 12. 2026</p>
 <h2>Kdo údaje zpracovává</h2>
-<p>Správcem osobních údajů je <strong>Ondřej „Andy“ Huk</strong>, podnikající fyzická osoba se sídlem v České republice, provozovatel webu czech-this.com a aplikace JOB na czech-this.com/job. Napsat mi můžeš kdykoli na <?= $mail ?>.</p>
+<p>Správcem osobních údajů je <strong>Ondřej „Andy“ Huk</strong>, podnikající fyzická osoba, IČO 88259081, se sídlem Bendova 28, 301 00 Plzeň, provozovatel webu czech-this.com a aplikace JOB na czech-this.com/job. Napsat mi můžeš kdykoli na <?= $mail ?>.</p>
 
 <h2>Jaké údaje a proč</h2>
 <ul>

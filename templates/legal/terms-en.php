@@ -1,7 +1,7 @@
 <?php $mail = '<a href="mailto:ondrej.huk@gmail.com">ondrej.huk@gmail.com</a>'; ?>
 <p class="legal-updated">Last updated 16 December 2026</p>
 <h2>About the service</h2>
-<p>JOB is a web app at czech-this.com/job that helps you find meaningful work with a future: profile and ikigai questionnaire, career paths, estimates of how AI affects jobs, job alerts, company watchlist, application tracker and CV. It is run by <strong>Ondřej “Andy” Huk</strong>, a self-employed person based in the Czech Republic, contact <?= $mail ?>.</p>
+<p>JOB is a web app at czech-this.com/job that helps you find meaningful work with a future: profile and ikigai questionnaire, career paths, estimates of how AI affects jobs, job alerts, company watchlist, application tracker and CV. It is run by <strong>Ondřej “Andy” Huk</strong>, a self-employed person, company ID (IČO) 88259081, registered at Bendova 28, 301 00 Plzeň, Czech Republic, contact <?= $mail ?>.</p>
 
 <h2>Price</h2>
 <p>Using JOB is free. If paid features are ever added, you will be told in advance and will never pay for anything you did not switch on yourself.</p>
