@@ -2,7 +2,7 @@
 
 .admin {
   display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh;
-  @media (max-width: (@bp-md - 1)) { grid-template-columns: 1fr; }
+  @media (max-width: (@bp-md - 1)) { grid-template-columns: minmax(0, 1fr); }
   &__main { display: grid; align-content: start; gap: var(--sp-5); padding: var(--sp-6) clamp(18px, 3vw, 44px) var(--sp-8); }
 }
 .admin-head {

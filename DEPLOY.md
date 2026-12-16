@@ -16,9 +16,11 @@ Composer zatím není potřeba (žádné PHP závislosti). Až přibude (PDF, we
 ## 0. Ověření serveru (jednorázově, před prvním nasazením)
 
 1. V `tools/env-check.php` nastav `const KEY` na náhodný řetězec.
-2. Nahraj soubor přes FTP jako `/job/env-check.php` (mimo složku `tools/`, ta je pro web zamčená).
+2. Nahraj soubor přes FTP jako `/public/job/env-check.php` (mimo složku `tools/`, ta je pro web zamčená). Bez správného klíče skript schválně vrací 404.
 3. Otevři `https://czech-this.com/job/env-check.php?key=…` a výsledek pošli Claudovi.
 4. **Soubor hned smaž ze serveru.**
+
+Ověřeno 16. 12. 2026: PHP 8.5 (FPM), všechna potřebná rozšíření včetně intl a gmp, HTTPS. Na FTP je aplikace ve složce `/public/job`.
 
 ## 1. Co se nahrává na FTP do `/job/`
 
@@ -65,6 +67,16 @@ Vytvoř z `config.example.php`. Klíče (jen názvy, hodnoty patří jen na serv
 - Hesla: Argon2id. Přihlášení, registrace a obnova hesla mají limity pokusů (tabulka `rate_limits`).
 - Administrace má `noindex` a není v sitemap.
 - Nahrané obrázky se převádí do WebP (metadata se zahodí), ve `uploads/` se nespouští skripty.
+
+## Statistiky návštěvnosti
+
+- Měří `assets/js/navstevy.min.js` (načítá se jen ve veřejném a uživatelském layoutu) → `POST /job/navsteva` → `app/Stats/Stats.php`. Bez cookies, bez IP adres, návštěvník je otisk s denně měněnou solí.
+- Roboti nespouštějí JS: známé crawlery zapisuje server (`App::run` → `Stats::logCrawler`) a dostávají stejné HTML jako lidé.
+- Počítají se jen známé adresy (`app/Stats/Pages.php`: statické stránky, kategorie a publikované články). Novou veřejnou stránku je potřeba přidat i tam.
+- Tabulky `stats_*` (migrace `002_stats.sql`). Podrobnosti se mažou po 400 dnech, denní součty (`stats_daily`) zůstávají. Při nasazování data nepřepisovat.
+- Prohlížeč, který otevře Admin → Návštěvnost, se sám přestane počítat (přepínač dole na stránce).
+- `app/Stats/geoip-country.mmdb` = DB-IP Lite (CC BY 4.0), novější verze: https://db-ip.com/db/download/ip-to-country-lite
+- Veřejné stránky nenastavují žádnou cookie; session vzniká až s formulářem nebo přihlášením.
 
 ## 6. Cron
 

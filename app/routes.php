@@ -22,6 +22,7 @@ return [
     ['GET', '/soukromi', 'Pages@privacy'],
     ['GET', '/sitemap.xml', 'Seo@sitemap'],
     ['GET', '/llms.txt', 'Seo@llms'],
+    ['POST', '/navsteva', 'Visit@collect', ['no_csrf' => true]],
 
     ['GET|POST', '/admin/prihlaseni', 'Account@adminLogin'],
     ['GET|POST', '/admin/setup', 'Admin\\Setup@index'],

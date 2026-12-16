@@ -11,11 +11,11 @@ Fáze F2 (MVP) – hotový základ:
 - administrace: přehled, uživatelé, pseudonymní produktová analytika, správa článků s blokovým editorem a nahráváním obrázků (WebP), migrace databáze,
 - PWA základ: manifest, service worker (push handler připravený, odběr notifikací zatím ne).
 
-Statistiky návštěvnosti v administraci mají vyhrazené místo pro Andyho modul „Statistiky návštěvnosti“.
+Statistiky návštěvnosti (Admin → Návštěvnost) běží na modulu ze skillu „statistiky-webu“, zabudovaném do MariaDB: bez cookies a bez IP adres, roboti zvlášť (`app/Stats/`, `src/js/navstevy.js`, tabulky `stats_*`).
 
 ## Stack
 
-- PHP 8.3 bez frameworku (vlastní router, PDO, šablony), MariaDB (utf8mb4)
+- PHP 8.3+ (server má 8.5) bez frameworku (vlastní router, PDO, šablony), MariaDB (utf8mb4)
 - LESS s BEM → minifikované CSS, vanilla JS (ES moduly → jeden bundle přes esbuild)
 - Build jen lokálně (Node 18+), na server jde hotové `assets/`
 - Fonty lokálně (Montserrat Alternates, IBM Plex Mono, WOFF2), ikony jako SVG sprite

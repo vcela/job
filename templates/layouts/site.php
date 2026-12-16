@@ -12,5 +12,6 @@
 <?= $content ?>
 </main>
 <?= component('site-footer') ?>
+<script src="<?= e(asset('js/navstevy.min.js')) ?>" defer<?= ($status ?? 200) === 404 ? ' data-status="404"' : '' ?>></script>
 </body>
 </html>

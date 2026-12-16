@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Core;
 
+use App\Stats\Stats;
 use Throwable;
 
 final class App
@@ -26,7 +27,9 @@ final class App
         }
         Lang::set($lang);
         View::share('currentPath', $path);
-        Session::start();
+        if ($path !== '/navsteva') {
+            Session::resume();
+        }
         Security::sendHeaders();
 
         try {
@@ -43,6 +46,9 @@ final class App
             [$class, $method] = explode('@', $handler);
             $fqcn = 'App\\Controllers\\' . $class;
             (new $fqcn($request))->$method(...$params);
+            if ($request->method === 'GET' && !isset($options['auth']) && http_response_code() === 200) {
+                Stats::logCrawler($request->userAgent(), (string) ($_SERVER['REQUEST_URI'] ?? '/'));
+            }
         } catch (HttpException $e) {
             $this->error($e->status);
         } catch (Throwable $e) {

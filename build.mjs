@@ -22,6 +22,14 @@ async function js() {
     target: ['chrome100', 'safari15', 'firefox100'],
     outfile: 'assets/js/app.min.js',
   });
+  // Visit statistics: a classic script of its own, it relies on document.currentScript.
+  await esbuild.build({
+    entryPoints: ['src/js/navstevy.js'],
+    bundle: false,
+    minify: true,
+    target: ['chrome100', 'safari15', 'firefox100'],
+    outfile: 'assets/js/navstevy.min.js',
+  });
 }
 
 async function sprite() {
