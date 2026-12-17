@@ -9,7 +9,7 @@ use App\Core\Db as CoreDb;
 /** Which app paths may be counted. Anything else a browser reports is refused. */
 final class Pages
 {
-    private const STATIC = ['/', '/blog', '/registrace', '/prihlaseni', '/zapomenute-heslo', '/podminky', '/soukromi', '/app'];
+    private const STATIC = ['/', '/blog', '/registrace', '/prihlaseni', '/zapomenute-heslo', '/podminky', '/soukromi', '/app', '/ai-radar'];
 
     public static function isKnown(string $path): bool
     {
@@ -23,6 +23,9 @@ final class Pages
         $path = $path === '/' ? '/' : rtrim($path, '/');
         if (in_array($path, self::STATIC, true)) {
             return true;
+        }
+        if (preg_match('#^/ai-radar/([a-z0-9-]+)$#', $path, $m)) {
+            return \App\Radar\Radar::exists($m[1]);
         }
         if (preg_match('#^/blog/kategorie/([a-z0-9-]+)$#', $path, $m)) {
             return CoreDb::value('SELECT 1 FROM article_categories WHERE slug = ?', [$m[1]]) !== null;

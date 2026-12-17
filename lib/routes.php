@@ -9,6 +9,9 @@ return [
     ['GET', '/blog/kategorie/{slug}', 'Blog@category'],
     ['GET', '/blog/{slug}', 'Blog@show'],
 
+    ['GET', '/ai-radar', 'Radar@index'],
+    ['GET', '/ai-radar/{slug}', 'Radar@show'],
+
     ['GET|POST', '/registrace', 'Account@register'],
     ['GET|POST', '/prihlaseni', 'Account@login'],
     ['POST', '/odhlaseni', 'Account@logout'],

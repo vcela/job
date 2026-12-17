@@ -12,10 +12,10 @@ $items = [
     ['jobs', '/app/nabidky', 'appnav.jobs', 'work'],
     ['companies', '/app/firmy', 'appnav.companies', 'firmy'],
     ['tracker', '/app/tracker', 'appnav.tracker', 'tracker'],
+    ['radar', '/ai-radar', 'appnav.radar', 'radar'],
 ];
 $soon = [
     ['appnav.paths', 'cesty'],
-    ['appnav.radar', 'radar'],
     ['appnav.cv', 'cv'],
 ];
 ?>

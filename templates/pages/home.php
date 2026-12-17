@@ -35,7 +35,7 @@ for ($i = 1; $i <= 4; $i++) {
     <p class="hero__lede"><?= e(t('home.lede')) ?></p>
     <div class="hero__actions">
       <a class="btn btn--accent" href="<?= e(url('/registrace')) ?>"><?= e(t('home.cta_primary')) ?></a>
-      <a class="btn btn--ghost" href="#radar"><?= icon('radar', 'btn__icon') ?><?= e(t('home.cta_secondary')) ?></a>
+      <a class="btn btn--ghost" href="<?= e(url('/ai-radar')) ?>"><?= icon('radar', 'btn__icon') ?><?= e(t('home.cta_secondary')) ?></a>
     </div>
     <p class="hero__trust"><span class="dot dot--ok" aria-hidden="true"></span><?= e(t('home.trust')) ?></p>
   </div>
@@ -54,7 +54,16 @@ for ($i = 1; $i <= 4; $i++) {
   </div>
 </section>
 
-<section class="section" id="radar" aria-labelledby="kroky-h">
+<section class="section radar-teaser" id="radar" aria-labelledby="radar-h">
+  <?= component('section-head', ['eyebrow' => 'AI radar', 'title' => t('home.radar_h2'), 'id' => 'radar-h', 'icon' => 'radar', 'lede' => t('home.radar_p')]) ?>
+  <?php $radarAll = App\Radar\Radar::all(); $pick = static fn(string $tr): array => array_slice(array_values(array_filter($radarAll, static fn(array $p): bool => $p['trend'] === $tr)), 0, 3); ?>
+  <div class="grid grid--3">
+    <?php foreach (array_merge($pick('decline'), $pick('grow')) as $rp): ?><?= component('radar-card', ['p' => $rp, 'heading' => 'h3']) ?><?php endforeach; ?>
+  </div>
+  <a class="btn btn--primary radar-teaser__more" href="<?= e(url('/ai-radar')) ?>"><?= e(t('home.radar_more', ['n' => count($radarAll)])) ?></a>
+</section>
+
+<section class="section" id="kroky" aria-labelledby="kroky-h">
   <?= component('section-head', ['eyebrow' => t('home.steps_eyebrow'), 'title' => t('home.steps_h2'), 'id' => 'kroky-h', 'icon' => 'simulator']) ?>
   <ol class="grid grid--4 steps">
     <?php foreach ([['ikigai', 1], ['cesty', 2], ['simulator', 3], ['cv', 4]] as [$ic, $n]): ?>

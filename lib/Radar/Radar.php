@@ -1,0 +1,96 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Radar;
+
+use App\Core\Lang;
+
+/** Curated, static AI radar dataset (see professions.php). */
+final class Radar
+{
+    public const REVIEWED = '2026-12-17';
+    public const TRENDS = ['grow', 'transform', 'stable', 'decline'];
+    public const CATEGORIES = ['office', 'it', 'creative', 'sales', 'health', 'education', 'legal', 'trades', 'green', 'logistics'];
+
+    private static ?array $raw = null;
+
+    private static function raw(): array
+    {
+        return self::$raw ??= require __DIR__ . '/professions.php';
+    }
+
+    private static function shape(string $slug, array $p, string $lang): array
+    {
+        $t = $p[$lang] ?? $p['cs'];
+        $split = static fn(string $s): array => array_map('trim', explode('|', $s));
+        return [
+            'slug' => $slug,
+            'cat' => $p['cat'],
+            'trend' => $p['trend'],
+            'exp' => $p['exp'],
+            'horizon' => $p['horizon'],
+            'demand' => $p['demand'],
+            'related' => $p['related'],
+            'name' => $t['name'],
+            'summary' => $t['summary'],
+            'ai' => $split($t['ai']),
+            'human' => $split($t['human']),
+            'learn' => $split($t['learn']),
+        ];
+    }
+
+    /** @return list<array> sorted: highest AI impact first within a trend, then by name. */
+    public static function all(?string $lang = null): array
+    {
+        $lang ??= Lang::current();
+        $out = [];
+        foreach (self::raw() as $slug => $p) {
+            $out[] = self::shape($slug, $p, $lang);
+        }
+        $coll = class_exists(\Collator::class) ? new \Collator($lang === 'cs' ? 'cs_CZ' : 'en_GB') : null;
+        usort($out, static function (array $a, array $b) use ($coll): int {
+            $byExp = ($b['exp'][0] + $b['exp'][1]) <=> ($a['exp'][0] + $a['exp'][1]);
+            return $byExp ?: ($coll ? $coll->compare($a['name'], $b['name']) : strcmp($a['name'], $b['name']));
+        });
+        return $out;
+    }
+
+    public static function find(string $slug, ?string $lang = null): ?array
+    {
+        $p = self::raw()[$slug] ?? null;
+        return $p === null ? null : self::shape($slug, $p, $lang ?? Lang::current());
+    }
+
+    public static function exists(string $slug): bool
+    {
+        return isset(self::raw()[$slug]);
+    }
+
+    public static function slugs(): array
+    {
+        return array_keys(self::raw());
+    }
+
+    /** @return array<string, list<array>> professions grouped by trend, filtered. */
+    public static function grouped(?string $cat, string $query, ?string $trend): array
+    {
+        $q = mb_strtolower(trim($query));
+        $groups = array_fill_keys(self::TRENDS, []);
+        foreach (self::all() as $p) {
+            if ($cat !== null && $p['cat'] !== $cat) {
+                continue;
+            }
+            if ($trend !== null && $p['trend'] !== $trend) {
+                continue;
+            }
+            if ($q !== '' && !str_contains(mb_strtolower($p['name'] . ' ' . $p['summary']), $q)) {
+                continue;
+            }
+            $groups[$p['trend']][] = $p;
+        }
+        // Growing and stable lists start with the most AI-resilient jobs.
+        $groups['grow'] = array_reverse($groups['grow']);
+        $groups['stable'] = array_reverse($groups['stable']);
+        return $groups;
+    }
+}

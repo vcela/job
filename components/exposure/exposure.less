@@ -1,0 +1,12 @@
+@import (reference) '../../src/less/tokens.less';
+
+.exposure {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  &__dots { display: inline-flex; gap: 4px; }
+  &__dot { width: 12px; height: 12px; border-radius: 50%; box-shadow: var(--inset-sm); background: var(--bg);
+    &--on { background: var(--dark); box-shadow: none; }
+    &--range { background: repeating-linear-gradient(135deg, var(--dark) 0 2px, var(--accent) 2px 4px); box-shadow: none; } }
+  &__text { font-family: var(--font-mono); font-size: 12px; color: var(--text); white-space: nowrap; }
+  &--md &__dot { width: 18px; height: 18px; }
+  &--md &__text { font-size: 14px; }
+}

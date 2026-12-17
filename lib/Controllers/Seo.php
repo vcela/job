@@ -15,6 +15,10 @@ final class Seo extends Controller
         foreach (Config::get('langs', ['cs']) as $lang) {
             $urls[] = ['loc' => abs_url('/', $lang), 'lastmod' => null];
             $urls[] = ['loc' => abs_url('/blog', $lang), 'lastmod' => null];
+            $urls[] = ['loc' => abs_url('/ai-radar', $lang), 'lastmod' => \App\Radar\Radar::REVIEWED];
+            foreach (\App\Radar\Radar::slugs() as $slug) {
+                $urls[] = ['loc' => abs_url('/ai-radar/' . $slug, $lang), 'lastmod' => \App\Radar\Radar::REVIEWED];
+            }
         }
         $rows = Db::all("SELECT lang, slug, updated_at FROM articles WHERE status IN ('published','scheduled') AND published_at <= UTC_TIMESTAMP() ORDER BY published_at DESC");
         foreach ($rows as $r) {
@@ -32,7 +36,7 @@ final class Seo extends Controller
         header('Content-Type: text/plain; charset=utf-8');
         $rows = Db::all("SELECT title, slug, perex FROM articles WHERE lang = 'cs' AND status IN ('published','scheduled') AND published_at <= UTC_TIMESTAMP() ORDER BY published_at DESC LIMIT 30");
         echo "# JOB · Czech Th!s\n\n> " . t('home.meta_description') . "\n\n";
-        echo "## Hlavní stránky\n- [Úvod](" . abs_url('/', 'cs') . ")\n- [Blog](" . abs_url('/blog', 'cs') . ")\n- [English](" . abs_url('/', 'en') . ")\n\n";
+        echo "## Hlavní stránky\n- [Úvod](" . abs_url('/', 'cs') . ")\n- [Blog](" . abs_url('/blog', 'cs') . ")\n- [AI radar profesí](" . abs_url('/ai-radar', 'cs') . "): " . t('radar.meta_description') . "\n- [English](" . abs_url('/', 'en') . ")\n\n";
         if ($rows) {
             echo "## Články\n";
             foreach ($rows as $r) {

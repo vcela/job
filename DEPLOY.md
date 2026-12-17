@@ -64,6 +64,11 @@ Pozor: žádná složka v kořeni aplikace se nesmí jmenovat stejně jako URL c
 | `003_profile.sql` | profil, jazyky, dovednosti, zájmy, hodnoty, ikigai |
 | `004_jobs.sql` | sledované firmy, nabídky, tracker přihlášek a jeho historie |
 
+## AI radar
+
+- Data jsou v souboru `lib/Radar/professions.php` (redakční odhad, bez databáze). Po úpravě změň `Radar::REVIEWED` v `lib/Radar/Radar.php` na datum kontroly a nahraj oba soubory.
+- Kontrola obsahu čtvrtletně. Stránky profesí jsou v sitemap a ve statistikách návštěvnosti automaticky.
+
 ## 4. Hlavní web czech-this.com
 
 - Do `robots.txt` hlavního webu přidat řádek `Sitemap: https://czech-this.com/job/sitemap.xml`.

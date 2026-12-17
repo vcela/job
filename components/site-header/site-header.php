@@ -22,7 +22,7 @@ $home = url('/');
       <ul class="site-header__list">
         <?php if (!$app): ?>
         <li><a class="site-header__link" href="<?= e($home) ?>#funkce"><?= icon('cesty', 'site-header__icon') ?><?= e(t('nav.features')) ?></a></li>
-        <li><a class="site-header__link" href="<?= e($home) ?>#radar"><?= icon('radar', 'site-header__icon') ?><?= e(t('nav.radar')) ?></a></li>
+        <li><a class="site-header__link" href="<?= e(url('/ai-radar')) ?>"<?= str_starts_with($currentPath ?? '', '/ai-radar') ? ' aria-current="page"' : '' ?>><?= icon('radar', 'site-header__icon') ?><?= e(t('nav.radar')) ?></a></li>
         <li><a class="site-header__link" href="<?= e($home) ?>#profil"><?= icon('profil-verejny', 'site-header__icon') ?><?= e(t('nav.profile')) ?></a></li>
         <?php endif; ?>
         <li><a class="site-header__link" href="<?= e(url('/blog')) ?>"<?= str_starts_with($currentPath ?? '', '/blog') ? ' aria-current="page"' : '' ?>><?= icon('blog', 'site-header__icon') ?><?= e(t('nav.blog')) ?></a></li>
