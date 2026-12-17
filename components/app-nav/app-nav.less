@@ -1,0 +1,35 @@
+@import (reference) '../../src/less/tokens.less';
+
+.app-shell {
+  display: grid; grid-template-columns: 252px minmax(0, 1fr); min-height: 100vh;
+  @media (max-width: (@bp-md - 1)) { grid-template-columns: minmax(0, 1fr); }
+  &__main { display: grid; align-content: start; gap: var(--sp-5); padding: var(--sp-6) clamp(18px, 3vw, 48px) var(--sp-8); max-width: 1240px; }
+}
+
+.app-nav {
+  display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-5) var(--sp-4);
+  box-shadow: 6px 0 20px -14px var(--nd);
+  @media (min-width: @bp-md) { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  @media (max-width: (@bp-md - 1)) { gap: var(--sp-3); padding: var(--sp-4) var(--gutter) var(--sp-3); }
+  &__brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 20px; font-weight: 800; text-decoration: none; }
+  &__mark { width: 32px; height: 32px; }
+  &__nav { display: grid; gap: var(--sp-2); }
+  &__list { display: grid; gap: 4px;
+    @media (max-width: (@bp-md - 1)) { display: flex; overflow-x: auto; padding: 4px; margin: -4px; } }
+  &__link { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border-radius: var(--r-md); color: var(--text); font-weight: 600; text-decoration: none; white-space: nowrap;
+    &:hover { color: var(--ink); box-shadow: var(--out-sm); }
+    &[aria-current='page'] { color: var(--ink); box-shadow: var(--inset); } }
+  &__icon { width: 24px; height: 24px; flex: none; }
+  &__group { margin-top: var(--sp-3); padding: 0 14px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    @media (max-width: (@bp-md - 1)) { display: none; } }
+  &__list--soon { @media (max-width: (@bp-md - 1)) { display: none; } }
+  &__soon { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 14px; color: var(--muted); font-size: 14px;
+    .app-nav__icon { opacity: .55; } }
+  &__tag { margin-left: auto; padding: 1px 8px; border-radius: var(--r-pill); background: var(--line); color: var(--text); font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+  &__foot { display: grid; gap: var(--sp-2); margin-top: auto;
+    @media (max-width: (@bp-md - 1)) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } }
+  &__lang { justify-self: start; font-family: var(--font-mono); font-size: 13px; font-weight: 600; }
+  &__site { font-size: 14px; }
+  &__user { font-family: var(--font-mono); font-size: 11px; word-break: break-all;
+    @media (max-width: (@bp-md - 1)) { display: none; } }
+}

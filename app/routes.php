@@ -17,6 +17,9 @@ return [
     ['GET|POST', '/nove-heslo/{token}', 'Account@reset'],
 
     ['GET', '/app', 'Dashboard@index', ['auth' => 'user']],
+    ['GET|POST', '/app/profil', 'Profile@edit', ['auth' => 'user']],
+    ['GET', '/app/ikigai', 'Ikigai@index', ['auth' => 'user']],
+    ['GET|POST', '/app/ikigai/krok/{n}', 'Ikigai@step', ['auth' => 'user']],
 
     ['GET', '/podminky', 'Pages@terms'],
     ['GET', '/soukromi', 'Pages@privacy'],

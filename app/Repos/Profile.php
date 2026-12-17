@@ -1,0 +1,150 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Repos;
+
+use App\Core\Db;
+
+final class Profile
+{
+    public const GOALS = ['job', 'change', 'abroad', 'business', 'explore'];
+    public const WORK_MODES = ['onsite', 'hybrid', 'remote'];
+    public const EMPLOYMENT = ['full', 'part', 'contract', 'seasonal'];
+    public const COUNTRIES = ['CZ', 'DE', 'AT', 'CH', 'IT', 'ES', 'GB'];
+    public const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+    public const DEPTHS = ['hobby', 'advanced', 'semipro'];
+    public const VALUES = ['money', 'fun', 'meaning', 'freedom', 'stability', 'risk'];
+    public const MAX_ROWS = 30;
+
+    public static function load(int $userId): array
+    {
+        $profile = Db::one('SELECT * FROM profiles WHERE user_id = ?', [$userId]) ?? [];
+        $values = Db::one('SELECT * FROM values_profiles WHERE user_id = ?', [$userId]);
+        return [
+            'profile' => $profile,
+            'work_modes' => self::set($profile['work_modes'] ?? null),
+            'employment_types' => self::set($profile['employment_types'] ?? null),
+            'relocate' => self::set($profile['relocate_countries'] ?? null),
+            'languages' => Db::all('SELECT lang, cefr FROM user_languages WHERE user_id = ? ORDER BY sort, id', [$userId]),
+            'skills' => Db::all('SELECT name, kind, level, years FROM user_skills WHERE user_id = ? ORDER BY sort, id', [$userId]),
+            'interests' => Db::all('SELECT name, depth FROM user_interests WHERE user_id = ? ORDER BY sort, id', [$userId]),
+            'values' => $values,
+        ];
+    }
+
+    /** Saves the whole profile form; the repeated rows are replaced. */
+    public static function save(int $userId, array $in): void
+    {
+        $pdo = Db::pdo();
+        $pdo->beginTransaction();
+        try {
+            $goal = in_array($in['main_goal'] ?? '', self::GOALS, true) ? $in['main_goal'] : null;
+            $salary = (int) preg_replace('/\D/', '', (string) ($in['min_salary'] ?? ''));
+            $currency = in_array($in['currency'] ?? '', ['CZK', 'EUR', 'GBP', 'CHF'], true) ? $in['currency'] : 'CZK';
+            Db::run(
+                'INSERT INTO profiles (user_id, headline, location, main_goal, work_modes, employment_types, relocate_countries, min_salary, currency)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                 ON DUPLICATE KEY UPDATE headline = VALUES(headline), location = VALUES(location), main_goal = VALUES(main_goal),
+                   work_modes = VALUES(work_modes), employment_types = VALUES(employment_types), relocate_countries = VALUES(relocate_countries),
+                   min_salary = VALUES(min_salary), currency = VALUES(currency)',
+                [
+                    $userId,
+                    self::text($in['headline'] ?? '', 160),
+                    self::text($in['location'] ?? '', 120),
+                    $goal,
+                    self::pick($in['work_modes'] ?? [], self::WORK_MODES),
+                    self::pick($in['employment_types'] ?? [], self::EMPLOYMENT),
+                    self::pick($in['relocate'] ?? [], self::COUNTRIES),
+                    $salary > 0 ? min($salary, 99_999_999) : null,
+                    $currency,
+                ]
+            );
+
+            Db::run('DELETE FROM user_languages WHERE user_id = ?', [$userId]);
+            foreach (self::rows($in['languages'] ?? []) as $i => $row) {
+                $lang = self::text($row['lang'] ?? '', 40);
+                if ($lang !== null) {
+                    Db::insert('user_languages', ['user_id' => $userId, 'lang' => $lang, 'cefr' => in_array($row['cefr'] ?? '', self::CEFR, true) ? $row['cefr'] : 'B1', 'sort' => $i]);
+                }
+            }
+
+            Db::run('DELETE FROM user_skills WHERE user_id = ?', [$userId]);
+            foreach (self::rows($in['skills'] ?? []) as $i => $row) {
+                $name = self::text($row['name'] ?? '', 80);
+                if ($name !== null) {
+                    $years = trim((string) ($row['years'] ?? ''));
+                    Db::insert('user_skills', [
+                        'user_id' => $userId,
+                        'name' => $name,
+                        'kind' => ($row['kind'] ?? '') === 'soft' ? 'soft' : 'hard',
+                        'level' => max(1, min(5, (int) ($row['level'] ?? 3))),
+                        'years' => $years === '' ? null : max(0, min(60, (int) $years)),
+                        'sort' => $i,
+                    ]);
+                }
+            }
+
+            Db::run('DELETE FROM user_interests WHERE user_id = ?', [$userId]);
+            foreach (self::rows($in['interests'] ?? []) as $i => $row) {
+                $name = self::text($row['name'] ?? '', 80);
+                if ($name !== null) {
+                    Db::insert('user_interests', ['user_id' => $userId, 'name' => $name, 'depth' => in_array($row['depth'] ?? '', self::DEPTHS, true) ? $row['depth'] : 'hobby', 'sort' => $i]);
+                }
+            }
+
+            $values = [];
+            foreach (self::VALUES as $key) {
+                $values[$key] = max(1, min(5, (int) ($in['values'][$key] ?? 3)));
+            }
+            Db::run(
+                'INSERT INTO values_profiles (user_id, ' . implode(', ', self::VALUES) . ') VALUES (?' . str_repeat(', ?', count(self::VALUES)) . ')
+                 ON DUPLICATE KEY UPDATE ' . implode(', ', array_map(static fn($k) => "$k = VALUES($k)", self::VALUES)),
+                array_merge([$userId], array_values($values))
+            );
+            $pdo->commit();
+        } catch (\Throwable $e) {
+            $pdo->rollBack();
+            throw $e;
+        }
+    }
+
+    /** Share of the profile that is filled in, 0–100, with the missing parts in order of importance. */
+    public static function completeness(int $userId): array
+    {
+        $p = Db::one('SELECT headline, location, main_goal FROM profiles WHERE user_id = ?', [$userId]) ?? [];
+        $checks = [
+            'goal' => !empty($p['main_goal']),
+            'headline' => !empty($p['headline']),
+            'skills' => (int) Db::value('SELECT COUNT(*) FROM user_skills WHERE user_id = ?', [$userId]) >= 3,
+            'interests' => (int) Db::value('SELECT COUNT(*) FROM user_interests WHERE user_id = ?', [$userId]) >= 2,
+            'languages' => (int) Db::value('SELECT COUNT(*) FROM user_languages WHERE user_id = ?', [$userId]) >= 1,
+            'location' => !empty($p['location']),
+            'values' => Db::value('SELECT 1 FROM values_profiles WHERE user_id = ?', [$userId]) !== null,
+            'ikigai' => Db::value('SELECT 1 FROM ikigai WHERE user_id = ? AND completed_at IS NOT NULL', [$userId]) !== null,
+        ];
+        $done = count(array_filter($checks));
+        return ['percent' => (int) round($done / count($checks) * 100), 'missing' => array_keys(array_filter($checks, static fn($v) => !$v))];
+    }
+
+    private static function set(?string $value): array
+    {
+        return $value ? explode(',', $value) : [];
+    }
+
+    private static function pick(mixed $values, array $allowed): ?string
+    {
+        $picked = array_values(array_intersect($allowed, is_array($values) ? $values : []));
+        return $picked ? implode(',', $picked) : null;
+    }
+
+    private static function rows(mixed $rows): array
+    {
+        return is_array($rows) ? array_slice(array_values(array_filter($rows, 'is_array')), 0, self::MAX_ROWS) : [];
+    }
+
+    private static function text(mixed $value, int $max): ?string
+    {
+        $value = is_string($value) ? trim(preg_replace('/\s+/u', ' ', $value) ?? '') : '';
+        return $value === '' ? null : mb_substr($value, 0, $max);
+    }
+}
