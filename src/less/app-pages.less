@@ -118,3 +118,69 @@
   &__icon { width: 32px; height: 32px; flex: none; }
 }
 .dash-read { display: grid; gap: var(--sp-3); }
+
+// Companies, jobs and tracker pages.
+.panel__sub { font-size: 15px; }
+.notice--error { background: #fde4e2; color: #8c1d16; }
+
+.add-box {
+  &__summary { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; cursor: pointer; font-size: 18px; font-weight: 700; color: var(--ink); list-style: none;
+    &::-webkit-details-marker { display: none; }
+    &::before { content: '+'; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 20px; line-height: 1; }
+    &:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 4px; border-radius: var(--r-sm, 8px); } }
+  &[open] &__summary::before { content: '−'; }
+  &:not([open]) { padding-block: var(--sp-4); }
+}
+
+.entity-form { display: grid; gap: var(--sp-4);
+  &__bar { display: flex; justify-content: flex-start; } }
+
+.salary { min-width: 0; margin: 0; padding: 0; border: 0; display: grid; gap: var(--sp-2);
+  &__row { display: grid; gap: var(--sp-3); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 120px);
+    @media (max-width: @bp-sm) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .field__label { font-weight: 600; } }
+
+.entity-list { display: grid; gap: var(--sp-4); padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.entity-card {
+  display: grid; align-content: start; gap: var(--sp-3); padding: var(--sp-5); border-radius: var(--r-lg); box-shadow: var(--out);
+  &__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); }
+  &__title { font-size: 18px; overflow-wrap: anywhere;
+    a { color: var(--ink); text-decoration: none; &:hover { text-decoration: underline; } } }
+  &__meta { display: flex; flex-wrap: wrap; gap: 4px 0; font-size: 14px; color: var(--text);
+    span + span::before { content: '·'; margin: 0 8px; color: var(--muted); } }
+  &__text { font-size: 14px; color: var(--text); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  &__actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
+}
+
+.badge {
+  &--reach { background: var(--dark); color: var(--on-dark); }
+  &--idea { background: var(--line); color: var(--ink); }
+  &--applied { background: #dbe8ff; color: #1f3d73; }
+  &--interview { background: var(--accent-soft); color: var(--accent-text); }
+  &--offer { background: #d6f2e3; color: #1d5c3f; }
+  &--closed { background: #ececec; color: #4a4d52; }
+}
+
+.detail-grid { display: grid; gap: var(--grid-gap); grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start;
+  @media (max-width: 1100px) { grid-template-columns: minmax(0, 1fr); }
+  &__side { display: grid; gap: var(--grid-gap); align-content: start; justify-items: stretch;
+    > form { justify-self: start; } }
+  .panel form { display: contents; }
+  .panel .entity-form { display: grid; } }
+
+.mini-list { display: grid; gap: var(--sp-2); padding: 0; list-style: none;
+  &__item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px;
+    &:last-child { border-bottom: 0; }
+    a { font-weight: 600; overflow-wrap: anywhere; }
+    time { font-size: 13px; color: var(--muted); } } }
+
+.timeline { display: grid; gap: var(--sp-3); padding: 0; list-style: none;
+  &__item { display: grid; gap: 2px; padding-left: var(--sp-4); border-left: 3px solid var(--accent); }
+  &__date { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; color: var(--muted); }
+  &__what { font-weight: 600; color: var(--ink); }
+  &__note { font-size: 14px; color: var(--text); } }
+
+.tracker-sum { display: grid; gap: var(--sp-2); padding: 0; list-style: none; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  &__item { display: grid; gap: 2px; padding: var(--sp-3); border-radius: var(--r-md); box-shadow: var(--inset-sm); text-align: center; }
+  &__n { font-size: 26px; font-weight: 800; color: var(--ink); }
+  &__label { font-size: 12px; color: var(--text); } }

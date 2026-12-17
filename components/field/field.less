@@ -1,0 +1,8 @@
+@import (reference) '../../src/less/tokens.less';
+
+.field {
+  &__opt { font-weight: 400; color: var(--muted); }
+  &__error { font-size: 13px; font-weight: 600; color: var(--error); }
+  &__input[aria-invalid='true'] { box-shadow: var(--inset), inset 0 0 0 2px var(--error); }
+  &--wide { grid-column: 1 / -1; }
+}

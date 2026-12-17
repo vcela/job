@@ -1,6 +1,6 @@
 # JOB · kariérní navigátor (czech-this.com/job)
 
-Veřejná webová aplikace, která pomáhá najít práci se smyslem i budoucností: profil, ikigai, AI radar profesí, kariérní cesty, hlídání nabídek v ČR a šesti zemích Evropy, tracker a CV. Plán a rozsah jsou v [PLAN.md](PLAN.md), mapa obrazovek ve [wireframes/README.md](wireframes/README.md).
+Veřejná webová aplikace, která pomáhá najít práci se smyslem i budoucností: profil, ikigai, AI radar profesí, kariérní cesty, hlídání nabídek v ČR a šesti zemích Evropy, tracker a CV. Hotové je zatím: úvodní web, blog, účty, administrace se statistikami, profil, ikigai dotazník a mapa, sledované firmy, ručně přidané nabídky a tracker přihlášek (kanban s historií). Plán a rozsah jsou v [PLAN.md](PLAN.md), mapa obrazovek ve [wireframes/README.md](wireframes/README.md).
 
 ## Stav
 

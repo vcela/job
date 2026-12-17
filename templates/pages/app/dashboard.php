@@ -7,7 +7,8 @@ $missing = $completeness['missing'];
 $ikigaiDone = $ikigai['completed_at'] !== null;
 $ikigaiStarted = $ikigai['step'] > 1;
 $nextLinks = ['ikigai' => '/app/ikigai'];
-$soon = [['cesty', 'appnav.paths'], ['radar', 'appnav.radar'], ['work', 'appnav.jobs'], ['firmy', 'appnav.companies'], ['tracker', 'appnav.tracker'], ['cv', 'appnav.cv']];
+$soon = [['cesty', 'appnav.paths'], ['radar', 'appnav.radar'], ['cv', 'appnav.cv']];
+$trackerTotal = array_sum($trackerCounts);
 ?>
 <header class="page-intro">
   <p class="eyebrow"><?= icon('home', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('app.title'))) ?> ]</p>
@@ -45,6 +46,29 @@ $soon = [['cesty', 'appnav.paths'], ['radar', 'appnav.radar'], ['work', 'appnav.
     <?php endif; ?>
   </section>
 </div>
+
+<section class="panel" aria-labelledby="tr-h">
+  <h2 class="panel__title" id="tr-h"><?= e(t('dash.tracker')) ?></h2>
+  <?php if ($trackerTotal === 0): ?>
+    <p class="panel__text"><?= e(t('dash.tracker_empty')) ?></p>
+    <a class="btn btn--accent" href="<?= e(url('/app/nabidky')) ?>#pridat"><?= e(t('jobs.add')) ?></a>
+  <?php else: ?>
+    <ul class="tracker-sum">
+      <?php foreach ($trackerCounts as $st => $n): ?>
+      <li class="tracker-sum__item tracker-sum__item--<?= e($st) ?>"><span class="tracker-sum__n"><?= (int) $n ?></span><span class="tracker-sum__label"><?= e(t('tracker.s_' . $st)) ?></span></li>
+      <?php endforeach; ?>
+    </ul>
+    <?php if ($upcoming): ?>
+    <h3 class="panel__sub"><?= e(t('dash.upcoming')) ?></h3>
+    <ul class="mini-list">
+      <?php foreach ($upcoming as $u): ?>
+      <li class="mini-list__item"><a href="<?= e(url('/app/tracker/' . $u['id'])) ?>"><?= e($u['next_action'] ?: $u['title']) ?></a> <time datetime="<?= e($u['next_action_at']) ?>"><?= e(format_date($u['next_action_at'])) ?></time></li>
+      <?php endforeach; ?>
+    </ul>
+    <?php endif; ?>
+    <a class="btn btn--primary" href="<?= e(url('/app/tracker')) ?>"><?= e(t('dash.open_tracker')) ?></a>
+  <?php endif; ?>
+</section>
 
 <section class="dash-soon" aria-labelledby="soon-h">
   <h2 class="dash-soon__title" id="soon-h"><?= e(t('dash.soon')) ?></h2>

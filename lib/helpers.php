@@ -98,3 +98,35 @@ function slugify(string $text): string
     $t = preg_replace('/[^a-z0-9]+/', '-', $t) ?? '';
     return trim($t, '-') ?: 'clanek';
 }
+
+/** @return array<string,string> */
+function country_options(bool $withEmpty = true): array
+{
+    $out = $withEmpty ? ['' => t('form.none')] : [];
+    foreach (\App\Repos\Profile::COUNTRIES as $c) {
+        $out[$c] = t('country.' . $c);
+    }
+    return $out;
+}
+
+/** @return array<string,string> */
+function work_mode_options(): array
+{
+    $out = ['' => t('form.none')];
+    foreach (\App\Repos\Profile::WORK_MODES as $m) {
+        $out[$m] = t('profile.wm_' . $m);
+    }
+    return $out;
+}
+
+function money_range(?int $min, ?int $max, string $currency): string
+{
+    $f = static fn(int $n): string => number_format($n, 0, ',', ' ');
+    if ($min !== null && $max !== null) {
+        return $f($min) . ' – ' . $f($max) . ' ' . $currency;
+    }
+    if ($min !== null || $max !== null) {
+        return ($min !== null ? '≥ ' . $f($min) : '≤ ' . $f((int) $max)) . ' ' . $currency;
+    }
+    return '';
+}

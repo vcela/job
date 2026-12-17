@@ -9,13 +9,13 @@ $items = [
     ['overview', '/app', 'appnav.overview', 'home'],
     ['profile', '/app/profil', 'appnav.profile', 'about'],
     ['ikigai', '/app/ikigai', 'appnav.ikigai', 'ikigai'],
+    ['jobs', '/app/nabidky', 'appnav.jobs', 'work'],
+    ['companies', '/app/firmy', 'appnav.companies', 'firmy'],
+    ['tracker', '/app/tracker', 'appnav.tracker', 'tracker'],
 ];
 $soon = [
     ['appnav.paths', 'cesty'],
     ['appnav.radar', 'radar'],
-    ['appnav.jobs', 'work'],
-    ['appnav.companies', 'firmy'],
-    ['appnav.tracker', 'tracker'],
     ['appnav.cv', 'cv'],
 ];
 ?>

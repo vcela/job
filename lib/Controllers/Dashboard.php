@@ -6,6 +6,7 @@ namespace App\Controllers;
 use App\Core\Auth;
 use App\Repos\Ikigai;
 use App\Repos\Profile;
+use App\Repos\Tracker;
 
 final class Dashboard extends Controller
 {
@@ -20,6 +21,8 @@ final class Dashboard extends Controller
             'ikigai' => $ikigai,
             'levels' => Ikigai::levels($ikigai),
             'completeness' => Profile::completeness($userId),
+            'trackerCounts' => Tracker::counts($userId),
+            'upcoming' => Tracker::upcoming($userId),
         ], 'app');
     }
 }

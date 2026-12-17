@@ -55,6 +55,15 @@ Vytvoř z `config.example.php`. Klíče (jen názvy, hodnoty patří jen na serv
 4. Vymaž `setup_token` v `config.php` (prázdný = instalace vypnutá).
 5. Další migrace po aktualizaci kódu: **Admin → Databáze → Provést migrace**.
 
+Pozor: žádná složka v kořeni aplikace se nesmí jmenovat stejně jako URL cesta (např. `app`). Apache by na takovou adresu odpověděl 403 dřív, než se dostane k `index.php`. Proto je PHP kód ve `lib/`; starou složku `app/` ze serveru smaž.
+
+| Migrace | Obsah |
+|---|---|
+| `001_init.sql` | uživatelé, tokeny, souhlasy, limity, blog, produktová analytika, nastavení |
+| `002_stats.sql` | statistiky návštěvnosti `stats_*` |
+| `003_profile.sql` | profil, jazyky, dovednosti, zájmy, hodnoty, ikigai |
+| `004_jobs.sql` | sledované firmy, nabídky, tracker přihlášek a jeho historie |
+
 ## 4. Hlavní web czech-this.com
 
 - Do `robots.txt` hlavního webu přidat řádek `Sitemap: https://czech-this.com/job/sitemap.xml`.
