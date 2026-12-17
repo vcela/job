@@ -7,7 +7,7 @@ spl_autoload_register(static function (string $class): void {
     if (!str_starts_with($class, 'App\\')) {
         return;
     }
-    $file = ROOT . '/app/' . str_replace('\\', '/', substr($class, 4)) . '.php';
+    $file = ROOT . '/lib/' . str_replace('\\', '/', substr($class, 4)) . '.php';
     if (is_file($file)) {
         require $file;
     }
@@ -32,4 +32,4 @@ ini_set('error_log', ROOT . '/storage/logs/php-error.log');
 date_default_timezone_set('Europe/Prague');
 mb_internal_encoding('UTF-8');
 
-require ROOT . '/app/helpers.php';
+require ROOT . '/lib/helpers.php';

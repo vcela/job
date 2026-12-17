@@ -11,7 +11,7 @@ Fáze F2 (MVP) – hotový základ:
 - administrace: přehled, uživatelé, pseudonymní produktová analytika, správa článků s blokovým editorem a nahráváním obrázků (WebP), migrace databáze,
 - PWA základ: manifest, service worker (push handler připravený, odběr notifikací zatím ne).
 
-Statistiky návštěvnosti (Admin → Návštěvnost) běží na modulu ze skillu „statistiky-webu“, zabudovaném do MariaDB: bez cookies a bez IP adres, roboti zvlášť (`app/Stats/`, `src/js/navstevy.js`, tabulky `stats_*`).
+Statistiky návštěvnosti (Admin → Návštěvnost) běží na modulu ze skillu „statistiky-webu“, zabudovaném do MariaDB: bez cookies a bez IP adres, roboti zvlášť (`lib/Stats/`, `src/js/navstevy.js`, tabulky `stats_*`).
 
 ## Stack
 
@@ -25,7 +25,7 @@ Statistiky návštěvnosti (Admin → Návštěvnost) běží na modulu ze skill
 ```
 index.php              front controller
 .htaccess              přepis URL, zákaz privátních složek, cache
-app/                   jádro (Core/), kontrolery, repozitáře, routes.php
+lib/                   jádro (Core/), kontrolery, repozitáře, routes.php
 components/<název>/    komponenty: <název>.php + .less + .js
 templates/             layouty, stránky, feedy
 lang/                  překlady cs/en

@@ -26,7 +26,7 @@ Ověřeno 16. 12. 2026: PHP 8.5 (FPM), všechna potřebná rozšíření včetn�
 
 Nahrát:
 - `index.php`, `.htaccess`, `sw.js`, `manifest.webmanifest`
-- `app/`, `components/` (stačí `.php`), `templates/`, `lang/`, `migrations/`
+- `lib/`, `components/` (stačí `.php`), `templates/`, `lang/`, `migrations/`
 - `assets/` (po `npm run build`)
 - `storage/` a `uploads/` jen se soubory `.htaccess` / `.gitkeep` (obsah na serveru nepřepisovat)
 - `tools/.htaccess` (složka zamčená; CLI skripty na serveru nejsou potřeba)
@@ -63,19 +63,19 @@ Vytvoř z `config.example.php`. Klíče (jen názvy, hodnoty patří jen na serv
 
 ## 5. Bezpečnost
 
-- Hlavičky (CSP s nonce, nosniff, Referrer-Policy, Permissions-Policy, frame-ancestors, COOP) nastavuje centrálně `app/Core/Security.php` pro všechny stránky včetně adminu a chyb.
+- Hlavičky (CSP s nonce, nosniff, Referrer-Policy, Permissions-Policy, frame-ancestors, COOP) nastavuje centrálně `lib/Core/Security.php` pro všechny stránky včetně adminu a chyb.
 - Hesla: Argon2id. Přihlášení, registrace a obnova hesla mají limity pokusů (tabulka `rate_limits`).
 - Administrace má `noindex` a není v sitemap.
 - Nahrané obrázky se převádí do WebP (metadata se zahodí), ve `uploads/` se nespouští skripty.
 
 ## Statistiky návštěvnosti
 
-- Měří `assets/js/navstevy.min.js` (načítá se jen ve veřejném a uživatelském layoutu) → `POST /job/navsteva` → `app/Stats/Stats.php`. Bez cookies, bez IP adres, návštěvník je otisk s denně měněnou solí.
+- Měří `assets/js/navstevy.min.js` (načítá se jen ve veřejném a uživatelském layoutu) → `POST /job/navsteva` → `lib/Stats/Stats.php`. Bez cookies, bez IP adres, návštěvník je otisk s denně měněnou solí.
 - Roboti nespouštějí JS: známé crawlery zapisuje server (`App::run` → `Stats::logCrawler`) a dostávají stejné HTML jako lidé.
-- Počítají se jen známé adresy (`app/Stats/Pages.php`: statické stránky, kategorie a publikované články). Novou veřejnou stránku je potřeba přidat i tam.
+- Počítají se jen známé adresy (`lib/Stats/Pages.php`: statické stránky, kategorie a publikované články). Novou veřejnou stránku je potřeba přidat i tam.
 - Tabulky `stats_*` (migrace `002_stats.sql`). Podrobnosti se mažou po 400 dnech, denní součty (`stats_daily`) zůstávají. Při nasazování data nepřepisovat.
 - Prohlížeč, který otevře Admin → Návštěvnost, se sám přestane počítat (přepínač dole na stránce).
-- `app/Stats/geoip-country.mmdb` = DB-IP Lite (CC BY 4.0), novější verze: https://db-ip.com/db/download/ip-to-country-lite
+- `lib/Stats/geoip-country.mmdb` = DB-IP Lite (CC BY 4.0), novější verze: https://db-ip.com/db/download/ip-to-country-lite
 - Veřejné stránky nenastavují žádnou cookie; session vzniká až s formulářem nebo přihlášením.
 
 ## 6. Cron

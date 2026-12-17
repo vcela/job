@@ -5,7 +5,7 @@ declare(strict_types=1);
 if (PHP_SAPI !== 'cli') {
     exit(1);
 }
-require __DIR__ . '/../app/bootstrap.php';
+require __DIR__ . '/../lib/bootstrap.php';
 
 use App\Core\Auth;
 use App\Core\Db;
