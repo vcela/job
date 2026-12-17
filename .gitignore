@@ -3,6 +3,7 @@ config.php
 .env
 *.pem
 *.key
+*.gz
 
 # Dependencies and build tooling
 node_modules/
