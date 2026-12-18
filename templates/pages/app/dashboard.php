@@ -7,7 +7,7 @@ $missing = $completeness['missing'];
 $ikigaiDone = $ikigai['completed_at'] !== null;
 $ikigaiStarted = $ikigai['step'] > 1;
 $nextLinks = ['ikigai' => '/app/ikigai'];
-$soon = [['cesty', 'appnav.paths'], ['cv', 'appnav.cv']];
+$soon = [['cesty', 'appnav.paths'], ['simulator', 'appnav.simulator']];
 $trackerTotal = array_sum($trackerCounts);
 ?>
 <header class="page-intro">

@@ -1,0 +1,11 @@
+@import (reference) '../../src/less/tokens.less';
+
+.cv-form {
+  &__file { padding: 10px 12px; cursor: pointer;
+    &::file-selector-button { margin-right: 12px; padding: 8px 14px; border: 0; border-radius: var(--r-pill); background: var(--dark); color: var(--on-dark); font-weight: 700; cursor: pointer; } }
+  &__or { display: flex; align-items: center; gap: var(--sp-3); color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .1em;
+    &::before, &::after { content: ''; flex: 1; height: 1px; background: var(--line); } }
+  &__bar { align-items: center; flex-wrap: wrap; gap: var(--sp-3); }
+  &[aria-busy='true'] button { opacity: .75; cursor: progress; }
+}
+.cv-review__bar { gap: var(--sp-3); }

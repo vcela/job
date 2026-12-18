@@ -9,6 +9,7 @@ $items = [
     ['users', '/admin/uzivatele', 'Uživatelé', 'uzivatele'],
     ['analytics', '/admin/analytika', 'Analytika', 'radar'],
     ['articles', '/admin/clanky', 'Články', 'blog'],
+    ['ai', '/admin/ai', 'AI a náklady', 'cv'],
     ['database', '/admin/databaze', 'Databáze', 'tracker'],
 ];
 ?>

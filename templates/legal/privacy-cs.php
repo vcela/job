@@ -1,5 +1,5 @@
 <?php $mail = '<a href="mailto:ondrej.huk@gmail.com">ondrej.huk@gmail.com</a>'; ?>
-<p class="legal-updated">Naposledy aktualizováno 16. 12. 2026</p>
+<p class="legal-updated">Naposledy aktualizováno 18. 12. 2026</p>
 <h2>Kdo údaje zpracovává</h2>
 <p>Správcem osobních údajů je <strong>Ondřej „Andy“ Huk</strong>, podnikající fyzická osoba, IČO 88259081, se sídlem Bendova 28, 301 00 Plzeň, provozovatel webu czech-this.com a aplikace JOB na czech-this.com/job. Napsat mi můžeš kdykoli na <?= $mail ?>.</p>
 
@@ -21,6 +21,7 @@
 
 <h2>AI funkce (OpenAI)</h2>
 <p>Některé funkce, třeba návrh kariérních cest nebo odhad vlivu AI na profesi, využívají službu OpenAI. Spustí se jen tehdy, když je sám použiješ. OpenAI pošlu jen text potřebný pro danou odpověď (například popis dovedností), nikdy e-mail ani jméno. OpenAI sídlí v USA; předání probíhá na základě rámce EU–USA pro ochranu údajů a standardních smluvních doložek a data poslaná přes API OpenAI podle svých podmínek nepoužívá k trénování modelů. Odpovědi AI jsou jen orientační.</p>
+<p><strong>Import životopisu:</strong> když nahraješ životopis, pošlu jeho obsah OpenAI, aby z něj vytáhla dovednosti, jazyky a zájmy. Životopis může obsahovat i údaje, které jinak AI neposílám (třeba jméno nebo kontakt), proto doporučuji je před nahráním smazat. Soubor neukládám, po přečtení ho hned mažu, a OpenAI žádám, aby odpověď neukládala. Do profilu se uloží jen to, co sám potvrdíš. OpenAI může podle svých podmínek data z API krátce uchovat kvůli kontrole zneužití (obvykle do 30 dnů).</p>
 
 <h2>Jak dlouho údaje mám</h2>
 <p>Údaje účtu a obsah, který zadáš, držím, dokud účet používáš. Když účet zrušíš, smažu je do 30 dnů; v zálohách mohou vydržet nejdéle dalších 30 dnů. Odkazy pro ověření e-mailu a obnovu hesla platí jen krátce a po použití propadnou.</p>

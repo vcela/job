@@ -2,6 +2,7 @@ import { initSiteHeader } from '../../components/site-header/site-header.js';
 import { initTraffic } from '../../components/traffic/traffic.js';
 import { initRowLists } from '../../components/row-list/row-list.js';
 import { initTagInputs } from '../../components/tag-input/tag-input.js';
+import { initCvForm } from '../../components/cv-form/cv-form.js';
 import { initShare } from '../../components/share/share.js';
 import { initBlockEditor, initCoverUpload } from '../../components/block-editor/block-editor.js';
 
@@ -50,5 +51,6 @@ ready(() => {
   initTraffic();
   initRowLists();
   initTagInputs();
+  initCvForm();
   initServiceWorker();
 });

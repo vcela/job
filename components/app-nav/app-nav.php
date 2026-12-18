@@ -12,11 +12,12 @@ $items = [
     ['jobs', '/app/nabidky', 'appnav.jobs', 'work'],
     ['companies', '/app/firmy', 'appnav.companies', 'firmy'],
     ['tracker', '/app/tracker', 'appnav.tracker', 'tracker'],
+    ['cv', '/app/cv', 'appnav.cv', 'cv'],
     ['radar', '/ai-radar', 'appnav.radar', 'radar'],
 ];
 $soon = [
     ['appnav.paths', 'cesty'],
-    ['appnav.cv', 'cv'],
+    ['appnav.simulator', 'simulator'],
 ];
 ?>
 <aside class="app-nav">

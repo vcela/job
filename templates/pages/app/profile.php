@@ -11,6 +11,7 @@ $countryNames = ['CZ' => 'Česko / Czechia', 'DE' => 'Německo / Germany', 'AT' 
   <p class="eyebrow"><?= icon('about', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('profile.title'))) ?> ]</p>
   <h1 class="page-intro__title"><?= e(t('profile.title')) ?></h1>
   <p class="page-intro__lede"><?= e(t('profile.lede')) ?></p>
+  <a class="btn btn--ghost btn--sm page-intro__action" href="<?= e(url('/app/cv')) ?>"><?= icon('cv', 'btn__icon') ?><?= e(t('profile.from_cv')) ?></a>
   <div class="meter">
     <progress class="meter__bar" max="100" value="<?= (int) $completeness['percent'] ?>" aria-labelledby="meter-label"></progress>
     <span class="meter__label" id="meter-label"><?= e(t('dash.complete', ['n' => $completeness['percent']])) ?></span>

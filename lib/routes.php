@@ -35,6 +35,9 @@ return [
     ['POST', '/app/tracker/{id}/presun', 'Tracker@move', ['auth' => 'user']],
     ['POST', '/app/tracker/{id}/smazat', 'Tracker@delete', ['auth' => 'user']],
 
+    ['GET|POST', '/app/cv', 'Cv@index', ['auth' => 'user']],
+    ['GET|POST', '/app/cv/nahled', 'Cv@review', ['auth' => 'user']],
+
     ['GET', '/podminky', 'Pages@terms'],
     ['GET', '/soukromi', 'Pages@privacy'],
     ['GET', '/sitemap.xml', 'Seo@sitemap'],
@@ -52,5 +55,6 @@ return [
     ['POST', '/admin/obrazek', 'Admin\\Articles@upload', ['auth' => 'admin']],
     ['GET|POST', '/admin/clanky/{id}', 'Admin\\Articles@edit', ['auth' => 'admin']],
     ['POST', '/admin/clanky/{id}/smazat', 'Admin\\Articles@delete', ['auth' => 'admin']],
+    ['GET|POST', '/admin/ai', 'Admin\\Ai@index', ['auth' => 'admin']],
     ['GET|POST', '/admin/databaze', 'Admin\\Database@index', ['auth' => 'admin']],
 ];

@@ -1,0 +1,22 @@
+{
+  "is_cv": true,
+  "headline": "Účetní se 8 lety praxe ve stavebnictví",
+  "location": "Plzeň",
+  "skills": [
+    {"name": "Účetnictví", "kind": "hard", "level": 4, "years": 8},
+    {"name": "Excel", "kind": "hard", "level": 4, "years": 10},
+    {"name": "Pohoda", "kind": "hard", "level": 4, "years": 6},
+    {"name": "Daňová přiznání", "kind": "hard", "level": 3, "years": 5},
+    {"name": "Komunikace s úřady", "kind": "soft", "level": 4, "years": null},
+    {"name": "Pečlivost", "kind": "soft", "level": 5, "years": null}
+  ],
+  "languages": [
+    {"lang": "Angličtina", "cefr": "B2"},
+    {"lang": "Němčina", "cefr": "A2"}
+  ],
+  "interests": [{"name": "Fotografie"}, {"name": "Cyklistika"}],
+  "experience": [
+    {"title": "Hlavní účetní", "company": "Stavby Západ s.r.o.", "period": "2019–dosud"},
+    {"title": "Účetní", "company": "Účetní kancelář Novák", "period": "2016–2019"}
+  ]
+}

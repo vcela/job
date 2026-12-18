@@ -63,6 +63,15 @@ Pozor: žádná složka v kořeni aplikace se nesmí jmenovat stejně jako URL c
 | `002_stats.sql` | statistiky návštěvnosti `stats_*` |
 | `003_profile.sql` | profil, jazyky, dovednosti, zájmy, hodnoty, ikigai |
 | `004_jobs.sql` | sledované firmy, nabídky, tracker přihlášek a jeho historie |
+| `005_ai.sql` | log volání AI a výchozí nastavení AI (model, ceny, rozpočet, limit importů CV) |
+
+## AI (OpenAI)
+
+- Klíč patří jen do `config.php` na serveru (`openai.api_key`), nikdy do Gitu ani do chatu.
+- Model, ceny za 1M tokenů, měsíční rozpočet a denní limit importů CV se nastavují v **Admin → AI a náklady**. Po vyčerpání rozpočtu se AI funkce do konce měsíce samy vypnou.
+- Výchozí model `gpt-6-luna` (umí strukturovaný výstup i čtení PDF). Při změně modelu uprav i ceny podle ceníku OpenAI.
+- Ukládá se jen log volání (tokeny, cena, chyba), ne obsah životopisů ani odpovědi. Nahraný soubor se maže hned po přečtení, odpověď AI je jen v session do potvrzení (max. 1 hodina).
+- Lokálně bez klíče: v `config.php` nastav `env` na `development` a `openai.fake` na `true`, odpovědi se pak berou z `tools/fake/cv.json`.
 
 ## AI radar
 

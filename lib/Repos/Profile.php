@@ -108,6 +108,82 @@ final class Profile
         }
     }
 
+    /**
+     * Adds items picked from an imported CV to the profile without removing anything.
+     * @return array{skills:int, languages:int, interests:int, basics:int}
+     */
+    public static function merge(int $userId, array $picked): array
+    {
+        $count = ['skills' => 0, 'languages' => 0, 'interests' => 0, 'basics' => 0];
+        $pdo = Db::pdo();
+        $pdo->beginTransaction();
+        try {
+            $basics = array_filter([
+                'headline' => isset($picked['headline']) ? self::text($picked['headline'], 160) : null,
+                'location' => isset($picked['location']) ? self::text($picked['location'], 120) : null,
+            ]);
+            if ($basics) {
+                Db::run('INSERT IGNORE INTO profiles (user_id) VALUES (?)', [$userId]);
+                Db::update('profiles', $basics, 'user_id = :uid', ['uid' => $userId]);
+                $count['basics'] = count($basics);
+            }
+
+            $lower = static fn(string $s): string => mb_strtolower(trim($s));
+            $have = array_map($lower, array_column(Db::all('SELECT name FROM user_skills WHERE user_id = ?', [$userId]), 'name'));
+            $sort = (int) Db::value('SELECT COALESCE(MAX(sort), -1) FROM user_skills WHERE user_id = ?', [$userId]);
+            foreach ($picked['skills'] ?? [] as $row) {
+                $name = self::text($row['name'] ?? '', 80);
+                if ($name === null || in_array($lower($name), $have, true) || count($have) >= self::MAX_ROWS) {
+                    continue;
+                }
+                Db::insert('user_skills', [
+                    'user_id' => $userId, 'name' => $name, 'kind' => ($row['kind'] ?? '') === 'soft' ? 'soft' : 'hard',
+                    'level' => max(1, min(5, (int) ($row['level'] ?? 3))),
+                    'years' => isset($row['years']) && $row['years'] !== null ? max(0, min(60, (int) $row['years'])) : null,
+                    'sort' => ++$sort,
+                ]);
+                $have[] = $lower($name);
+                $count['skills']++;
+            }
+
+            $langs = [];
+            foreach (Db::all('SELECT id, lang FROM user_languages WHERE user_id = ?', [$userId]) as $r) {
+                $langs[$lower($r['lang'])] = (int) $r['id'];
+            }
+            $sort = (int) Db::value('SELECT COALESCE(MAX(sort), -1) FROM user_languages WHERE user_id = ?', [$userId]);
+            foreach ($picked['languages'] ?? [] as $row) {
+                $lang = self::text($row['lang'] ?? '', 40);
+                $cefr = in_array($row['cefr'] ?? '', self::CEFR, true) ? $row['cefr'] : 'B1';
+                if ($lang === null) {
+                    continue;
+                }
+                if (isset($langs[$lower($lang)])) {
+                    Db::run('UPDATE user_languages SET cefr = ? WHERE id = ?', [$cefr, $langs[$lower($lang)]]);
+                } elseif (count($langs) < self::MAX_ROWS) {
+                    $langs[$lower($lang)] = Db::insert('user_languages', ['user_id' => $userId, 'lang' => $lang, 'cefr' => $cefr, 'sort' => ++$sort]);
+                }
+                $count['languages']++;
+            }
+
+            $have = array_map($lower, array_column(Db::all('SELECT name FROM user_interests WHERE user_id = ?', [$userId]), 'name'));
+            $sort = (int) Db::value('SELECT COALESCE(MAX(sort), -1) FROM user_interests WHERE user_id = ?', [$userId]);
+            foreach ($picked['interests'] ?? [] as $row) {
+                $name = self::text($row['name'] ?? '', 80);
+                if ($name === null || in_array($lower($name), $have, true) || count($have) >= self::MAX_ROWS) {
+                    continue;
+                }
+                Db::insert('user_interests', ['user_id' => $userId, 'name' => $name, 'depth' => 'hobby', 'sort' => ++$sort]);
+                $have[] = $lower($name);
+                $count['interests']++;
+            }
+            $pdo->commit();
+        } catch (\Throwable $e) {
+            $pdo->rollBack();
+            throw $e;
+        }
+        return $count;
+    }
+
     /** Share of the profile that is filled in, 0–100, with the missing parts in order of importance. */
     public static function completeness(int $userId): array
     {

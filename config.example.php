@@ -29,7 +29,8 @@ return [
     'setup_token' => '',                   // random string required by /admin/setup; empty = setup disabled
 
     'openai' => [
-        'api_key' => '',
+        'api_key' => '',                   // models, budget and limits are set in Admin → AI a náklady
+        'fake' => false,                   // development only: canned answer from tools/fake/*.json, no API calls
     ],
 
     'vapid' => [

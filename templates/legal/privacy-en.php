@@ -1,5 +1,5 @@
 <?php $mail = '<a href="mailto:ondrej.huk@gmail.com">ondrej.huk@gmail.com</a>'; ?>
-<p class="legal-updated">Last updated 16 December 2026</p>
+<p class="legal-updated">Last updated 18 December 2026</p>
 <h2>Who processes your data</h2>
 <p>The controller is <strong>Ondřej “Andy” Huk</strong>, a self-employed person, company ID (IČO) 88259081, registered at Bendova 28, 301 00 Plzeň, Czech Republic, who runs czech-this.com and the JOB app at czech-this.com/job. You can reach me any time at <?= $mail ?>.</p>
 
@@ -21,6 +21,7 @@
 
 <h2>AI features (OpenAI)</h2>
 <p>Some features, such as career path suggestions or estimates of how AI affects a job, use OpenAI. They run only when you use them. OpenAI receives only the text needed for the answer (for example a description of your skills), never your e-mail or name. OpenAI is based in the USA; the transfer relies on the EU–US Data Privacy Framework and standard contractual clauses, and under its terms OpenAI does not use data sent through its API to train models. AI answers are indicative only.</p>
+<p><strong>CV import:</strong> when you upload a CV, I send its content to OpenAI to pick out skills, languages and interests. A CV may contain data I otherwise never send to AI (such as your name or contact details), so I recommend removing them before uploading. I do not keep the file; it is deleted right after reading, and I ask OpenAI not to store the response. Only what you confirm is saved to your profile. Under its terms OpenAI may briefly retain API data for abuse monitoring (usually up to 30 days).</p>
 
 <h2>How long I keep it</h2>
 <p>Account data and what you enter are kept while you use the account. When you close it, I delete them within 30 days; backups may keep them for up to another 30 days. Links for e-mail verification and password reset are short-lived and expire once used.</p>
