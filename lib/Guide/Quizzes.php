@@ -14,7 +14,7 @@ final class Quizzes
 
     public static function def(string $code): ?array
     {
-        self::$defs ??= require __DIR__ . '/quizzes.php';
+        self::$defs ??= require __DIR__ . '/questions.php';
         return self::$defs[$code] ?? null;
     }
 
