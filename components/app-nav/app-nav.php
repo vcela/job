@@ -9,12 +9,15 @@ $items = [
     ['overview', '/app', 'appnav.overview', 'home'],
     ['profile', '/app/profil', 'appnav.profile', 'about'],
     ['ikigai', '/app/ikigai', 'appnav.ikigai', 'ikigai'],
+    ['search', '/app/hledani', 'appnav.search', 'hledani'],
     ['jobs', '/app/nabidky', 'appnav.jobs', 'work'],
     ['companies', '/app/firmy', 'appnav.companies', 'firmy'],
     ['tracker', '/app/tracker', 'appnav.tracker', 'tracker'],
     ['cv', '/app/cv', 'appnav.cv', 'cv'],
+    ['notifications', '/app/upozorneni', 'appnav.notifications', 'notifikace'],
     ['radar', '/ai-radar', 'appnav.radar', 'radar'],
 ];
+$unread = Auth::id() ? \App\Notify\Notifications::unread((int) Auth::id()) : 0;
 $soon = [
     ['appnav.paths', 'cesty'],
     ['appnav.simulator', 'simulator'],
@@ -25,7 +28,7 @@ $soon = [
   <nav class="app-nav__nav" aria-label="<?= e(t('appnav.label')) ?>">
     <ul class="app-nav__list">
       <?php foreach ($items as [$key, $href, $label, $ic]): ?>
-        <li><a class="app-nav__link" href="<?= e(url($href)) ?>"<?= $active === $key ? ' aria-current="page"' : '' ?>><?= icon($ic, 'app-nav__icon') ?><span><?= e(t($label)) ?></span></a></li>
+        <li><a class="app-nav__link" href="<?= e(url($href)) ?>"<?= $active === $key ? ' aria-current="page"' : '' ?>><?= icon($ic, 'app-nav__icon') ?><span><?= e(t($label)) ?></span><?php if ($key === 'notifications' && $unread > 0): ?><span class="app-nav__count"><?= $unread > 99 ? '99+' : $unread ?><span class="visually-hidden"> <?= e(t('notify.unread_n')) ?></span></span><?php endif; ?></a></li>
       <?php endforeach; ?>
     </ul>
     <p class="app-nav__group" id="app-nav-soon"><?= e(t('appnav.soon_group')) ?></p>

@@ -1,0 +1,5 @@
+{"stellenangebote":[
+{"refnr":"10000-1201","titel":"Projektmanager (m/w/d) IT","arbeitgeber":"Muster Software GmbH","arbeitsort":{"ort":"Berlin","plz":"10115","region":"Berlin"},"aktuelleVeroeffentlichungsdatum":"2026-12-15"},
+{"refnr":"10000-1202","titel":"Senior Projektmanager Bau","arbeitgeber":"Bau AG","arbeitsort":{"ort":"Potsdam","region":"Brandenburg"},"aktuelleVeroeffentlichungsdatum":"2026-12-12","externeUrl":"https://example.com/bau"},
+{"refnr":"10000-1203","titel":"UX Designer (w/m/d)","arbeitgeber":"Design Studio Nord","arbeitsort":{"ort":"Hamburg"},"aktuelleVeroeffentlichungsdatum":"2026-12-16"}
+]}

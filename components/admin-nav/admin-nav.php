@@ -10,6 +10,7 @@ $items = [
     ['analytics', '/admin/analytika', 'Analytika', 'radar'],
     ['articles', '/admin/clanky', 'Články', 'blog'],
     ['ai', '/admin/ai', 'AI a náklady', 'cv'],
+    ['feeds', '/admin/zdroje', 'Zdroje a upozornění', 'notifikace'],
     ['database', '/admin/databaze', 'Databáze', 'tracker'],
 ];
 ?>

@@ -29,6 +29,41 @@
       <a class="btn btn--accent btn--sm" href="<?= e(url('/app/nabidky?firma=' . $company['id'])) ?>#pridat"><?= e(t('companies.add_job')) ?></a>
     </section>
 
+    <section class="panel" id="pozice" aria-labelledby="pos-h">
+      <h2 class="panel__title" id="pos-h"><?= e(t('companies.postings')) ?></h2>
+      <?php if (!$company['ats']): ?>
+        <p class="panel__text"><?= e(t('companies.no_ats')) ?></p>
+      <?php else: ?>
+        <p class="panel__text">
+          <?= e(t('companies.ats_found', ['ats' => \App\Feeds\Ats::LABELS[$company['ats']] ?? $company['ats']])) ?>
+          <?php if ($company['ats_checked']): ?><?= e(t('companies.ats_checked', ['when' => date('j. n. H:i', strtotime($company['ats_checked']))])) ?><?php else: ?><?= e(t('companies.ats_pending')) ?><?php endif; ?>
+        </p>
+        <?php if ($company['ats_error']): ?><p class="notice notice--error"><?= e(t('companies.ats_error', ['error' => $company['ats_error']])) ?></p><?php endif; ?>
+        <?php if ($postings): ?>
+        <ul class="mini-list">
+          <?php foreach ($postings as $p): ?>
+          <li class="mini-list__item postings__item">
+            <span>
+              <a href="<?= e($p['url']) ?>" target="_blank" rel="noopener noreferrer nofollow"><?= e($p['title']) ?> ↗</a>
+              <?php if ($p['location']): ?><span class="postings__loc"><?= e($p['location']) ?></span><?php endif; ?>
+              <?php if (strtotime($p['first_seen']) > time() - 7 * 86400 && $p['first_seen'] !== $p['last_seen']): ?><span class="badge badge--new"><?= e(t('search.new')) ?></span><?php endif; ?>
+            </span>
+            <form method="post" action="<?= e(url('/app/firmy/' . $company['id'] . '/prevzit')) ?>">
+              <?= csrf_field() ?>
+              <input type="hidden" name="ext_id" value="<?= e($p['ext_id']) ?>">
+              <button class="btn btn--ghost btn--sm" type="submit"><?= e(t('search.save_job')) ?><span class="visually-hidden">: <?= e($p['title']) ?></span></button>
+            </form>
+          </li>
+          <?php endforeach; ?>
+        </ul>
+        <?php endif; ?>
+        <form method="post" action="<?= e(url('/app/firmy/' . $company['id'] . '/kontrola')) ?>">
+          <?= csrf_field() ?>
+          <button class="btn btn--ghost btn--sm" type="submit"><?= e(t('companies.check_now')) ?></button>
+        </form>
+      <?php endif; ?>
+    </section>
+
     <?php if ($company['careers_url'] || $company['website']): ?>
     <section class="panel">
       <ul class="mini-list">

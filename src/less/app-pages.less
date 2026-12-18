@@ -166,6 +166,7 @@
   &__side { display: grid; gap: var(--grid-gap); align-content: start; justify-items: stretch;
     > form { justify-self: start; } }
   .panel form { display: contents; }
+  .panel form > .btn { justify-self: start; }
   .panel .entity-form { display: grid; } }
 
 .mini-list { display: grid; gap: var(--sp-2); padding: 0; list-style: none;
@@ -235,3 +236,30 @@
 }
 
 .radar-teaser { display: grid; gap: var(--sp-5); &__more { justify-self: start; } }
+
+// Search, saved searches and notifications.
+.search-form {
+  display: grid; gap: var(--sp-4); align-items: end;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+  @media (max-width: 960px) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); &__q { grid-column: 1 / -1; } }
+  @media (max-width: @bp-sm) { grid-template-columns: minmax(0, 1fr); }
+  &__remote { grid-column: 1 / 2; min-height: 44px; }
+  &__bar { display: flex; justify-content: flex-end; grid-column: -2 / -1;
+    @media (max-width: @bp-sm) { grid-column: auto; justify-content: flex-start; } }
+}
+.search-results { display: grid; gap: var(--sp-4); margin-block: var(--sp-6);
+  &__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3);
+    h2 { font-size: var(--size-h3); } }
+  &__meta { font-size: 14px; color: var(--text); } }
+.saved-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.btn__icon { width: 18px; height: 18px; margin-right: 6px; flex: none; }
+.badge--new { background: var(--accent); color: var(--accent-ink); margin-left: 6px; }
+.postings__loc { display: block; font-size: 13px; color: var(--muted); }
+
+.notice-list { display: grid; gap: var(--sp-2); padding: 0; list-style: none;
+  &__item { display: grid; gap: 2px; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); box-shadow: var(--inset-sm);
+    &--new { box-shadow: inset 4px 0 0 var(--accent), var(--inset-sm); } }
+  &__title { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; a { color: var(--ink); } }
+  &__body { font-size: 14px; color: var(--text); overflow-wrap: anywhere; }
+  &__time { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; color: var(--muted); } }
+.quiet-row { display: grid; gap: var(--sp-3); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

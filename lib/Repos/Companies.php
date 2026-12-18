@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Repos;
 
 use App\Core\Db;
+use App\Feeds\Ats;
 use App\Core\Input;
 
 final class Companies
@@ -57,6 +58,7 @@ final class Companies
         if (trim((string) ($in['contact_email'] ?? '')) !== '' && $row['contact_email'] === null) {
             $errors['contact_email'] = 'form.err_email';
         }
+        [$row['ats'], $row['ats_slug']] = Ats::detect($row['careers_url']) ?? [null, null];
         return [$errors ? null : $row, $errors];
     }
 
@@ -67,7 +69,18 @@ final class Companies
 
     public static function update(int $userId, int $id, array $row): void
     {
+        $old = self::find($userId, $id);
+        if ($old && ($old['ats'] !== $row['ats'] || $old['ats_slug'] !== $row['ats_slug'])) {
+            $row += ['ats_checked' => null, 'ats_error' => null];
+            Db::run('DELETE FROM company_postings WHERE company_id = ?', [$id]);
+        }
         Db::update('companies', $row, 'id = :id AND user_id = :uid', ['id' => $id, 'uid' => $userId]);
+    }
+
+    /** @return list<array> postings found on the company's careers feed, newest first */
+    public static function postings(int $companyId): array
+    {
+        return Db::all('SELECT * FROM company_postings WHERE company_id = ? ORDER BY first_seen DESC, title LIMIT 100', [$companyId]);
     }
 
     public static function delete(int $userId, int $id): void

@@ -33,9 +33,18 @@ return [
         'fake' => false,                   // development only: canned answer from tools/fake/*.json, no API calls
     ],
 
+    // Web push: the key pair is generated in Admin → Zdroje a upozornění and stored in the database.
     'vapid' => [
-        'public_key' => '',
-        'private_key' => '',
         'subject' => 'mailto:job@czech-this.com',
     ],
+
+    // Job sources. Bundesagentur, Arbeitnow and Remotive need no key; on/off switches are in the admin.
+    'feeds' => [
+        'adzuna' => ['app_id' => '', 'app_key' => ''],   // https://developer.adzuna.com/
+        'jooble' => ['CZ' => '', 'DE' => ''],            // one key per country: https://jooble.org/api/about
+        'fake' => false,                                  // development only: answers from tools/fake/feeds/*.json
+    ],
+
+    // Secret for the cron URL /job/cron/{key}; empty = URL disabled (CLI tools/cron.php still works).
+    'cron_key' => '',
 ];

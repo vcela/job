@@ -26,6 +26,8 @@ return [
     ['GET|POST', '/app/firmy', 'Companies@index', ['auth' => 'user']],
     ['GET|POST', '/app/firmy/{id}', 'Companies@edit', ['auth' => 'user']],
     ['POST', '/app/firmy/{id}/smazat', 'Companies@delete', ['auth' => 'user']],
+    ['POST', '/app/firmy/{id}/kontrola', 'Companies@check', ['auth' => 'user']],
+    ['POST', '/app/firmy/{id}/prevzit', 'Companies@take', ['auth' => 'user']],
     ['GET|POST', '/app/nabidky', 'Jobs@index', ['auth' => 'user']],
     ['GET|POST', '/app/nabidky/{id}', 'Jobs@edit', ['auth' => 'user']],
     ['POST', '/app/nabidky/{id}/do-trackeru', 'Jobs@toTracker', ['auth' => 'user']],
@@ -35,6 +37,18 @@ return [
     ['POST', '/app/tracker/{id}/presun', 'Tracker@move', ['auth' => 'user']],
     ['POST', '/app/tracker/{id}/smazat', 'Tracker@delete', ['auth' => 'user']],
 
+    ['GET', '/app/hledani', 'Search@index', ['auth' => 'user']],
+    ['POST', '/app/hledani/ulozit', 'Search@save', ['auth' => 'user']],
+    ['POST', '/app/hledani/hlidat', 'Search@watch', ['auth' => 'user']],
+    ['POST', '/app/hledani/{id}/upozorneni', 'Search@toggle', ['auth' => 'user']],
+    ['POST', '/app/hledani/{id}/smazat', 'Search@delete', ['auth' => 'user']],
+
+    ['GET', '/app/upozorneni', 'Notifications@index', ['auth' => 'user']],
+    ['POST', '/app/upozorneni/nastaveni', 'Notifications@prefs', ['auth' => 'user']],
+    ['POST', '/app/push/prihlasit', 'Notifications@subscribe', ['auth' => 'user']],
+    ['POST', '/app/push/odhlasit', 'Notifications@unsubscribe', ['auth' => 'user']],
+    ['POST', '/app/push/test', 'Notifications@test', ['auth' => 'user']],
+
     ['GET|POST', '/app/cv', 'Cv@index', ['auth' => 'user']],
     ['GET|POST', '/app/cv/nahled', 'Cv@review', ['auth' => 'user']],
 
@@ -43,6 +57,7 @@ return [
     ['GET', '/sitemap.xml', 'Seo@sitemap'],
     ['GET', '/llms.txt', 'Seo@llms'],
     ['POST', '/navsteva', 'Visit@collect', ['no_csrf' => true]],
+    ['GET', '/cron/{key}', 'CronHook@run'],
 
     ['GET|POST', '/admin/prihlaseni', 'Account@adminLogin'],
     ['GET|POST', '/admin/setup', 'Admin\\Setup@index'],
@@ -56,5 +71,11 @@ return [
     ['GET|POST', '/admin/clanky/{id}', 'Admin\\Articles@edit', ['auth' => 'admin']],
     ['POST', '/admin/clanky/{id}/smazat', 'Admin\\Articles@delete', ['auth' => 'admin']],
     ['GET|POST', '/admin/ai', 'Admin\\Ai@index', ['auth' => 'admin']],
+    ['GET', '/admin/zdroje', 'Admin\\Feeds@index', ['auth' => 'admin']],
+    ['POST', '/admin/zdroje', 'Admin\\Feeds@save', ['auth' => 'admin']],
+    ['POST', '/admin/zdroje/test', 'Admin\\Feeds@test', ['auth' => 'admin']],
+    ['POST', '/admin/zdroje/ats', 'Admin\\Feeds@atsTest', ['auth' => 'admin']],
+    ['POST', '/admin/zdroje/cron', 'Admin\\Feeds@cron', ['auth' => 'admin']],
+    ['POST', '/admin/zdroje/vapid', 'Admin\\Feeds@vapid', ['auth' => 'admin']],
     ['GET|POST', '/admin/databaze', 'Admin\\Database@index', ['auth' => 'admin']],
 ];

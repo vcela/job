@@ -1,6 +1,6 @@
 # JOB · kariérní navigátor (czech-this.com/job)
 
-Veřejná webová aplikace, která pomáhá najít práci se smyslem i budoucností: profil, ikigai, AI radar profesí, kariérní cesty, hlídání nabídek v ČR a šesti zemích Evropy, tracker a CV. Hotové je zatím: úvodní web, blog, účty, administrace se statistikami, profil, ikigai dotazník a mapa, sledované firmy, ručně přidané nabídky a tracker přihlášek (kanban s historií) import životopisu přes OpenAI (PDF, DOCX nebo text, s náhledem před uložením a hlídáním rozpočtu v administraci) a veřejný AI radar profesí (/ai-radar, 53 profesí, data v `lib/Radar/professions.php`). Plán a rozsah jsou v [PLAN.md](PLAN.md), mapa obrazovek ve [wireframes/README.md](wireframes/README.md).
+Veřejná webová aplikace, která pomáhá najít práci se smyslem i budoucností: profil, ikigai, AI radar profesí, kariérní cesty, hlídání nabídek v ČR a šesti zemích Evropy, tracker a CV. Hotové je zatím: úvodní web, blog, účty, administrace se statistikami, profil, ikigai dotazník a mapa, sledované firmy, ručně přidané nabídky a tracker přihlášek (kanban s historií) import životopisu přes OpenAI (PDF, DOCX nebo text, s náhledem před uložením a hlídáním rozpočtu v administraci) veřejný AI radar profesí (/ai-radar, 53 profesí, data v `lib/Radar/professions.php`) a F3: hledání nabídek napříč zdroji (Bundesagentur, Arbeitnow, Remotive, Adzuna, Jooble) s odstraněním duplicit a skóre shody s profilem, hlídaná hledání, hlídání kariérních stránek firem (Greenhouse, Lever, Ashby, Recruitee, Workable, SmartRecruiters, Personio), upozornění v aplikaci, web push a e-mailový souhrn (`lib/Feeds/`, `lib/Notify/`, cron `tools/cron.php`). Plán a rozsah jsou v [PLAN.md](PLAN.md), mapa obrazovek ve [wireframes/README.md](wireframes/README.md).
 
 ## Stav
 
@@ -9,7 +9,7 @@ Fáze F2 (MVP) – hotový základ:
 - blog: výpis s kategoriemi a stránkováním, detail s obsahem a sdílením, RSS, sitemap, llms.txt,
 - účty: registrace, přihlášení, ověření e-mailu, obnova hesla,
 - administrace: přehled, uživatelé, pseudonymní produktová analytika, správa článků s blokovým editorem a nahráváním obrázků (WebP), migrace databáze,
-- PWA základ: manifest, service worker (push handler připravený, odběr notifikací zatím ne).
+- PWA: manifest, service worker, web push (RFC 8291 + VAPID bez knihoven, `lib/Notify/WebPush.php`).
 
 Statistiky návštěvnosti (Admin → Návštěvnost) běží na modulu ze skillu „statistiky-webu“, zabudovaném do MariaDB: bez cookies a bez IP adres, roboti zvlášť (`lib/Stats/`, `src/js/navstevy.js`, tabulky `stats_*`).
 

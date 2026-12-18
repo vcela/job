@@ -9,9 +9,10 @@
 | Vývoj se sledováním změn | `npm run watch` |
 | Lokální migrace DB | `php tools/migrate.php` |
 | Lokální admin | `php tools/create-admin.php email "Jméno"` |
+| Cron ručně (lokálně) | `php tools/cron.php` |
 | Lokální server | ze složky nad `job/`: `php -S localhost:8000 job/tools/dev-router.php` |
 
-Composer zatím není potřeba (žádné PHP závislosti). Až přibude (PDF, web push), spustí se lokálně a složka `vendor/` se nahraje přes FTP.
+Composer není potřeba (žádné PHP závislosti; web push je napsaný nad OpenSSL).
 
 ## 0. Ověření serveru (jednorázově, před prvním nasazením)
 
@@ -45,7 +46,11 @@ Vytvoř z `config.example.php`. Klíče (jen názvy, hodnoty patří jen na serv
 - `security.app_key` – 64 hex znaků (`php -r "echo bin2hex(random_bytes(32));"`), slouží k pseudonymizaci analytiky; **po spuštění neměnit**
 - `security.hsts` – `true` až po ověření, že HTTPS funguje
 - `setup_token` – náhodný řetězec jen pro první instalaci, potom vymazat
-- `openai.api_key`, `vapid.*` – zatím nevyužité (další fáze)
+- `openai.api_key` – viz AI níže
+- `vapid.subject` – kontakt pro push služby (`mailto:…`); samotné klíče se vytvoří v administraci (viz Nabídky a upozornění)
+- `feeds.adzuna.app_id`, `feeds.adzuna.app_key` – registrace zdarma na developer.adzuna.com (DE, AT, CH, IT, ES, GB)
+- `feeds.jooble.CZ`, `feeds.jooble.DE`… – klíč Jooble pro každou zemi zvlášť (jooble.org/api/about)
+- `cron_key` – náhodný řetězec aspoň 16 znaků, jen když Webglobe cron volá URL
 
 ## 3. Databáze a první spuštění (bez SSH)
 
@@ -101,9 +106,22 @@ Pozor: žádná složka v kořeni aplikace se nesmí jmenovat stejně jako URL c
 - `lib/Stats/geoip-country.mmdb` = DB-IP Lite (CC BY 4.0), novější verze: https://db-ip.com/db/download/ip-to-country-lite
 - Veřejné stránky nenastavují žádnou cookie; session vzniká až s formulářem nebo přihlášením.
 
+## Nabídky a upozornění (F3)
+
+- Migrace `006_feeds.sql` (Admin → Databáze).
+- Admin → **Zdroje a upozornění**: zapínání zdrojů, tlačítko „Otestovat všechny zdroje“ (ukáže počet nabídek, čas a chybu), test kariérní stránky firmy, stav cronu a vytvoření klíčů pro web push.
+- Zdroje bez klíče: Bundesagentur für Arbeit (DE), Arbeitnow (DE + remote), Remotive (remote). S klíčem: Adzuna, Jooble. Výsledky se drží 6 hodin v `feed_jobs`/`feed_queries`, staré nabídky se mažou po 60 dnech.
+- Kariérní stránky firem: Greenhouse, Lever, Ashby, Recruitee, Workable, SmartRecruiters, Personio (veřejná API, bez klíče). Rozpozná se z adresy kariérní stránky u firmy.
+- Web push: klíče VAPID vytvoří tlačítko v administraci a uloží je do tabulky `app_settings` (soukromý klíč nikdy do Gitu ani do configu v repozitáři). Nové klíče odhlásí všechna zařízení.
+- E-mailový souhrn chodí ráno (7–10 h) denně, nebo v pondělí, podle volby uživatele.
+
 ## 6. Cron
 
-Zatím žádný. Další fáze (stahování nabídek, notifikace, úklid) přidají `tools/cron.php` – interval nastavíme v administraci Webglobe.
+Nastav v administraci Webglobe **každou hodinu** jednu z variant:
+- PHP skript: `tools/cron.php` (cesta na FTP `/public/job/tools/cron.php`; složka `tools/` je z webu zamčená, ale cron ji spustí přes PHP CLI),
+- nebo URL: `https://czech-this.com/job/cron/<cron_key>` (hodnota z `config.php`).
+
+Cron hlídá uložená hledání (každé jednou denně), kariérní stránky firem, připomínky trackeru, posílá push (mimo klidové hodiny uživatele) a e-mailové souhrny a uklízí stará data. Běh je chráněný zámkem, dva běhy se nepřekryjí. Poslední běh a výsledek je v Admin → Zdroje a upozornění.
 
 ## 7. Zálohy
 
