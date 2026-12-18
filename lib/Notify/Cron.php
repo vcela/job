@@ -111,6 +111,17 @@ final class Cron
                 $n++;
             }
         }
+        $steps = Db::all(
+            "SELECT s.*, u.locale FROM roadmap_steps s JOIN goals g ON g.id = s.goal_id AND g.active = 1
+             JOIN users u ON u.id = s.user_id AND u.deleted_at IS NULL
+             WHERE s.done_at IS NULL AND s.due IS NOT NULL AND s.due <= CURDATE() AND s.reminded_at IS NULL LIMIT 200"
+        );
+        foreach ($steps as $st) {
+            Lang::set($st['locale'] ?: 'cs');
+            Notifications::add((int) $st['user_id'], 'goal', t('notify.step_due', ['title' => $st['title']]), null, '/app/cil#kroky');
+            Db::run('UPDATE roadmap_steps SET reminded_at = NOW() WHERE id = ?', [$st['id']]);
+            $n++;
+        }
         return $n;
     }
 

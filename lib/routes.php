@@ -49,6 +49,22 @@ return [
     ['POST', '/app/push/odhlasit', 'Notifications@unsubscribe', ['auth' => 'user']],
     ['POST', '/app/push/test', 'Notifications@test', ['auth' => 'user']],
 
+    ['GET', '/app/dotazniky', 'Guide@quizzes', ['auth' => 'user']],
+    ['GET|POST', '/app/dotazniky/{code}', 'Guide@quiz', ['auth' => 'user']],
+    ['GET', '/app/cesty', 'Guide@paths', ['auth' => 'user']],
+    ['GET', '/app/cesty/matice', 'Guide@matrix', ['auth' => 'user']],
+    ['POST', '/app/cesty/cil', 'Guide@setGoal', ['auth' => 'user']],
+    ['POST', '/app/cesty/napady', 'Guide@ideas', ['auth' => 'user']],
+    ['POST', '/app/cesty/napad-cil', 'Guide@ideaGoal', ['auth' => 'user']],
+    ['GET|POST', '/app/muj-radar', 'Guide@radar', ['auth' => 'user']],
+    ['GET', '/app/cil', 'Guide@goal', ['auth' => 'user']],
+    ['POST', '/app/cil/krok', 'Guide@addStep', ['auth' => 'user']],
+    ['POST', '/app/cil/krok/{id}/hotovo', 'Guide@toggleStep', ['auth' => 'user']],
+    ['POST', '/app/cil/krok/{id}/termin', 'Guide@dueStep', ['auth' => 'user']],
+    ['POST', '/app/cil/krok/{id}/smazat', 'Guide@deleteStep', ['auth' => 'user']],
+    ['POST', '/app/cil/krok/{id}/tracker', 'Guide@stepTracker', ['auth' => 'user']],
+    ['POST', '/app/cil/zrusit', 'Guide@abandon', ['auth' => 'user']],
+
     ['GET|POST', '/app/cv', 'Cv@index', ['auth' => 'user']],
     ['GET|POST', '/app/cv/nahled', 'Cv@review', ['auth' => 'user']],
 

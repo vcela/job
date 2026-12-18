@@ -22,6 +22,7 @@ final class Ai extends Controller
             Settings::set('ai.price_out', $num($this->request->input('price_out'), 0, 1000));
             Settings::set('ai.monthly_budget', $num($this->request->input('monthly_budget'), 0, 100000));
             Settings::set('ai.cv_daily_limit', (string) max(0, min(100, $this->request->int('cv_daily_limit', 3))));
+            Settings::set('ai.ideas_daily_limit', (string) max(0, min(100, $this->request->int('ideas_daily_limit', 3))));
             Session::flash('success', 'Nastavení AI je uložené.');
             redirect(url('/admin/ai'));
         }
@@ -36,6 +37,7 @@ final class Ai extends Controller
                 'price_out' => Settings::get('ai.price_out', '0.50'),
                 'monthly_budget' => Settings::get('ai.monthly_budget', '5'),
                 'cv_daily_limit' => Settings::get('ai.cv_daily_limit', '3'),
+                'ideas_daily_limit' => Settings::get('ai.ideas_daily_limit', '3'),
             ],
             'hasKey' => Budget::hasKey(),
             'spend' => Budget::monthSpend(),

@@ -115,6 +115,13 @@ Pozor: žádná složka v kořeni aplikace se nesmí jmenovat stejně jako URL c
 - Web push: klíče VAPID vytvoří tlačítko v administraci a uloží je do tabulky `app_settings` (soukromý klíč nikdy do Gitu ani do configu v repozitáři). Nové klíče odhlásí všechna zařízení.
 - E-mailový souhrn chodí ráno (7–10 h) denně, nebo v pondělí, podle volby uživatele.
 
+## Průvodce a AI (F4)
+
+- Migrace `007_guide.sql` (tabulky `quiz_results`, `goals`, `roadmap_steps`, `own_ideas`, sloupec `profiles.radar_slug`, nastavení `ai.ideas_daily_limit`).
+- Doporučení kariérních cest počítá aplikace sama (bez AI) z profilu, dotazníků a redakčních vlastností profesí v `lib/Guide/traits.php` (typ RIASEC, platové pásmo 1–5, náročnost přechodu, klíčová slova). Při přidání profese do AI radaru přidej i řádek sem.
+- AI se volá jen pro „Vytvoř si to sám“ (3 nápady na vlastní projekt, funkce `own_ideas` v Admin → AI a náklady, denní limit `ai.ideas_daily_limit`).
+- Cron posílá připomínky kroků k cíli v den termínu.
+
 ## 6. Cron
 
 Nastav v administraci Webglobe **každou hodinu** jednu z variant:

@@ -9,17 +9,19 @@ $items = [
     ['overview', '/app', 'appnav.overview', 'home'],
     ['profile', '/app/profil', 'appnav.profile', 'about'],
     ['ikigai', '/app/ikigai', 'appnav.ikigai', 'ikigai'],
+    ['quizzes', '/app/dotazniky', 'appnav.quizzes', 'dotazniky'],
+    ['paths', '/app/cesty', 'appnav.paths', 'cesty'],
+    ['goal', '/app/cil', 'appnav.goal', 'cil'],
     ['search', '/app/hledani', 'appnav.search', 'hledani'],
     ['jobs', '/app/nabidky', 'appnav.jobs', 'work'],
     ['companies', '/app/firmy', 'appnav.companies', 'firmy'],
     ['tracker', '/app/tracker', 'appnav.tracker', 'tracker'],
     ['cv', '/app/cv', 'appnav.cv', 'cv'],
     ['notifications', '/app/upozorneni', 'appnav.notifications', 'notifikace'],
-    ['radar', '/ai-radar', 'appnav.radar', 'radar'],
+    ['radar', '/app/muj-radar', 'appnav.radar', 'radar'],
 ];
 $unread = Auth::id() ? \App\Notify\Notifications::unread((int) Auth::id()) : 0;
 $soon = [
-    ['appnav.paths', 'cesty'],
     ['appnav.simulator', 'simulator'],
 ];
 ?>

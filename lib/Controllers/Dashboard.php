@@ -23,6 +23,7 @@ final class Dashboard extends Controller
             'completeness' => Profile::completeness($userId),
             'trackerCounts' => Tracker::counts($userId),
             'upcoming' => Tracker::upcoming($userId),
+            'goal' => \App\Guide\Goals::active($userId),
         ], 'app');
     }
 }

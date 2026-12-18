@@ -7,7 +7,7 @@ $missing = $completeness['missing'];
 $ikigaiDone = $ikigai['completed_at'] !== null;
 $ikigaiStarted = $ikigai['step'] > 1;
 $nextLinks = ['ikigai' => '/app/ikigai'];
-$soon = [['cesty', 'appnav.paths'], ['simulator', 'appnav.simulator']];
+$soon = [['simulator', 'appnav.simulator']];
 $trackerTotal = array_sum($trackerCounts);
 ?>
 <header class="page-intro">
@@ -46,6 +46,21 @@ $trackerTotal = array_sum($trackerCounts);
     <?php endif; ?>
   </section>
 </div>
+
+<?php if ($goal): ?>
+<section class="panel panel--dark goal-hero" aria-labelledby="goal-h">
+  <h2 class="panel__title" id="goal-h"><?= e(t('goal.mine')) ?>: <?= e($goal['title']) ?></h2>
+  <progress class="goal-hero__bar" max="100" value="<?= (int) $goal['progress'] ?>" aria-label="<?= e(t('goal.progress', ['n' => (string) $goal['progress']])) ?>"></progress>
+  <p><?= e(t('goal.progress', ['n' => (string) $goal['progress']])) ?><?php if ($goal['next']): ?> · <?= e(t('goal.next')) ?> <strong><?= e($goal['next']['title']) ?></strong><?php endif; ?></p>
+  <p><a class="btn btn--accent btn--sm" href="<?= e(url('/app/cil')) ?>"><?= e(t('goal.steps')) ?></a></p>
+</section>
+<?php else: ?>
+<section class="panel" aria-labelledby="goal-h">
+  <h2 class="panel__title" id="goal-h"><?= e(t('paths.title')) ?></h2>
+  <p class="panel__text"><?= e(t('paths.lede')) ?></p>
+  <p><a class="btn btn--accent btn--sm" href="<?= e(url('/app/cesty')) ?>"><?= e(t('quiz.to_paths')) ?></a> <a class="btn btn--ghost btn--sm" href="<?= e(url('/app/dotazniky')) ?>"><?= e(t('quiz.title')) ?></a></p>
+</section>
+<?php endif; ?>
 
 <section class="panel" aria-labelledby="tr-h">
   <h2 class="panel__title" id="tr-h"><?= e(t('dash.tracker')) ?></h2>
