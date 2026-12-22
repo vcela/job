@@ -28,6 +28,39 @@ final class Relocate
     }
 
     /** @return list<string> lowercase country codes */
+    public const REGIONS = [
+        'near' => ['cz', 'sk', 'pl', 'de', 'at', 'ch'],
+        'west' => ['nl', 'be', 'lu', 'fr', 'ie', 'gb'],
+        'south' => ['it', 'es', 'pt'],
+        'north' => ['dk', 'se', 'no', 'fi'],
+        'overseas' => ['ca', 'au', 'nz'],
+    ];
+
+    /** @return array<string, list<array>> countries grouped by region, in region order. */
+    public static function byRegion(array $countries): array
+    {
+        $out = array_fill_keys(array_keys(self::REGIONS), []);
+        foreach (self::REGIONS as $region => $codes) {
+            foreach ($codes as $code) {
+                foreach ($countries as $c) {
+                    if ($c['code'] === $code) {
+                        $out[$region][] = $c;
+                    }
+                }
+            }
+        }
+        return $out;
+    }
+
+    private static ?array $portals = null;
+
+    /** Homepage of a job portal for a country, or null when unknown. */
+    public static function portalUrl(string $name, string $code): ?string
+    {
+        self::$portals ??= require __DIR__ . '/portals.php';
+        return self::$portals[$name . '@' . $code] ?? self::$portals[$name] ?? null;
+    }
+
     public static function codes(): array
     {
         return array_keys(self::raw());

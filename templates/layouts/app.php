@@ -9,6 +9,7 @@
 <div class="app-shell">
 <?= component('app-nav', ['active' => $nav ?? 'overview']) ?>
 <main id="main" class="app-shell__main" tabindex="-1">
+<?= component('breadcrumbs', ['path' => $currentPath ?? '/', 'current' => $crumb ?? ($meta['title'] ?? '')]) ?>
 <?= component('flash', ['items' => Session::takeFlash()]) ?>
 <?= $content ?>
 </main>

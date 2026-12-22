@@ -12,6 +12,13 @@ $lists = [['ai', 'radar.ai_takes'], ['human', 'radar.human_keeps'], ['learn', 'r
     <p class="radar-meta"><a href="<?= e(url('/ai-radar')) ?>">← <?= e(t('radar.back')) ?></a></p>
   </header>
 
+  <?php if ($p['about'] !== ''): ?>
+  <section class="radar-about" aria-labelledby="about-h">
+    <h2 class="radar-about__title" id="about-h"><?= e(t('radar.about')) ?></h2>
+    <p class="radar-about__text"><?= e($p['about']) ?></p>
+  </section>
+  <?php endif; ?>
+
   <dl class="radar-facts">
     <div class="radar-facts__item radar-facts__item--<?= e($p['trend']) ?>"><dt><?= e(t('radar.trend')) ?></dt><dd><?= e(t('radar.t_' . $p['trend'])) ?></dd></div>
     <div class="radar-facts__item"><dt><?= e(t('radar.exposure')) ?></dt><dd><?= component('exposure', ['exp' => $p['exp'], 'size' => 'md']) ?></dd></div>

@@ -12,6 +12,7 @@ final class Relocate extends Controller
     {
         $countries = Data::all();
         $this->view('pages/relocate', [
+            'crumb' => t('nav.relocate'),
             'meta' => [
                 'title' => t('relo.meta_title'),
                 'description' => t('relo.meta_description'),
@@ -36,6 +37,7 @@ final class Relocate extends Controller
         $title = t('relo.detail_title', ['name' => $c['name']]);
         $url = abs_url('/relokace/' . $code);
         $this->view('pages/relocate-detail', [
+            'crumb' => $c['name'],
             'meta' => ['title' => $title, 'description' => $c['summary'], 'canonical' => $url, 'alternates' => true],
             'c' => $c,
             'others' => array_diff_key(Data::all(), [$code => 1]),

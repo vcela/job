@@ -7,6 +7,8 @@
     $key = (string) \App\Core\Config::get('ctr.bot_key', '');
     if ($key === '' || !function_exists('curl_init')) return;
     $path = $_SERVER['REQUEST_URI'] ?? '/';
+    // Never send URLs carrying secret tokens (e-mail verification, password reset, Google sign-in).
+    if (preg_match('#/(overeni|nove-heslo)/|/prihlaseni/google#', $path)) return;
     $ip = $_SERVER['REMOTE_ADDR'] ?? '';
     register_shutdown_function(function () use ($ua, $path, $ip, $key) {
         if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();

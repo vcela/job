@@ -15,6 +15,7 @@ import { initIkigaiDiagram } from '../../components/ikigai-diagram/ikigai-diagra
 import { initSimulator } from '../../components/sim-chart/sim-chart.js';
 import { initBlockEditor, initCoverUpload } from '../../components/block-editor/block-editor.js';
 import { initReloChecklists } from '../../components/relo-checklist/relo-checklist.js';
+import { initToc } from '../../components/toc/toc.js';
 
 document.documentElement.classList.replace('no-js', 'js');
 
@@ -73,5 +74,6 @@ ready(() => {
   initKoiStreams();
   initPushToggle();
   initReloChecklists();
+  initToc();
   initServiceWorker();
 });

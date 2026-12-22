@@ -1,0 +1,32 @@
+.country-tiles {
+  display: grid; gap: var(--sp-6);
+  &__group { display: grid; gap: var(--sp-3); min-width: 0; }
+  &__title { margin: 0; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  &__list { display: grid; gap: var(--sp-3); margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+  &__item { min-width: 0; }
+  &__link {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); height: 100%;
+    padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); box-shadow: var(--out-sm); color: var(--ink); text-decoration: none;
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+    &:hover { transform: translateY(-2px); box-shadow: var(--out); }
+    &:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 3px; }
+  }
+  &__stamp {
+    display: grid; place-items: center; width: 46px; height: 34px; border: 2px dashed var(--faint); border-radius: var(--r-sm); transform: rotate(-4deg);
+    font-family: var(--font-mono); font-size: 14px; font-weight: 600; letter-spacing: .12em; color: var(--ink);
+    transition: transform var(--dur) var(--ease-pop);
+  }
+  &__link:hover &__stamp { transform: rotate(3deg) scale(1.06); }
+  &__item--visa &__stamp { border-color: var(--error); }
+  &__item--bilateral &__stamp { border-color: var(--accent-strong); }
+  &__item--holiday &__stamp { border-color: var(--success); }
+  &__body { display: grid; gap: 2px; min-width: 0; }
+  &__name { font-weight: 700; font-size: 16px; }
+  &__meta { font-size: 12.5px; color: var(--muted); }
+  &__arrow { color: var(--orange); font-weight: 700; transition: transform var(--dur) var(--ease); }
+  &__link:hover &__arrow { transform: translateX(3px); }
+  @media (prefers-reduced-motion: reduce) {
+    &__link, &__stamp, &__arrow { transition: none; }
+    &__link:hover, &__link:hover &__stamp, &__link:hover &__arrow { transform: none; }
+  }
+}

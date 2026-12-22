@@ -21,7 +21,7 @@ if (!empty($meta['alternates'])) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="czech-this-verify" content="29f96780157b678fdb3626a36ec4ff8d">
-<?php if ($ctrReport ?? true): ?><script defer src="https://report.czech-this.com/ctr.js" data-site="CkGrhovSZjXH"></script>
+<?php if (($ctrReport ?? true) && !preg_match('#^/(overeni|nove-heslo)/|^/prihlaseni/google#', $currentPath ?? '')): // never send secret tokens in URLs to the report ?><script defer src="https://report.czech-this.com/ctr.js" data-site="CkGrhovSZjXH"></script>
 <?php endif; ?>
 <title><?= e($title) ?></title>
 <meta name="description" content="<?= e($desc) ?>">

@@ -37,6 +37,7 @@ final class Play extends Controller
             $answers = (array) ($this->request->post['a'] ?? []);
         }
         $this->view('pages/test', [
+            'crumb' => t('test.crumb'),
             'meta' => ['title' => t('test.meta_title'), 'description' => t('test.meta_desc'), 'canonical' => abs_url('/test'), 'alternates' => true],
             'def' => $def,
             'answers' => $answers,

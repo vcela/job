@@ -16,7 +16,7 @@
   &__meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   &__title { font-size: 20px; line-height: 1.25; }
   &__perex { font-size: 15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  &__more { display: inline-flex; gap: 6px; margin-top: var(--sp-2); color: var(--accent-text); font-weight: 700; font-size: 14px; transition: gap var(--dur), color var(--dur); }
+  &__more { display: inline-flex; gap: 6px; margin-top: var(--sp-2); color: var(--ink); span { color: var(--orange); } font-weight: 700; font-size: 14px; transition: gap var(--dur), color var(--dur); }
 
   &--featured &__link { grid-template-columns: 1.1fr 1fr; grid-template-rows: none;
     @media (max-width: @bp-md) { grid-template-columns: 1fr; } }

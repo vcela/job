@@ -8,6 +8,7 @@
 <a class="skip-link" href="#main"><?= e(t('nav.skip')) ?></a>
 <?= component('site-header') ?>
 <main id="main" class="site-main" tabindex="-1">
+<?php if (($status ?? 200) === 200): ?><?= component('breadcrumbs', ['path' => $currentPath ?? '/', 'current' => $crumb ?? ($meta['title'] ?? '')]) ?><?php endif; ?>
 <?= component('flash', ['items' => Session::takeFlash()]) ?>
 <?= $content ?>
 </main>

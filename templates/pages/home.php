@@ -87,9 +87,16 @@ for ($i = 1; $i <= 4; $i++) {
   <a class="btn btn--primary radar-teaser__more" href="<?= e(url('/ai-radar')) ?>"><?= e(t('home.radar_more', ['n' => count($radarAll)])) ?></a>
 </section>
 
+<section class="section relo-teaser" id="relokace" aria-labelledby="relo-h">
+  <?php $reloAll = App\Relocate\Relocate::all(); $reloPick = array_values(array_filter(array_map(static fn(string $k): ?array => $reloAll[$k] ?? null, ['de', 'at', 'nl', 'ie', 'gb', 'no']))); ?>
+  <?= component('section-head', ['eyebrow' => t('home.relo_eyebrow'), 'title' => t('home.relo_h2'), 'id' => 'relo-h', 'icon' => 'relokace', 'lede' => t('home.relo_p', ['n' => count($reloAll)])]) ?>
+  <?= component('country-tiles', ['countries' => $reloPick]) ?>
+  <a class="btn btn--primary relo-teaser__more" href="<?= e(url('/relokace')) ?>"><?= e(t('home.relo_more', ['n' => count($reloAll)])) ?></a>
+</section>
+
 <section class="section" id="kroky" aria-labelledby="kroky-h">
   <?= component('section-head', ['eyebrow' => t('home.steps_eyebrow'), 'title' => t('home.steps_h2'), 'id' => 'kroky-h', 'icon' => 'simulator']) ?>
-  <ol class="grid grid--4 steps">
+  <ol class="home-steps">
     <?php foreach ([['ikigai', 1], ['cesty', 2], ['simulator', 3], ['cv', 4]] as [$ic, $n]): ?>
       <li><?= component('feature-card', ['icon' => $ic, 'step' => sprintf('%02d', $n), 'title' => t("home.s{$n}_t"), 'text' => t("home.s{$n}_d")]) ?></li>
     <?php endforeach; ?>

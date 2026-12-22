@@ -41,6 +41,7 @@ final class Blog extends Controller
         $catName = $category ? $category['name_' . $lang] : null;
 
         $this->view('pages/blog-list', [
+            'crumb' => $catName ?? t('nav.blog'),
             'meta' => [
                 'title' => ($catName ? $catName . ' · ' : '') . t('blog.meta_title') . ($page > 1 ? ' · ' . t('blog.page', ['n' => $page]) : ''),
                 'description' => t('blog.meta_description'),
@@ -74,6 +75,7 @@ final class Blog extends Controller
         // Without a translation the language switch leads to the other language's blog instead of a 404.
         \App\Core\View::share('langSwitch', $translation ? url('/blog/' . $translation['slug'], $translation['lang']) : url('/blog', $a['lang'] === 'cs' ? 'en' : 'cs'));
         $this->view('pages/blog-detail', [
+            'crumb' => $a['title'],
             'meta' => [
                 'title' => $a['seo_title'] ?: $a['title'],
                 'description' => $a['seo_description'] ?: mb_substr(strip_tags($a['perex']), 0, 160),

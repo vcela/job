@@ -23,24 +23,8 @@ $url = abs_url('/blog/' . $a['slug']);
             'publisher' => ['@type' => 'Organization', 'name' => 'Czech Th!s', 'url' => 'https://czech-this.com/'],
             'keywords' => $tags ? implode(', ', $tags) : null,
         ]),
-        [
-            '@type' => 'BreadcrumbList',
-            'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Job Ikigai', 'item' => abs_url('/')],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Blog', 'item' => abs_url('/blog')],
-                ['@type' => 'ListItem', 'position' => 3, 'name' => $a['title']],
-            ],
-        ],
     ],
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
-
-<nav class="breadcrumbs" aria-label="<?= e(t('blog.breadcrumb')) ?>">
-  <ol>
-    <li><a href="<?= e(url('/')) ?>"><?= e(t('blog.home')) ?></a></li>
-    <li><a href="<?= e(url('/blog')) ?>">Blog</a></li>
-    <?php if ($cat): ?><li><a href="<?= e(url('/blog/kategorie/' . $a['category_slug'])) ?>"><?= e($cat) ?></a></li><?php endif; ?>
-  </ol>
-</nav>
 
 <article class="article">
   <header class="article__head">
@@ -61,12 +45,7 @@ $url = abs_url('/blog/' . $a['slug']);
   <div class="article__layout">
     <div class="prose"><?= $html ?></div>
     <aside class="article__aside">
-      <?php if (count($toc) > 1): ?>
-        <nav class="toc" aria-label="<?= e(t('blog.toc')) ?>">
-          <p class="toc__title"><?= e(t('blog.toc')) ?></p>
-          <ol><?php foreach ($toc as $h): ?><li><a href="#<?= e($h['id']) ?>"><?= e($h['text']) ?></a></li><?php endforeach; ?></ol>
-        </nav>
-      <?php endif; ?>
+      <?= component('toc', ['items' => $toc, 'label' => t('blog.toc')]) ?>
       <?= component('share', ['url' => $url, 'title' => $a['title']]) ?>
     </aside>
   </div>

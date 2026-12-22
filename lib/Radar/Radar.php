@@ -25,6 +25,20 @@ final class Radar
         return self::$raw;
     }
 
+    private static ?array $about = null;
+
+    /** Plain description of what the job involves, keyed by slug and language. */
+    private static function about(string $slug, string $lang): string
+    {
+        if (self::$about === null) {
+            self::$about = [];
+            foreach (glob(__DIR__ . '/about/*.php') ?: [] as $file) {
+                self::$about += require $file;
+            }
+        }
+        return self::$about[$slug][$lang] ?? self::$about[$slug]['cs'] ?? '';
+    }
+
     private static function shape(string $slug, array $p, string $lang): array
     {
         $t = $p[$lang] ?? $p['cs'];
@@ -39,6 +53,7 @@ final class Radar
             'related' => $p['related'],
             'name' => $t['name'],
             'summary' => $t['summary'],
+            'about' => self::about($slug, $lang),
             'ai' => $split($t['ai']),
             'human' => $split($t['human']),
             'learn' => $split($t['learn']),
@@ -91,7 +106,7 @@ final class Radar
             if ($trend !== null && $p['trend'] !== $trend) {
                 continue;
             }
-            $hay = $p['slug'] . ' ' . $p['name'] . ' ' . $p['summary'] . ' ' . ($raw[$p['slug']]['cs']['name'] ?? '') . ' ' . ($raw[$p['slug']]['en']['name'] ?? '');
+            $hay = $p['slug'] . ' ' . $p['name'] . ' ' . $p['summary'] . ' ' . $p['about'] . ' ' . ($raw[$p['slug']]['cs']['name'] ?? '') . ' ' . ($raw[$p['slug']]['en']['name'] ?? '');
             if ($q !== '' && !str_contains(\App\Feeds\Text::fold($hay), $q)) {
                 continue;
             }

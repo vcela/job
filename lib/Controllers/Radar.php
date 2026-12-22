@@ -15,6 +15,7 @@ final class Radar extends Controller
         $q = mb_substr(trim((string) $this->request->input('q', '')), 0, 60);
         $filtered = $cat !== null || $trend !== null || $q !== '';
         $this->view('pages/radar', [
+            'crumb' => t('nav.radar'),
             'meta' => [
                 'title' => t('radar.meta_title'),
                 'description' => t('radar.meta_description'),
@@ -46,6 +47,7 @@ final class Radar extends Controller
             Events::track('radar_view', ['slug' => $slug]);
         }
         $this->view('pages/radar-detail', [
+            'crumb' => $p['name'],
             'meta' => [
                 'title' => t('radar.detail_title', ['name' => $p['name']]),
                 'description' => $p['summary'],

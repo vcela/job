@@ -216,6 +216,11 @@
 .radar-cta { display: grid; gap: var(--sp-3); justify-items: start;
   &__title { font-size: var(--size-h3); color: var(--on-dark); }
   p { color: var(--on-dark); max-width: 60ch; } }
+.radar-about {
+  display: grid; gap: var(--sp-2); max-width: 760px; margin: var(--sp-5) 0 var(--sp-4); padding: var(--sp-5); border-radius: var(--r-lg); box-shadow: var(--out);
+  &__title { margin: 0; font-size: 20px; }
+  &__text { margin: 0; font-size: 17px; line-height: 1.6; color: var(--ink); }
+}
 .radar-facts {
   display: grid; gap: var(--sp-3); margin: var(--sp-5) 0 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
   &__item { display: grid; gap: 6px; padding: var(--sp-4); border-radius: var(--r-md); box-shadow: var(--inset-sm); border-left: 5px solid transparent;
@@ -232,10 +237,10 @@
   &__title { font-size: 18px; }
   &__list { display: grid; gap: var(--sp-2); padding: 0; list-style: none;
     li { position: relative; padding-left: 22px; }
-    li::before { content: '→'; position: absolute; left: 0; font-weight: 700; color: var(--accent-text); } }
+    li::before { content: '→'; position: absolute; left: 0; font-weight: 700; color: var(--orange); } }
 }
 
-.radar-teaser { display: grid; gap: var(--sp-5); &__more { justify-self: start; } }
+.radar-teaser, .relo-teaser { display: grid; gap: var(--sp-5); } .radar-teaser__more, .relo-teaser__more { justify-self: start; }
 
 // Search, saved searches and notifications.
 .search-form {
