@@ -1,5 +1,6 @@
 <?php
 return [
+    'footer.credit' => 'Made by',
     'radar.c_science' => 'Science and research',
     'radar.c_industry' => 'Manufacturing and industry',
     'radar.c_services' => 'Personal services and safety',
