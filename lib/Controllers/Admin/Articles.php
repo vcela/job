@@ -25,6 +25,13 @@ final class Articles extends Controller
         ], 'admin');
     }
 
+    public function import(): void
+    {
+        $r = \App\Repos\ArticleImport::run((int) Auth::id());
+        Session::flash('success', "Načteno jako koncepty: {$r['added']}, přeskočeno (už existují): {$r['skipped']}.");
+        redirect(url('/admin/clanky'));
+    }
+
     public function create(): void
     {
         if ($this->request->isPost()) {

@@ -1,0 +1,115 @@
+{
+  "translation_key": "prenositelne-dovednosti",
+  "order": 4,
+  "lang": "en",
+  "slug": "transferable-skills-for-a-new-field",
+  "title": "You're not starting from zero: the skills you can take to a new field",
+  "perex": "\"I only know how to do what I do.\" That sentence keeps a lot of people in jobs that do not suit them. Yet most of what you have learned over the years is not tied to a single field. Elsewhere it just goes by a different name.",
+  "category_slug": "karierni-prechod",
+  "tags": [
+    "transferable skills",
+    "career change",
+    "CV"
+  ],
+  "status": "draft",
+  "published_at": null,
+  "cover_path": "/job/assets/img/blog/prenositelne-dovednosti.webp",
+  "cover_alt": "An origami koi leaps from a grey pond towards a yellow one",
+  "seo_title": "Transferable skills: what to take to a new field",
+  "seo_description": "Changing fields does not mean starting from zero. How to find your transferable skills, translate them for a new field and back them up with examples.",
+  "reading_minutes": 3,
+  "body": [
+    {
+      "type": "p",
+      "text": "When you change fields, it is easy to focus on what you lack. A certificate, experience, vocabulary, contacts. What you can already do feels so obvious that it never makes it into your CV. Turn it around and start with the second column."
+    },
+    {
+      "type": "h2",
+      "text": "The skills employers want"
+    },
+    {
+      "type": "p",
+      "text": "[The World Economic Forum](https://www.weforum.org/publications/the-future-of-jobs-report-2025/digest/) asked more than a thousand large employers which skills matter most to them. Analytical thinking came first, with seven out of ten companies calling it essential. Next came resilience and adaptability, followed by leadership and influence."
+    },
+    {
+      "type": "p",
+      "text": "Notice that none of these belongs to one field. A warehouse worker who finds out why the stock count does not add up is thinking analytically, and so is a technician tracing a fault."
+    },
+    {
+      "type": "p",
+      "text": "The same survey expects 39% of today's skills to change or become outdated by 2030. So people who stay in their field will be learning too. Having to learn something new does not put career changers at a disadvantage."
+    },
+    {
+      "type": "h2",
+      "text": "How to find what you carry with you"
+    },
+    {
+      "type": "h3",
+      "text": "Start with situations, not qualities"
+    },
+    {
+      "type": "p",
+      "text": "\"I am a good communicator\" tells nobody anything, not even you. Think instead of three situations from recent years when something went well. For each, write down:"
+    },
+    {
+      "type": "list",
+      "text": "What was going on, and why was it hard?\nWhat exactly did you do?\nHow did it turn out?"
+    },
+    {
+      "type": "h3",
+      "text": "Pull out the verbs"
+    },
+    {
+      "type": "p",
+      "text": "Calmed. Planned. Calculated. Explained. Repaired. Negotiated. The verbs are your skills, and unlike a job title, you can take them anywhere."
+    },
+    {
+      "type": "h3",
+      "text": "Translate them for the new field"
+    },
+    {
+      "type": "p",
+      "text": "This is where people most often get stuck. The person across the table does not know your field, so the translation is up to you. A few examples:"
+    },
+    {
+      "type": "list",
+      "text": "**A waiter in a packed restaurant** handles priorities under pressure and demanding customers. In customer support or operations, that is an ordinary day.\n**A teacher** can break a complex thing into steps and hold a group's attention. Corporate trainers need that, and so do people who roll out new software.\n**A warehouse shift leader** plans, watches stock and deals with outages. That is not far from logistics planning.\n**A developer** turns unclear requests into tasks and looks for the causes of errors. That is useful in product management and analysis."
+    },
+    {
+      "type": "p",
+      "text": "These are illustrations, not a guarantee of a job offer. They do show what a translation should look like: from a specific activity to a specific need."
+    },
+    {
+      "type": "h2",
+      "text": "What to do about real gaps"
+    },
+    {
+      "type": "p",
+      "text": "Something will be missing, and it helps to name it precisely. Go through five to ten adverts for a role that attracts you and note what keeps coming up. Then sort it:"
+    },
+    {
+      "type": "list",
+      "text": "**You cannot do without it.** A required qualification, a licence, a certain level of a language.\n**You can learn it in a few weeks.** A specific tool, the basics of the field, the terminology.\n**The job itself will teach you.** Company procedures, internal systems."
+    },
+    {
+      "type": "p",
+      "text": "Check the first group before you put money and time into the change. For the second, set yourself one small project that shows the skill. A finished piece of work is more convincing than \"I am a fast learner\"."
+    },
+    {
+      "type": "callout",
+      "text": "**A formula for your CV:** verb + what + for whom + result. For example: \"I trained six new colleagues, so they could run a shift on their own a week earlier.\" Only write what really happened and what you can talk about in an interview."
+    },
+    {
+      "type": "h2",
+      "text": "Get some help"
+    },
+    {
+      "type": "p",
+      "text": "The [Transferable skills](/job/en/app/dotazniky/transfer) questionnaire takes about four minutes, and the result feeds straight into your recommendations, even if your skills come from a completely different field. If you have your CV at hand, you can [import your skills from it](/job/en/app/cv) into your profile. You check everything before anything is saved."
+    },
+    {
+      "type": "p",
+      "text": "Then look in [Career paths](/job/en/app/cesty), especially at the **hybrid** band. It holds occupations where you bring part of the knowledge with you and learn the rest. And before you hand in your notice, read [how to try a new direction first](/job/en/blog/career-change-without-a-leap)."
+    }
+  ]
+}

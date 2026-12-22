@@ -1,0 +1,111 @@
+{
+  "translation_key": "smysluplna-prace",
+  "order": 2,
+  "lang": "en",
+  "slug": "you-can-build-meaningful-work",
+  "title": "You don't have to find meaningful work. You can also build it",
+  "perex": "Two people do the same job for the same money. One counts the hours until the shift ends, the other finds meaning in it. Why is that, and what can you take from it before you hand in your notice?",
+  "category_slug": "ikigai",
+  "tags": [
+    "meaningful work",
+    "job crafting",
+    "job satisfaction"
+  ],
+  "status": "draft",
+  "published_at": null,
+  "cover_path": "/job/assets/img/blog/smysluplna-prace.webp",
+  "cover_alt": "A creased sheet of paper is folded step by step into an origami koi",
+  "seo_title": "Meaningful work: how to build it without quitting",
+  "seo_description": "Two people in the same role can see their work completely differently. What research says about meaningful work, and three ways to reshape your job.",
+  "reading_minutes": 3,
+  "body": [
+    {
+      "type": "p",
+      "text": "We often talk about meaningful work as if it were a property of the occupation. A doctor has it, an accountant does not. Research shows something more interesting: a lot depends on your relationship to your work. And to some extent, that can be changed."
+    },
+    {
+      "type": "h2",
+      "text": "A job, a career or a calling"
+    },
+    {
+      "type": "p",
+      "text": "The psychologist Amy Wrzesniewski and her colleagues described [three ways people see their work](https://works.swarthmore.edu/fac-psychology/193):"
+    },
+    {
+      "type": "list",
+      "text": "**A job** is mainly a source of money. Life happens elsewhere.\n**A career** is a way up. You enjoy progress, recognition, the next step.\n**A calling** is work that fulfils you in itself and that you feel is useful to others."
+    },
+    {
+      "type": "p",
+      "text": "In a study of 196 employees, those who could be clearly placed split into three groups of similar size. Their occupation alone did not explain it. Even a small group of 24 administrative assistants at a college split in much the same way. Same title on the business card, completely different relationship to the work."
+    },
+    {
+      "type": "p",
+      "text": "None of the three is wrong. Seeing work as a source of money is an honest position if it suits you. The trouble starts when you want something other than what you have."
+    },
+    {
+      "type": "h2",
+      "text": "What goes along with meaning"
+    },
+    {
+      "type": "p",
+      "text": "[A review of 44 studies covering more than 23,000 people](https://ideas.repec.org/a/bla/jomstd/v56y2019i3p500-528.html) found that meaningful work is very strongly linked to satisfaction, engagement and commitment to the organisation. The link with performance, as people rated it themselves, was weaker. So meaning will not automatically make anyone the best performer. It does show in how you feel at work."
+    },
+    {
+      "type": "h2",
+      "text": "The cleaners who helped people heal"
+    },
+    {
+      "type": "p",
+      "text": "A well-known example comes from research in which [Amy Wrzesniewski and Jane Dutton](https://cdn.shopify.com/s/files/1/0813/8179/files/Wrzesniewski_Dutton_2001.pdf) describe hospital cleaners. Some did only the necessary minimum. Others took on small extra tasks, talked more with patients and staff, and saw themselves as part of the healing. Same hospital, same position, different work."
+    },
+    {
+      "type": "p",
+      "text": "The authors call this **job crafting**: reshaping a job from the inside. There are three ways to do it."
+    },
+    {
+      "type": "h3",
+      "text": "1. Change what you do"
+    },
+    {
+      "type": "p",
+      "text": "Add a little more of what you enjoy and do well, and try to cut back on what drains you. Do you like explaining things? Offer to train a new colleague. Tired of the same report every week? Find out whether it can be automated."
+    },
+    {
+      "type": "h3",
+      "text": "2. Change who you do it with"
+    },
+    {
+      "type": "p",
+      "text": "Meaning often comes through people. Arrange to meet someone your work really helps, or join a project with colleagues you want to learn from."
+    },
+    {
+      "type": "h3",
+      "text": "3. Change how you look at it"
+    },
+    {
+      "type": "p",
+      "text": "Finish the sentence: \"I do this so that...\" An IT specialist in a warehouse is not just tuning a database, but making sure people get their parcels on time. This is not a trick to talk yourself into something. You are simply tracing where your work really leads."
+    },
+    {
+      "type": "h2",
+      "text": "When it is not enough"
+    },
+    {
+      "type": "p",
+      "text": "Reshaping a job from the inside has its limits. If your boss is wearing you down, the pay is poor or the company does something you cannot stand behind, a new perspective will not fix it. Then it is more honest to start looking elsewhere. A good test is to spend a month deliberately reshaping your work. If nothing changes at all, at least you know the problem is not you."
+    },
+    {
+      "type": "callout",
+      "text": "**A task for this week:** every evening for five days, write down one thing at work that gave you energy and one that took it away. On Friday, look for what repeats. Grow the first list, shrink the second."
+    },
+    {
+      "type": "h2",
+      "text": "What next"
+    },
+    {
+      "type": "p",
+      "text": "Your Friday list is useful in the app too. Whatever gives you energy belongs in the \"what you love\" circle of the [ikigai questionnaire](/job/en/app/ikigai). And if you find that you do want a different job, [Career paths](/job/en/app/cesty) will show you directions close to your field, on its edges and completely outside it. For each one you will see why it suits you and which of the four circles is the weakest."
+    }
+  ]
+}

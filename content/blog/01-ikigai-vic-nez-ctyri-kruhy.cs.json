@@ -1,0 +1,99 @@
+{
+  "translation_key": "ikigai-vic-nez-ctyri-kruhy",
+  "order": 1,
+  "lang": "cs",
+  "slug": "ikigai-neni-jen-ctyri-kruhy",
+  "title": "Ikigai není jen čtyři kruhy. Co znamená a jak ho použít v kariéře",
+  "perex": "Čtyři prolínající se kruhy zná skoro každý. Méně se ví, že nepocházejí z Japonska a že původní význam ikigai je mnohem obyčejnější. A pro hledání smyslu v práci je to dobrá zpráva.",
+  "category_slug": "ikigai",
+  "tags": [
+    "ikigai",
+    "smysl práce",
+    "sebepoznání"
+  ],
+  "status": "draft",
+  "published_at": null,
+  "cover_path": "/job/assets/img/blog/ikigai.webp",
+  "cover_alt": "Origami kapr koi pluje středem čtyř překrývajících se papírových kruhů",
+  "seo_title": "Ikigai: co opravdu znamená a jak ho použít v kariéře",
+  "seo_description": "Slavný diagram čtyř kruhů nevznikl v Japonsku. Zjisti, co ikigai znamená doopravdy, k čemu se kruhy přesto hodí a jak s nimi najít další kariérní krok.",
+  "reading_minutes": 3,
+  "body": [
+    {
+      "type": "p",
+      "text": "Když si do vyhledávače napíšeš „ikigai“, vyskočí na tebe obrázek čtyř kruhů: co miluješ, v čem jsi dobrý, co svět potřebuje a za co ti zaplatí. Uprostřed má ležet tvoje ikigai. Vypadá to jako stará japonská moudrost, jenže obrázek je mladší než chytré telefony."
+    },
+    {
+      "type": "h2",
+      "text": "Odkud se vzaly čtyři kruhy"
+    },
+    {
+      "type": "p",
+      "text": "[Diagram smyslu nakreslil v roce 2011](https://ikigaitribe.com/ikigai/ikigai-misunderstood/) španělský autor Andrés Zuzunaga a slovo ikigai v něm vůbec nebylo. To doplnil až v roce 2014 blogger Marc Winn, když [ve svém článku spojil diagram s japonským pojmem](https://ikigaitribe.com/ikigai/podcast05/), na který narazil v přednášce o dlouhověkosti. Obrázek se rozletěl po světě a od té doby se obojí bere jako jedno a totéž."
+    },
+    {
+      "type": "p",
+      "text": "V Japonsku přitom ikigai znamená něco prostšího: to, díky čemu má člověk pocit, že stojí za to žít. [Lidé ho nacházejí hlavně v každodenních věcech](https://ikigaitribe.com/ikigai/ikigai-misunderstood/) a nemusí mít nic společného s penězi ani s kariérou. Může to být ranní káva, zahrada, vnoučata nebo sbor ve čtvrtek večer. A klidně toho může být víc najednou."
+    },
+    {
+      "type": "h2",
+      "text": "Proč na tom záleží"
+    },
+    {
+      "type": "p",
+      "text": "Pocit, že život stojí za to, zřejmě není jen hezká myšlenka. [Japonská studie z oblasti Ósaki](https://pure.fujita-hu.ac.jp/en/publications/sense-of-life-worth-living-ikigai-and-mortality-in-japan-ohsaki-s/) sledovala přes 43 tisíc dospělých zhruba sedm let. Lidé, kteří uvedli, že ikigai nemají, měli asi 1,5krát vyšší riziko úmrtí než ti, kteří ho měli. Studie ukazuje souvislost, ne příčinu. Přesto je to dobrý důvod nebrat smysl jako luxus, který počká do důchodu."
+    },
+    {
+      "type": "h2",
+      "text": "Největší omyl: jedna dokonalá práce"
+    },
+    {
+      "type": "p",
+      "text": "Obrázek s jedním bodem uprostřed svádí k představě, že někde existuje jediná práce, která splní všechno. Kdo ji nemá, ten prý ještě nehledal dost. Tohle očekávání umí pěkně svázat ruce."
+    },
+    {
+      "type": "p",
+      "text": "Zkus se na to podívat jinak:"
+    },
+    {
+      "type": "list",
+      "text": "**Smysl nemusí celý přijít z práce.** Práce, která tě slušně živí a nechá ti energii na to, co miluješ, je v pořádku.\n**Kruhy se mění.** Co tě bavilo ve dvaceti, nemusí platit ve čtyřiceti. A to, co svět potřebuje, se teď kvůli AI mění rychleji než dřív.\n**Prázdné místo je informace.** Když ti jeden kruh chybí, víš, na čem pracovat jako první."
+    },
+    {
+      "type": "h2",
+      "text": "K čemu se kruhy přesto hodí"
+    },
+    {
+      "type": "p",
+      "text": "Diagram tedy není japonská tradice. Jako pracovní pomůcka ale funguje dobře, protože tě donutí položit si čtyři různé otázky a neskončit u jediné. Nejužitečnější nebývá střed, ale místa, kde něco chybí:"
+    },
+    {
+      "type": "list",
+      "text": "**Baví tě to a jde ti to, ale nikdo za to neplatí.** Zkus malou zakázku nebo přivýdělek a ověř, jestli o to někdo stojí.\n**Jde ti to a platí tě, ale nebaví tě to.** Typická chvíle na přechod. Hledej obor, kde využiješ, co umíš, ale na něčem, co ti dává smysl.\n**Baví tě to a svět to potřebuje, ale ještě to neumíš.** Pomůže kurz nebo malý projekt, na kterém se to naučíš.\n**Umíš to a je po tom poptávka, ale něco ti v tom chybí.** Možná nejde o obor, ale o lidi, tempo nebo prostředí."
+    },
+    {
+      "type": "h2",
+      "text": "Zkus to za deset minut"
+    },
+    {
+      "type": "p",
+      "text": "Vezmi papír, nebo si otevři [ikigai dotazník v Job Ikigai](/job/app/ikigai). Ke každému kruhu napiš aspoň tři věci, klidně jen slovy. Nepřemýšlej nad tím, jestli zní dost vznešeně. Pomůžou ti tyhle otázky:"
+    },
+    {
+      "type": "list",
+      "text": "**Co miluješ:** U čeho zapomínáš na čas?\n**V čem jsi dobrý:** S čím za tebou ostatní chodí pro radu?\n**Co svět potřebuje:** Komu nebo čemu by se ti chtělo pomáhat?\n**Za co ti zaplatí:** Za co ti už někdy někdo zaplatil, i mimo hlavní práci?"
+    },
+    {
+      "type": "p",
+      "text": "Pak se podívej, který kruh je nejprázdnější. Tam začni. Pokud je to „co svět potřebuje“, projdi si [AI radar profesí](/job/ai-radar) a všímej si oborů, kde poptávka po lidech roste."
+    },
+    {
+      "type": "callout",
+      "text": "Neptej se jen „jaká práce je moje ikigai?“. Zeptej se: „Co by musel obsahovat můj běžný týden, abych se na něj těšil?“ Na to se odpovídá mnohem snáz a dá se s tím hned něco dělat."
+    },
+    {
+      "type": "p",
+      "text": "Jestli zjistíš, že práci vlastně měnit nechceš, jen ti v ní něco schází, pokračuj článkem o tom, [jak si smysl v práci postavit](/job/blog/smysluplna-prace-se-da-postavit)."
+    }
+  ]
+}

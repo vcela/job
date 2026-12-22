@@ -26,7 +26,7 @@ $pct = $budget > 0 ? min(100, (int) round($spend / $budget * 100)) : 100;
         <thead><tr><th scope="col">Funkce</th><th scope="col">Volání</th><th scope="col">Chyby</th><th scope="col">Tokeny vstup / výstup</th><th scope="col">Cena</th></tr></thead>
         <tbody>
           <?php foreach ($byFeature as $r): ?>
-          <tr><td><?= e(['cv_import' => 'Import CV', 'own_ideas' => 'Nápady na projekt'][$r['feature']] ?? $r['feature']) ?></td><td><?= (int) $r['calls'] ?></td><td><?= (int) $r['errors'] ?></td><td><?= e(number_format((int) $r['tin'], 0, ',', ' ')) ?> / <?= e(number_format((int) $r['tout'], 0, ',', ' ')) ?></td><td><?= e($usd($r['cost'])) ?></td></tr>
+          <tr><td><?= e(['cv_import' => 'Import CV', 'own_ideas' => 'Nápady na projekt', 'cv_tailor' => 'CV na míru', 'cover_letter' => 'Motivační dopis'][$r['feature']] ?? $r['feature']) ?></td><td><?= (int) $r['calls'] ?></td><td><?= (int) $r['errors'] ?></td><td><?= e(number_format((int) $r['tin'], 0, ',', ' ')) ?> / <?= e(number_format((int) $r['tout'], 0, ',', ' ')) ?></td><td><?= e($usd($r['cost'])) ?></td></tr>
           <?php endforeach; ?>
         </tbody>
       </table>
@@ -50,6 +50,8 @@ $pct = $budget > 0 ? min(100, (int) round($spend / $budget * 100)) : 100;
       <?= component('field', ['name' => 'monthly_budget', 'id' => 'ai-budget', 'label' => 'Měsíční rozpočet ($)', 'value' => $settings['monthly_budget'], 'attrs' => ['inputmode' => 'decimal']]) ?>
       <?= component('field', ['name' => 'cv_daily_limit', 'id' => 'ai-cv', 'label' => 'Importů CV na uživatele a den', 'value' => $settings['cv_daily_limit'], 'attrs' => ['inputmode' => 'numeric']]) ?>
       <?= component('field', ['name' => 'ideas_daily_limit', 'id' => 'ai-ideas', 'label' => 'Návrhů vlastního projektu na uživatele a den', 'value' => $settings['ideas_daily_limit'], 'attrs' => ['inputmode' => 'numeric']]) ?>
+      <?= component('field', ['name' => 'tailor_daily_limit', 'id' => 'ai-tailor', 'label' => 'CV na míru na uživatele a den', 'value' => $settings['tailor_daily_limit'], 'attrs' => ['inputmode' => 'numeric']]) ?>
+      <?= component('field', ['name' => 'letter_daily_limit', 'id' => 'ai-letter', 'label' => 'Motivačních dopisů na uživatele a den', 'value' => $settings['letter_daily_limit'], 'attrs' => ['inputmode' => 'numeric']]) ?>
       <div><button class="btn btn--accent btn--sm" type="submit">Uložit</button></div>
     </form>
   </section>

@@ -24,6 +24,7 @@ final class Dashboard extends Controller
             'trackerCounts' => Tracker::counts($userId),
             'upcoming' => Tracker::upcoming($userId),
             'goal' => \App\Guide\Goals::active($userId),
+            'journey' => \App\Play\Journey::load($userId),
         ], 'app');
     }
 }

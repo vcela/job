@@ -1,0 +1,111 @@
+{
+  "translation_key": "ktere-profese-porostou",
+  "order": 6,
+  "lang": "en",
+  "slug": "which-jobs-will-grow-and-how-to-read-forecasts",
+  "title": "Which jobs will grow by 2035, and how not to get lost in the forecasts",
+  "perex": "Healthcare, engineering, care, data. Lists of the jobs of the future repeat themselves, but few come with instructions for reading them. Here you get both, including figures for Czechia.",
+  "category_slug": "budoucnost-profesi",
+  "tags": [
+    "future of jobs",
+    "labour market",
+    "Czechia"
+  ],
+  "status": "draft",
+  "published_at": null,
+  "cover_path": "/job/assets/img/blog/profese-rust.webp",
+  "cover_alt": "An origami koi rises above paper columns that first fall and then grow",
+  "seo_title": "Which jobs will grow by 2035 in Czechia and worldwide",
+  "seo_description": "What Cedefop and the World Economic Forum say about growing and shrinking jobs, why shrinking fields still hire, and how to choose your direction.",
+  "reading_minutes": 4,
+  "body": [
+    {
+      "type": "p",
+      "text": "A labour market forecast is a bit like a weather forecast for next month. It will not tell you whether you will get wet on Thursday, but it will tell you not to pack sandals for December. Once you know what you can and cannot read from it, it is quite useful for choosing your next direction."
+    },
+    {
+      "type": "h2",
+      "text": "What is expected worldwide"
+    },
+    {
+      "type": "p",
+      "text": "At the start of 2025 the [World Economic Forum](https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/) estimated that 170 million jobs will be created and 92 million will disappear by 2030. It is based on a survey of more than a thousand large companies. In other words, these are employers' expectations, not a done deal."
+    },
+    {
+      "type": "list",
+      "text": "**The most new jobs** will come in occupations you meet every day: farming, delivery, construction and sales. Care work, such as nursing, and teaching will grow too.\n**The fastest growth** will be in [technology roles](https://www.weforum.org/publications/the-future-of-jobs-report-2025/digest/): big data, AI and fintech specialists and software developers.\n**The decline** will mainly hit cashiers, administrative assistants, postal clerks, bank tellers and data entry clerks."
+    },
+    {
+      "type": "p",
+      "text": "The difference between the first two points matters. A field that grows by tens of per cent from a small base can offer fewer jobs than a large field that grows slowly."
+    },
+    {
+      "type": "h2",
+      "text": "What is expected in Czechia"
+    },
+    {
+      "type": "p",
+      "text": "The [EU agency Cedefop](https://www.cedefop.europa.eu/files/skills_forecast_-_czechia_2025.pdf) has a forecast for Czechia up to 2035. Employment should grow only slightly, by about 0.2% a year. What happens inside that number is more interesting:"
+    },
+    {
+      "type": "list",
+      "text": "**Professionals**, meaning the more demanding expert occupations, should gain the most jobs and account for about a third of all job openings.\n**Services and sales** will offer about 18% of openings.\n**Drivers and mobile plant operators** about 8%. Personal service workers, science and engineering professionals and personal care workers 7% each.\n**Clerks** are expected to lose the most jobs.\nIn public services, growth will be driven by **healthcare**."
+    },
+    {
+      "type": "p",
+      "text": "And you do not necessarily need a degree. About half of the openings should be for people with medium-level qualifications and 46% for those with high-level ones. Only about three in a hundred will be left for people with low qualifications."
+    },
+    {
+      "type": "h2",
+      "text": "Three things the headlines leave out"
+    },
+    {
+      "type": "h3",
+      "text": "Shrinking fields will have vacancies too"
+    },
+    {
+      "type": "p",
+      "text": "People retire or move on, and someone has to replace them. According to Cedefop, this generally creates more openings than growth does. A declining field can therefore be a good choice for a few years. You just need to know where you will go from there."
+    },
+    {
+      "type": "h3",
+      "text": "Growth does not mean good conditions"
+    },
+    {
+      "type": "p",
+      "text": "Demand for an occupation says nothing about the pay, the shifts or whether you would enjoy it. That is why it helps to look at the outlook together with earnings and with what gives you energy."
+    },
+    {
+      "type": "h3",
+      "text": "Growing jobs change as well"
+    },
+    {
+      "type": "p",
+      "text": "Software developers are among the growing occupations, even though AI already writes much of the routine code. That is why our [AI radar](/job/en/ai-radar/vyvojar-softwaru) gives them both growth and a fairly high AI impact. The demand is for people who can design a system and check the result."
+    },
+    {
+      "type": "h2",
+      "text": "How to choose your direction"
+    },
+    {
+      "type": "list",
+      "text": "**Cross out what you do not want.** If you cannot stand the sight of blood, forget about nursing, however fast it grows.\n**Look for your version of the field.** Healthcare also needs technicians, coordinators and data analysts. Energy needs salespeople as well as electricians.\n**Compare two or three occupations, not thirty.** For each, find out the pay, the length of training and what an ordinary day looks like.\n**Check the job adverts.** A forecast covers a whole country, adverts show your region."
+    },
+    {
+      "type": "callout",
+      "text": "A growing field gives you a tailwind. But you have to choose the direction for yourself, or you will not last long in it."
+    },
+    {
+      "type": "h2",
+      "text": "Where to start"
+    },
+    {
+      "type": "p",
+      "text": "You can browse the [AI radar of occupations](/job/en/ai-radar) without signing up. Filter the growing ones and open those that catch your eye, for example [registered nurse](/job/en/ai-radar/zdravotni-sestra), [electrician](/job/en/ai-radar/elektrikar) or [heat pump installer](/job/en/ai-radar/montaznik-tepelnych-cerpadel). Our ratings are an editorial estimate based on public studies, and for each occupation you will also find what to learn."
+    },
+    {
+      "type": "p",
+      "text": "Once you log in, the [Money × fun](/job/en/app/cesty/matice) chart shows where earnings meet what you enjoy. The bigger the bubble, the better the outlook. And when you have a favourite, try [a small experiment](/job/en/blog/career-change-without-a-leap) before you dive in head first."
+    }
+  ]
+}

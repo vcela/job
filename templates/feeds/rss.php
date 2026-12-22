@@ -1,7 +1,7 @@
 <?= '<?xml version="1.0" encoding="UTF-8"?>' . "\n" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>JOB · Blog</title>
+  <title>Job Ikigai · Blog</title>
   <link><?= e(abs_url('/blog', $lang)) ?></link>
   <atom:link href="<?= e(abs_url('/blog/feed.xml', $lang)) ?>" rel="self" type="application/rss+xml"/>
   <description><?= e(t('blog.meta_description')) ?></description>

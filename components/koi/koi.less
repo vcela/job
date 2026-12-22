@@ -1,0 +1,91 @@
+// Origami koi. Every facet has its own colour variable; body joints are nested groups t1 > t2 > t3.
+.koi { display: inline-block; width: var(--koi-size, 120px); line-height: 0; --koi-beat: 2.4s;
+  --koi-s1: #1b1e24;
+  --koi-s2: #21252c;
+  --koi-s3: #282c34;
+  --koi-s4: #3a3f49;
+  --koi-s5: #4d525c;
+  --koi-s6: #676b71;
+  --koi-p1: #d8d1c3;
+  --koi-p3: #f6f3ec;
+  --koi-a1: #d18d00;
+  --koi-a2: #e8a200;
+  --koi-a3: #ffb800;
+  --koi-a4: #ffc42a;
+  --koi-pe: #f6f3ec;
+  --koi-pu: #111111;
+}
+.koi--on-dark { --koi-s1: #4a505b; --koi-s2: #555b67; --koi-s3: #616874; --koi-s4: #727986; --koi-s5: #878e9a; --koi-s6: #9ea4ae; }
+.koi__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.koi__svg polygon { stroke-width: .3; stroke-linejoin: round; transition: fill .5s, stroke .5s; }
+.koi__s1 { fill: var(--koi-s1); stroke: var(--koi-s1); }
+.koi__s2 { fill: var(--koi-s2); stroke: var(--koi-s2); }
+.koi__s3 { fill: var(--koi-s3); stroke: var(--koi-s3); }
+.koi__s4 { fill: var(--koi-s4); stroke: var(--koi-s4); }
+.koi__s5 { fill: var(--koi-s5); stroke: var(--koi-s5); }
+.koi__s6 { fill: var(--koi-s6); stroke: var(--koi-s6); }
+.koi__p1 { fill: var(--koi-p1); stroke: var(--koi-p1); }
+.koi__p3 { fill: var(--koi-p3); stroke: var(--koi-p3); }
+.koi__a1 { fill: var(--koi-a1); stroke: var(--koi-a1); }
+.koi__a2 { fill: var(--koi-a2); stroke: var(--koi-a2); }
+.koi__a3 { fill: var(--koi-a3); stroke: var(--koi-a3); }
+.koi__a4 { fill: var(--koi-a4); stroke: var(--koi-a4); }
+.koi__pe { fill: var(--koi-pe); stroke: var(--koi-pe); }
+.koi__pu { fill: var(--koi-pu); stroke: var(--koi-pu); }
+
+// Gilding: one body part turns gold per level.
+.koi--l1 .koi__g1, .koi--l2 .koi__g1, .koi--l3 .koi__g1, .koi--l4 .koi__g1 { fill: var(--koi-a4); stroke: var(--koi-a4); }
+.koi--l1 .koi__g1:nth-of-type(even), .koi--l2 .koi__g1:nth-of-type(even), .koi--l3 .koi__g1:nth-of-type(even), .koi--l4 .koi__g1:nth-of-type(even) { fill: var(--koi-a3); stroke: var(--koi-a3); }
+.koi--l2 .koi__g2, .koi--l3 .koi__g2, .koi--l4 .koi__g2 { fill: var(--koi-a1); stroke: var(--koi-a1); }
+.koi--l2 .koi__g2:nth-of-type(even), .koi--l3 .koi__g2:nth-of-type(even), .koi--l4 .koi__g2:nth-of-type(even) { fill: var(--koi-a2); stroke: var(--koi-a2); }
+.koi--l3 .koi__g3, .koi--l4 .koi__g3 { fill: var(--koi-a4); stroke: var(--koi-a4); }
+.koi--l3 .koi__g3:nth-of-type(even), .koi--l4 .koi__g3:nth-of-type(even) { fill: var(--koi-a3); stroke: var(--koi-a3); }
+.koi--l4 .koi__g4 { fill: var(--koi-a1); stroke: var(--koi-a1); }
+.koi--l4 .koi__g4:nth-of-type(even) { fill: var(--koi-a2); stroke: var(--koi-a2); }
+
+.koi__turn { transform-origin: 60px 50px; transform: rotate(-24deg); transition: transform .6s cubic-bezier(.34, 1.3, .5, 1); }
+.koi--flat .koi__turn { transform: none; }
+.koi__t1 { transform-origin: 72px 50px; }
+.koi__t2 { transform-origin: 46px 50px; }
+.koi__t3 { transform-origin: 24px 50px; }
+.koi__fu { transform-origin: 78px 38px; }
+.koi__fd { transform-origin: 78px 62px; }
+.koi__all { transform-origin: 60px 50px; }
+.koi__eye { transform-box: fill-box; transform-origin: 50% 50%; }
+.koi__drop { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+.koi--sleep .koi__turn { transform: rotate(4deg); }
+.koi--sleep .koi__eye { transform: scaleY(.12); }
+
+// Progress stream: the koi swims along a track, --koi-p is 0-100.
+.koi-stream { position: relative; height: 84px; --koi-p: 0; }
+.koi-stream__track { position: absolute; left: 0; right: 0; bottom: 8px; height: 14px; border-radius: 999px; box-shadow: inset 2px 2px 5px var(--nd), inset -2px -2px 5px var(--nl); overflow: hidden; }
+.koi-stream__fill { display: block; height: 100%; border-radius: inherit; background: var(--accent); width: calc(var(--koi-p) * 1%); transition: width 1.1s cubic-bezier(.22, .7, .3, 1); }
+.koi-stream .koi { --koi-size: 76px; position: absolute; bottom: 20px; left: calc((100% - 76px) * var(--koi-p) / 100); transition: left 1.1s cubic-bezier(.22, .7, .3, 1); }
+
+@keyframes koi-bend { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes koi-fin { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(8deg); } }
+@keyframes koi-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }
+@keyframes koi-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+@keyframes koi-jump { 0% { transform: translate(0, 0); } 18% { transform: translate(-8px, 12px) rotate(8deg); } 52% { transform: translate(8px, -34px) rotate(-22deg); } 80% { transform: translate(4px, 5px) rotate(24deg); } 100% { transform: translate(0, 0); } }
+@keyframes koi-notice { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 60% { transform: rotate(10deg); } }
+@keyframes koi-drop { 0% { opacity: 0; transform: translateY(0) scale(.4); } 25% { opacity: 1; } 60% { transform: translateY(-34px) scale(1.2); } 100% { opacity: 0; transform: translateY(8px) scale(.6); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .koi__t1 { animation: koi-bend var(--koi-beat) ease-in-out infinite; }
+  .koi__t2 { animation: koi-bend var(--koi-beat) calc(var(--koi-beat) * -.15) ease-in-out infinite; }
+  .koi__t3 { animation: koi-bend var(--koi-beat) calc(var(--koi-beat) * -.3) ease-in-out infinite; }
+  .koi__fu { animation: koi-fin var(--koi-beat) ease-in-out infinite; }
+  .koi__fd { animation: koi-fin var(--koi-beat) ease-in-out infinite reverse; }
+  .koi__eye { animation: koi-blink 4.6s infinite; }
+  .koi--swim { --koi-beat: .7s; }
+  .koi--sleep { --koi-beat: 6s; }
+  .koi--sleep .koi__eye { animation: none; }
+  .koi--sleep .koi__all { animation: koi-breathe 5s ease-in-out infinite; }
+  .koi--notice .koi__all { animation: koi-notice .6s ease-in-out 2; }
+  .koi--jump .koi__all { animation: koi-jump 1.2s cubic-bezier(.4, 0, .4, 1); }
+  .koi--jump .koi__drop { animation: koi-drop .8s .55s ease-out both; }
+  .koi--jump .koi__drop--2 { animation-delay: .62s; }
+  .koi--jump .koi__drop--3 { animation-delay: .5s; }
+  .koi--jump .koi__drop--4 { animation-delay: .6s; }
+}
+@media (prefers-reduced-motion: reduce) { .koi-stream .koi, .koi-stream__fill, .koi__turn, .koi__svg polygon { transition: none; } }

@@ -1,0 +1,99 @@
+{
+  "translation_key": "ikigai-vic-nez-ctyri-kruhy",
+  "order": 1,
+  "lang": "en",
+  "slug": "ikigai-is-more-than-four-circles",
+  "title": "Ikigai is more than four circles: what it means and how to use it in your career",
+  "perex": "Almost everyone has seen the four overlapping circles. Fewer people know that they did not come from Japan, and that ikigai originally means something far more ordinary. If you are looking for meaning at work, that is good news.",
+  "category_slug": "ikigai",
+  "tags": [
+    "ikigai",
+    "meaningful work",
+    "self-discovery"
+  ],
+  "status": "draft",
+  "published_at": null,
+  "cover_path": "/job/assets/img/blog/ikigai.webp",
+  "cover_alt": "An origami koi swims through the centre of four overlapping paper circles",
+  "seo_title": "Ikigai: what it really means and how to use it at work",
+  "seo_description": "The famous four-circle diagram did not come from Japan. Learn what ikigai really means, why the circles still help and how to use them for your next step.",
+  "reading_minutes": 4,
+  "body": [
+    {
+      "type": "p",
+      "text": "Type \"ikigai\" into a search engine and you get a picture of four circles: what you love, what you are good at, what the world needs and what you can be paid for. Your ikigai is supposed to sit in the middle. It looks like ancient Japanese wisdom, yet the picture is younger than the smartphone."
+    },
+    {
+      "type": "h2",
+      "text": "Where the four circles came from"
+    },
+    {
+      "type": "p",
+      "text": "[The diagram of purpose was drawn in 2011](https://ikigaitribe.com/ikigai/ikigai-misunderstood/) by the Spanish author Andrés Zuzunaga, and the word ikigai was nowhere in it. It was added in 2014 by the blogger Marc Winn, who [combined the diagram with the Japanese term](https://ikigaitribe.com/ikigai/podcast05/) after coming across it in a talk about living longer. The picture spread around the world, and the two have been treated as one ever since."
+    },
+    {
+      "type": "p",
+      "text": "In Japan, ikigai means something simpler: whatever makes life feel worth living. [People mostly find it in everyday things](https://ikigaitribe.com/ikigai/ikigai-misunderstood/), and it does not have to involve money or a career. It can be a morning coffee, a garden, grandchildren or choir practice on Thursday evenings. You can also have several at once."
+    },
+    {
+      "type": "h2",
+      "text": "Why it matters"
+    },
+    {
+      "type": "p",
+      "text": "Feeling that life is worth living seems to be more than a nice idea. [A Japanese study from the Ohsaki region](https://pure.fujita-hu.ac.jp/en/publications/sense-of-life-worth-living-ikigai-and-mortality-in-japan-ohsaki-s/) followed more than 43,000 adults for about seven years. People who said they had no ikigai had roughly 1.5 times the risk of dying compared with those who had one. The study shows a link, not a cause. Still, it is a good reason not to treat meaning as a luxury that can wait until retirement."
+    },
+    {
+      "type": "h2",
+      "text": "The biggest misunderstanding: one perfect job"
+    },
+    {
+      "type": "p",
+      "text": "A picture with a single point in the middle suggests that somewhere there is one job that ticks every box, and that if you do not have it, you have not looked hard enough. That expectation can leave you completely stuck."
+    },
+    {
+      "type": "p",
+      "text": "Try looking at it this way:"
+    },
+    {
+      "type": "list",
+      "text": "**Meaning does not have to come entirely from work.** A job that pays you fairly and leaves you energy for what you love is perfectly fine.\n**The circles change.** What you enjoyed at twenty may not hold at forty. And with AI, what the world needs is shifting faster than it used to.\n**An empty space is information.** If one circle is missing, you know what to work on first."
+    },
+    {
+      "type": "h2",
+      "text": "Why the circles are still useful"
+    },
+    {
+      "type": "p",
+      "text": "So the diagram is not a Japanese tradition. As a working tool it does its job well, because it makes you ask four different questions instead of just one. The most useful part is often not the centre but the places where something is missing:"
+    },
+    {
+      "type": "list",
+      "text": "**You love it and you are good at it, but nobody pays for it.** Try one small commission or side job and see whether anyone wants it.\n**You are good at it and it pays, but you do not enjoy it.** A typical moment for a change. Look for a field that uses what you can do on something you care about.\n**You love it and the world needs it, but you cannot do it yet.** A course or a small project will teach you.\n**You can do it and there is demand, but something is missing.** It may not be the field at all, but the people, the pace or the environment."
+    },
+    {
+      "type": "h2",
+      "text": "Try it in ten minutes"
+    },
+    {
+      "type": "p",
+      "text": "Take a piece of paper, or open the [ikigai questionnaire in Job Ikigai](/job/en/app/ikigai). Write at least three things for each circle, single words are fine. Do not worry about whether they sound noble enough. These questions will help:"
+    },
+    {
+      "type": "list",
+      "text": "**What you love:** What makes you lose track of time?\n**What you are good at:** What do people come to you for advice about?\n**What the world needs:** Who or what would you like to help?\n**What you can be paid for:** What has someone already paid you for, even outside your main job?"
+    },
+    {
+      "type": "p",
+      "text": "Then see which circle is the emptiest and start there. If it is \"what the world needs\", browse the [AI radar of occupations](/job/en/ai-radar) and look for fields where demand for people is growing."
+    },
+    {
+      "type": "callout",
+      "text": "Do not only ask \"which job is my ikigai?\" Ask: \"What would an ordinary week need to contain for me to look forward to it?\" That is much easier to answer, and you can act on it straight away."
+    },
+    {
+      "type": "p",
+      "text": "If you find that you do not really want to change jobs, and something is just missing in the one you have, read on about [how to build meaning into your work](/job/en/blog/you-can-build-meaningful-work)."
+    }
+  ]
+}

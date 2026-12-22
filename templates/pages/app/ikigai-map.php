@@ -6,8 +6,13 @@
   <a class="btn btn--ghost btn--sm page-intro__action" href="<?= e(url('/app/ikigai/krok/1')) ?>"><?= e(t('ikigai.edit')) ?></a>
 </header>
 
-<section class="panel">
+<section class="panel ikigai-koi">
   <?= component('ikigai-map', ['data' => $ik, 'levels' => $levels]) ?>
+  <div class="ikigai-koi__fish" data-koi-click="jump">
+    <?= component('koi', ['level' => count(array_filter($levels)), 'label' => t('ikigai.koi_label', ['n' => count(array_filter($levels))])]) ?>
+    <p class="field__hint"><?= e(t('ikigai.koi_hint')) ?></p>
+  </div>
+  <?= component('share-form', ['kind' => 'ikigai', 'items' => true]) ?>
 </section>
 
 <?php if ($insights): ?>

@@ -1,5 +1,5 @@
 <section class="auth-card">
-  <?php if ($admin): ?><p class="eyebrow"><?= icon('ikigai', 'eyebrow__icon') ?>[ JOB · ADMIN ]</p><?php endif; ?>
+  <?php if ($admin): ?><p class="eyebrow"><?= icon('ikigai', 'eyebrow__icon') ?>[ Job Ikigai · ADMIN ]</p><?php endif; ?>
   <h1 class="auth-card__title"><?= e($admin ? 'Administrace' : t('auth.login_title')) ?></h1>
   <form method="post" action="<?= e($admin ? url('/admin/prihlaseni') : url('/prihlaseni')) ?>" class="form">
     <?= csrf_field() ?>
@@ -15,6 +15,7 @@
     <button class="btn btn--accent btn--block" type="submit"><?= e(t('auth.login_btn')) ?></button>
   </form>
   <?php if (!$admin): ?>
+    <?= component('google-button', []) ?>
     <p class="auth-card__alt"><a href="<?= e(url('/zapomenute-heslo')) ?>"><?= e(t('auth.forgot_link')) ?></a></p>
     <p class="auth-card__alt"><?= e(t('auth.no_account')) ?> <a href="<?= e(url('/registrace')) ?>"><?= e(t('nav.start')) ?></a></p>
   <?php endif; ?>

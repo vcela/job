@@ -1,0 +1,71 @@
+@import (reference) '../../src/less/tokens.less';
+
+.cv-doc {
+  display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 18px;
+  width: 100%; min-width: 0; min-height: 297mm; padding: 14mm; background: #fff; color: var(--ink);
+  border-radius: var(--r-sm); box-shadow: var(--out-lg);
+  font-size: 13px; line-height: 1.5; overflow-wrap: anywhere;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  @media (max-width: @bp-sm) { padding: var(--sp-4); min-height: 0; }
+
+  p { color: var(--text); }
+  ul { list-style: none; padding: 0; }
+  dl, dd { margin: 0; }
+
+  &__head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--sp-5);
+    @media screen and (max-width: @bp-sm) { flex-direction: column-reverse; } }
+  &__ident { display: grid; gap: 6px; min-width: 0; }
+  &__kind { font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+  &__name { font-size: 28px; }
+  &__headline { font-size: 15px; font-weight: 600; }
+  &__contact { display: flex; flex-wrap: wrap; gap: 2px 18px; color: var(--text); }
+  &__photo { flex: none; width: 35mm; height: 45mm; object-fit: cover; border-radius: 6px; }
+
+  &__section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  &__title { font-size: 14px; letter-spacing: .02em; break-after: avoid; }
+  &__body { display: grid; gap: 10px; min-width: 0; }
+  &__entry { display: grid; grid-template-columns: 30mm minmax(0, 1fr); gap: 2px 14px; break-inside: avoid;
+    @media screen and (max-width: @bp-sm) { grid-template-columns: minmax(0, 1fr); } }
+  &__period { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; line-height: 1.7; letter-spacing: 0; color: var(--muted); }
+  p&__period { color: var(--muted); }
+  &__detail { min-width: 0; }
+  &__detail &__bullets { list-style: disc; padding-left: 18px; color: var(--text); }
+  &__job { font-size: 13.5px; font-weight: 700; line-height: 1.45; }
+  &__place { font-weight: 600; }
+  &__tags { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  &__tag { break-inside: avoid; }
+  &__years { color: var(--muted); }
+  &__hit { padding: 0 4px; border-radius: 3px; background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+
+  &__rows { display: grid; gap: 4px; }
+  &__row { display: grid; grid-template-columns: 30mm minmax(0, 1fr); gap: 14px; }
+  &__term { color: var(--muted); }
+
+  &__sign { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--sp-5); margin-top: 28px; break-inside: avoid; }
+  &__signline { min-width: 60mm; padding-top: 4px; border-top: 1px solid var(--ink); text-align: center; font-size: 11px; }
+
+  // Europass: headings in a left column.
+  &--europass &__head { padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  &--europass &__section { grid-template-columns: 36mm minmax(0, 1fr); gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line);
+    @media screen and (max-width: @bp-sm) { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+  &--europass &__section:last-of-type { border-bottom: 0; }
+  &--europass &__entry { grid-template-columns: 26mm minmax(0, 1fr);
+    @media screen and (max-width: @bp-sm) { grid-template-columns: minmax(0, 1fr); } }
+
+  // German tabular CV.
+  &--de &__title { padding-bottom: 4px; border-bottom: 1px solid var(--ink); }
+
+  // UK/US: single column, no tables.
+  &--uk &__title { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+  &--uk &__entry { grid-template-columns: minmax(0, 1fr); }
+
+  &--bold &__head { padding: 18px; border-radius: var(--r-md); background: var(--dark); border: 0; }
+  &--bold &__head p, &--bold &__head ul, &--bold &__name { color: var(--on-dark); }
+  &--bold &__head &__headline { color: var(--accent); }
+  &--bold &__title { justify-self: start; align-self: start; padding: 2px 10px; border: 0; border-radius: 6px; background: var(--accent); color: var(--accent-ink); }
+  &--bold &__hit { background: var(--accent-soft); box-shadow: inset 0 -2px 0 var(--accent-strong); }
+}
+
+@media print {
+  .cv-doc { min-height: 0; padding: 0; border-radius: 0; box-shadow: none; }
+}

@@ -45,6 +45,13 @@ return [
         'fake' => false,                                  // development only: answers from tools/fake/feeds/*.json
     ],
 
+    // "Sign in with Google": OAuth client (type Web application) from https://console.cloud.google.com/apis/credentials
+    // Authorized redirect URI: https://czech-this.com/job/prihlaseni/google/zpet ; empty = button hidden.
+    'google' => [
+        'client_id' => '',
+        'client_secret' => '',
+    ],
+
     // Secret for the cron URL /job/cron/{key}; empty = URL disabled (CLI tools/cron.php still works).
     'cron_key' => '',
 ];

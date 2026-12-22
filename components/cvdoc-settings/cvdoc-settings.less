@@ -1,0 +1,15 @@
+@import (reference) '../../src/less/tokens.less';
+
+.cvdoc-settings {
+  display: grid; gap: var(--sp-4); min-width: 0; padding: var(--sp-5); border-radius: var(--r-lg); box-shadow: var(--out);
+  &__title { font-size: var(--size-h3); }
+  &__lede { font-size: 14px; color: var(--text); }
+  &__form { display: grid; gap: var(--sp-4); min-width: 0; }
+  .field { min-width: 0; }
+  .field__input { min-width: 0; max-width: 100%; }
+  .field--check { grid-template-columns: auto 1fr; }
+}
+
+@media print {
+  .cvdoc-settings { display: none; }
+}

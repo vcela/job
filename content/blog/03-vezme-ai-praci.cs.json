@@ -1,0 +1,111 @@
+{
+  "translation_key": "vezme-ai-praci",
+  "order": 3,
+  "lang": "cs",
+  "slug": "vezme-mi-ai-praci-zacni-u-ukolu",
+  "title": "Vezme mi AI práci? Začni u úkolů, ne u názvu profese",
+  "perex": "Titulky střídavě hlásí konec práce a planý poplach. Data z konce roku 2026 jsou klidnější i zajímavější. Rozhoduje méně to, jak se tvoje profese jmenuje, a víc to, z čeho se skládá tvůj týden.",
+  "category_slug": "ai-a-prace",
+  "tags": [
+    "umělá inteligence",
+    "budoucnost práce",
+    "dovednosti"
+  ],
+  "status": "draft",
+  "published_at": null,
+  "cover_path": "/job/assets/img/blog/ai-ukoly.webp",
+  "cover_alt": "Origami kapr koi před stěnou dlaždic, které zleva doprava přecházejí od tmavých strojových ke žlutým papírovým",
+  "seo_title": "Vezme mi AI práci? Jak to zjistit podle úkolů",
+  "seo_description": "Co o dopadu AI na práci víme na konci roku 2026, proč nestačí dívat se na název profese a jak si za půl hodiny udělat vlastní mapu úkolů.",
+  "reading_minutes": 3,
+  "body": [
+    {
+      "type": "p",
+      "text": "Na otázku „vezme mi AI práci?“ se většinou nedá odpovědět ano nebo ne. Dá se ale rozložit na menší otázky, na které odpověď existuje. Stačí se přestat dívat na název profese a podívat se na jednotlivé úkoly."
+    },
+    {
+      "type": "h2",
+      "text": "Co víme na konci roku 2026"
+    },
+    {
+      "type": "p",
+      "text": "**Dotkne se to hodně lidí, ale většinou to neznamená konec místa.** Podle [Mezinárodní organizace práce](https://www.ilo.org/node/706776) pracuje zhruba každý čtvrtý člověk na světě v profesi, které se generativní AI aspoň nějak dotýká. Do [skupiny s nejvyšší mírou dopadu](https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure) patří 3,3 % pracovních míst. Většina profesí se podle organizace spíš promění, než že by zanikla, protože člověk je v nich pořád potřeba. Nejvíc se to týká administrativy."
+    },
+    {
+      "type": "p",
+      "text": "**Velké propouštění kvůli AI zatím v datech vidět není.** [Přehled OECD](https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html), který vychází z průzkumů mezi firmami a zaměstnanci ve 14 zemích z roku 2026, nenašel plošné ztráty míst. Vyšší riziko ale vidí u lidí na začátku kariéry, u méně kvalifikovaných a ve velkých firmách."
+    },
+    {
+      "type": "p",
+      "text": "**Schopnosti AI přitom rostou rychle.** V [průzkumu společnosti Anthropic](https://www.anthropic.com/research/economic-index-december-2026-report) lidé v říjnu 2026 odhadovali, že by AI zvládla úplně sama 44 % jejich pracovních úkolů. V dubnu to bylo 36 %. Pozor, odpovídali uživatelé AI asistenta Claude, takže to není obraz celého trhu práce. Stejná zpráva zároveň uvádí, že na nezaměstnanosti ani mzdách se to zatím viditelně neprojevilo."
+    },
+    {
+      "type": "p",
+      "text": "**Firmy počítají s obojím.** V [průzkumu Světového ekonomického fóra](https://www.weforum.org/publications/the-future-of-jobs-report-2025/digest/) z ledna 2025 čekalo 40 % zaměstnavatelů, že tam, kde AI zvládne úkoly, budou lidi ubírat. Dvě třetiny zároveň plánovaly nabírat lidi se znalostí AI."
+    },
+    {
+      "type": "h2",
+      "text": "Proč nestačí název profese"
+    },
+    {
+      "type": "p",
+      "text": "Vezmi dvě účetní. Jedna celý den přepisuje faktury do systému. Druhá řeší s klienty, co se jim vyplatí, a hlídá výjimky v zákonech. Na vizitce mají totéž, ale AI se jich dotkne úplně jinak. Práci tvoří balík úkolů a každý z nich má jiný výhled."
+    },
+    {
+      "type": "h2",
+      "text": "Udělej si mapu úkolů"
+    },
+    {
+      "type": "p",
+      "text": "Zabere to asi půl hodiny a stačí ti papír nebo tabulka."
+    },
+    {
+      "type": "h3",
+      "text": "1. Sepiš, co opravdu děláš"
+    },
+    {
+      "type": "p",
+      "text": "Projdi kalendář a poslední týden. Napiš 10 až 15 konkrétních úkolů. Ne „marketing“, ale „píšu texty k produktům“ nebo „domlouvám s grafikem kampaň“."
+    },
+    {
+      "type": "h3",
+      "text": "2. Ke každému přidej písmeno"
+    },
+    {
+      "type": "list",
+      "text": "**A - AI to zvládne skoro sama.** Přepis, shrnutí, první návrh textu, třídění, běžný kód.\n**B - AI pomůže, ale člověk rozhoduje.** Analýza, plánování, příprava na jednání, kontrola.\n**C - Zůstává na lidech.** Důvěra, odpovědnost, ruční práce v terénu, péče, vyjednávání, nečekané situace."
+    },
+    {
+      "type": "h3",
+      "text": "3. Odhadni, kolik času ti která skupina bere"
+    },
+    {
+      "type": "p",
+      "text": "Důležitý je poměr. Když většinu týdne vyplňuje skupina A, nečekej a začni s posunem už teď. Když převládá C, máš víc času, ale i tak se vyplatí vědět, co AI umí."
+    },
+    {
+      "type": "h3",
+      "text": "4. Vyber jeden posun"
+    },
+    {
+      "type": "p",
+      "text": "Zkus pomocí AI zkrátit jeden úkol ze skupiny A a ušetřený čas dej do něčeho z B nebo C. Právě tahle výměna z tebe časem udělá člověka, který AI používá, a ne toho, koho nahrazuje."
+    },
+    {
+      "type": "callout",
+      "text": "Nemusíš předběhnout AI. Stačí posouvat svůj týden k úkolům, u kterých záleží na tom, že je dělá člověk."
+    },
+    {
+      "type": "h2",
+      "text": "Porovnej si to s radarem"
+    },
+    {
+      "type": "p",
+      "text": "V [AI radaru](/job/ai-radar) najdeš přes 50 profesí. U každé je vidět, co přebírá AI, co zůstává lidem, kdy se změna nejspíš projeví a co se naučit. Dopad ukazujeme jako rozsah, protože přesné číslo by jen předstíralo jistotu, kterou nikdo nemá. Jako příklad si můžeš otevřít [administrativní asistentku](/job/ai-radar/administrativni-asistent) a [elektrikáře](/job/ai-radar/elektrikar) a porovnat je."
+    },
+    {
+      "type": "p",
+      "text": "Po přihlášení ti [Můj AI radar](/job/app/muj-radar) ukáže, co z tvého profilu tě dělá odolnějším a co stojí za doučení. A jestli z mapy vyjde, že je čas na změnu, začni tím, [co si z dosavadní práce vezmeš s sebou](/job/blog/prenositelne-dovednosti-co-si-vzit-do-noveho-oboru)."
+    }
+  ]
+}

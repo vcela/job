@@ -1,0 +1,21 @@
+@import (reference) '../../src/less/tokens.less';
+
+@page { size: A4; margin: 14mm; }
+
+.cvdoc-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3);
+  padding: var(--sp-3) var(--gutter); background: var(--bg); box-shadow: var(--out-sm);
+  &__hint { flex: 1 1 240px; font-size: 14px; color: var(--text); }
+}
+
+.cvdoc-page {
+  display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 210mm); justify-content: center; align-items: start;
+  gap: var(--grid-gap); padding: var(--sp-5) var(--gutter);
+  @media (max-width: 1100px) { grid-template-columns: minmax(0, 210mm); }
+}
+
+@media print {
+  html, html body.print-body { min-height: 0; background: #fff; }
+  .print-body .skip-link, .cvdoc-toolbar { display: none; }
+  .cvdoc-page { display: block; padding: 0; }
+}

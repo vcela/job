@@ -11,7 +11,7 @@ for ($i = 1; $i <= 4; $i++) {
     '@graph' => [
         [
             '@type' => 'WebApplication',
-            'name' => 'JOB',
+            'name' => 'Job Ikigai',
             'url' => abs_url('/'),
             'applicationCategory' => 'BusinessApplication',
             'operatingSystem' => 'Web',
@@ -34,14 +34,38 @@ for ($i = 1; $i <= 4; $i++) {
     <h1 class="hero__title"><?= e(t('home.h1_a')) ?> <em><?= e(t('home.h1_em')) ?></em> <?= e(t('home.h1_b')) ?></h1>
     <p class="hero__lede"><?= e(t('home.lede')) ?></p>
     <div class="hero__actions">
-      <a class="btn btn--accent" href="<?= e(url('/registrace')) ?>"><?= e(t('home.cta_primary')) ?></a>
+      <a class="btn btn--accent" href="<?= e(url('/test')) ?>"><?= icon('koi', 'btn__icon') ?><?= e(t('home.cta_primary')) ?></a>
       <a class="btn btn--ghost" href="<?= e(url('/ai-radar')) ?>"><?= icon('radar', 'btn__icon') ?><?= e(t('home.cta_secondary')) ?></a>
     </div>
     <p class="hero__trust"><span class="dot dot--ok" aria-hidden="true"></span><?= e(t('home.trust')) ?></p>
   </div>
   <div class="hero__visual reveal">
     <p class="eyebrow">[ <?= e(mb_strtoupper(t('home.ikigai_eyebrow'))) ?> ]</p>
-    <?= component('ikigai-diagram') ?>
+    <?= component('ikigai-diagram', ['interactive' => true, 'koi' => true]) ?>
+  </div>
+</section>
+
+<section class="section" id="smysl" aria-labelledby="smysl-h">
+  <?= component('section-head', ['eyebrow' => t('home.meaning_eyebrow'), 'title' => t('home.meaning_h2'), 'id' => 'smysl-h', 'icon' => 'ikigai']) ?>
+  <div class="grid grid--3 meaning">
+    <?php foreach ([['ikigai', 1], ['radar', 2], ['cil', 3]] as [$ic, $n]): ?>
+      <div class="reveal meaning__item"><?= component('feature-card', ['icon' => $ic, 'title' => t("home.m{$n}_t"), 'text' => t("home.m{$n}_d")]) ?></div>
+    <?php endforeach; ?>
+  </div>
+</section>
+
+<section class="section">
+  <div class="test-teaser reveal" data-koi-click="jump">
+    <div class="test-teaser__text">
+      <p class="eyebrow eyebrow--on-dark">[ <?= e(mb_strtoupper(t('home.test_eyebrow'))) ?> ]</p>
+      <h2 class="test-teaser__title"><?= e(t('home.test_h2')) ?></h2>
+      <p class="test-teaser__lede"><?= e(t('home.test_p')) ?></p>
+      <ul class="test-teaser__types" aria-hidden="true">
+        <?php foreach (['R', 'I', 'A', 'S', 'E', 'C'] as $letter): ?><li><?= e(App\Guide\Quizzes::typeName($letter)) ?></li><?php endforeach; ?>
+      </ul>
+      <a class="btn btn--accent" href="<?= e(url('/test')) ?>"><?= e(t('home.test_cta')) ?></a>
+    </div>
+    <?= component('koi', ['state' => 'swim', 'dark' => true, 'class' => 'test-teaser__koi']) ?>
   </div>
 </section>
 
@@ -103,7 +127,8 @@ for ($i = 1; $i <= 4; $i++) {
 </section>
 
 <section class="section">
-  <div class="cta-panel">
+  <div class="cta-panel" data-koi-click="jump">
+    <?= component('koi', ['class' => 'cta-panel__koi']) ?>
     <p class="eyebrow eyebrow--on-accent">[ <?= e(mb_strtoupper(t('home.cta_eyebrow'))) ?> ]</p>
     <h2 class="cta-panel__title"><?= e(t('home.cta_h2')) ?></h2>
     <a class="btn btn--primary" href="<?= e(url('/registrace')) ?>"><?= e(t('home.cta_button')) ?></a>

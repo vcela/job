@@ -1,0 +1,111 @@
+{
+  "translation_key": "vezme-ai-praci",
+  "order": 3,
+  "lang": "en",
+  "slug": "will-ai-take-my-job-start-with-tasks",
+  "title": "Will AI take my job? Start with your tasks, not your job title",
+  "perex": "Headlines swing between the end of work and a false alarm. The data from late 2026 is calmer and more interesting. What your job is called matters less than what your week is made of.",
+  "category_slug": "ai-a-prace",
+  "tags": [
+    "artificial intelligence",
+    "future of work",
+    "skills"
+  ],
+  "status": "draft",
+  "published_at": null,
+  "cover_path": "/job/assets/img/blog/ai-ukoly.webp",
+  "cover_alt": "An origami koi in front of a wall of tiles that change from dark machine-like ones on the left to yellow paper ones on the right",
+  "seo_title": "Will AI take my job? Find out by looking at your tasks",
+  "seo_description": "What we know about AI and jobs at the end of 2026, why a job title tells you little, and how to map your own tasks in half an hour.",
+  "reading_minutes": 4,
+  "body": [
+    {
+      "type": "p",
+      "text": "The question \"will AI take my job?\" rarely has a yes or no answer. But you can break it down into smaller questions that do. You just need to stop looking at the job title and look at the individual tasks."
+    },
+    {
+      "type": "h2",
+      "text": "What we know at the end of 2026"
+    },
+    {
+      "type": "p",
+      "text": "**It affects many people, but mostly it does not mean the job disappears.** According to the [International Labour Organization](https://www.ilo.org/node/706776), about one in four people in the world work in an occupation with some exposure to generative AI. [The most exposed group](https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure) accounts for 3.3% of employment. The organisation expects most jobs to be transformed rather than lost, because people are still needed in them. Clerical work is affected the most."
+    },
+    {
+      "type": "p",
+      "text": "**Mass layoffs caused by AI are not visible in the data so far.** [An OECD overview](https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html), based on 2026 surveys of employers and workers in 14 countries, found no widespread job losses. It does see a higher risk for people early in their careers, for low-skilled workers and in large firms."
+    },
+    {
+      "type": "p",
+      "text": "**Meanwhile, AI's abilities are growing quickly.** In [a survey by Anthropic](https://www.anthropic.com/research/economic-index-december-2026-report), people estimated in October 2026 that AI could do 44% of their work tasks entirely on its own. In April it was 36%. Note that the respondents were users of the AI assistant Claude, so this is not a picture of the whole labour market. The same report says there has been no visible effect on unemployment or wages so far."
+    },
+    {
+      "type": "p",
+      "text": "**Companies expect both.** In [a World Economic Forum survey](https://www.weforum.org/publications/the-future-of-jobs-report-2025/digest/) from January 2025, 40% of employers expected to cut staff where AI can do the tasks. At the same time, two thirds planned to hire people with AI skills."
+    },
+    {
+      "type": "h2",
+      "text": "Why a job title is not enough"
+    },
+    {
+      "type": "p",
+      "text": "Take two accountants. One spends all day typing invoices into a system. The other works out with clients what makes sense for them and keeps track of exceptions in the law. Their business cards say the same thing, but AI will affect them in completely different ways. A job is a bundle of tasks, and each has its own outlook."
+    },
+    {
+      "type": "h2",
+      "text": "Map your tasks"
+    },
+    {
+      "type": "p",
+      "text": "It takes about half an hour, and paper or a spreadsheet will do."
+    },
+    {
+      "type": "h3",
+      "text": "1. Write down what you really do"
+    },
+    {
+      "type": "p",
+      "text": "Go through your calendar and the past week. List 10 to 15 specific tasks. Not \"marketing\", but \"I write product descriptions\" or \"I agree a campaign with the designer\"."
+    },
+    {
+      "type": "h3",
+      "text": "2. Give each one a letter"
+    },
+    {
+      "type": "list",
+      "text": "**A - AI can do it almost alone.** Transcribing, summarising, first drafts, sorting, routine code.\n**B - AI helps, but a person decides.** Analysis, planning, preparing for meetings, checking.\n**C - It stays with people.** Trust, responsibility, hands-on work in the field, care, negotiation, the unexpected."
+    },
+    {
+      "type": "h3",
+      "text": "3. Estimate how much time each group takes"
+    },
+    {
+      "type": "p",
+      "text": "The balance is what matters. If group A fills most of your week, do not wait, start shifting now. If C dominates, you have more time, but it still pays to know what AI can do."
+    },
+    {
+      "type": "h3",
+      "text": "4. Choose one shift"
+    },
+    {
+      "type": "p",
+      "text": "Use AI to shorten one task from group A and put the time you save into something from B or C. Over time, this exchange makes you the person who uses AI rather than the one it replaces."
+    },
+    {
+      "type": "callout",
+      "text": "You do not have to outrun AI. Just keep moving your week towards tasks where it matters that a person does them."
+    },
+    {
+      "type": "h2",
+      "text": "Compare it with the radar"
+    },
+    {
+      "type": "p",
+      "text": "The [AI radar](/job/en/ai-radar) covers more than 50 occupations. For each one you can see what AI takes over, what stays with people, when the change is likely to show and what to learn. We show the impact as a range, because an exact number would only pretend to a certainty nobody has. For example, open [administrative assistant](/job/en/ai-radar/administrativni-asistent) and [electrician](/job/en/ai-radar/elektrikar) and compare them."
+    },
+    {
+      "type": "p",
+      "text": "Once you log in, [My AI radar](/job/en/app/muj-radar) shows what in your profile makes you more resilient and what is worth learning. And if your map says it is time for a change, start with [what you can take with you from your current job](/job/en/blog/transferable-skills-for-a-new-field)."
+    }
+  ]
+}

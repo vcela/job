@@ -16,6 +16,10 @@ final class Lang
         self::$lang = $lang;
         $file = ROOT . "/lang/$lang.php";
         self::$strings = is_file($file) ? require $file : [];
+        // Feature strings live in lang/<lang>/<feature>.php so parallel work does not collide in one file.
+        foreach (glob(ROOT . "/lang/$lang/*.php") ?: [] as $part) {
+            self::$strings += require $part;
+        }
     }
 
     public static function current(): string

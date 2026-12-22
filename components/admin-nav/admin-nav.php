@@ -7,6 +7,7 @@ $items = [
     ['overview', '/admin', 'Přehled', 'home'],
     ['traffic', '/admin/navstevnost', 'Návštěvnost', 'statistiky'],
     ['users', '/admin/uzivatele', 'Uživatelé', 'uzivatele'],
+    ['profiles', '/admin/profily', 'Veřejné profily', 'profil-verejny'],
     ['analytics', '/admin/analytika', 'Analytika', 'radar'],
     ['articles', '/admin/clanky', 'Články', 'blog'],
     ['ai', '/admin/ai', 'AI a náklady', 'cv'],
@@ -15,7 +16,7 @@ $items = [
 ];
 ?>
 <aside class="admin-nav" data-admin-nav>
-  <a class="admin-nav__brand" href="<?= e(url('/admin')) ?>"><?= icon('ikigai', 'admin-nav__mark') ?><span>JOB <small>admin</small></span></a>
+  <a class="admin-nav__brand" href="<?= e(url('/admin')) ?>"><?= icon('koi', 'admin-nav__mark') ?><span>Job Ikigai <small>admin</small></span></a>
   <nav aria-label="Administrace">
     <ul class="admin-nav__list">
       <?php foreach ($items as [$key, $href, $label, $ic]): ?>

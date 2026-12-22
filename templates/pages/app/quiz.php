@@ -44,11 +44,19 @@ $title = $def[$L]['title'];
     <a class="btn btn--accent btn--sm" href="<?= e(url('/app/cesty')) ?>"><?= e(t('quiz.to_paths')) ?></a>
     <a class="btn btn--ghost-dark btn--sm" href="#otazky"><?= e(t('quiz.redo')) ?></a>
   </div>
+  <?php if ($code === 'discover'): ?><?= component('share-form', ['kind' => 'type', 'dark' => true]) ?><?php endif; ?>
 </section>
 <?php endif; ?>
 
-<form class="panel quiz" id="otazky" method="post" action="<?= e(url('/app/dotazniky/' . $code)) ?>">
+<form class="panel quiz" id="otazky" method="post" action="<?= e(url('/app/dotazniky/' . $code)) ?>"<?= $result ? '' : ' data-quiz-steps' ?>>
   <?= csrf_field() ?>
+  <?php if (!$result): ?>
+  <?= component('koi-stream', ['percent' => 0, 'label' => t('test.progress')]) ?>
+  <div class="quiz-steps__nav" data-quiz-nav hidden>
+    <button class="btn btn--ghost btn--sm" type="button" data-quiz-prev hidden>← <?= e(t('test.prev')) ?></button>
+    <span class="quiz-steps__count" data-quiz-count aria-live="polite"></span>
+  </div>
+  <?php endif; ?>
   <?php if ($error): ?><p class="notice notice--error" role="alert"><?= e(t('quiz.err')) ?></p><?php endif; ?>
   <?php if ($code === 'discover'): ?>
     <?php foreach ($def['items'] as $i => $item): $q = $L === 'en' ? $item[2] : $item[1]; ?>

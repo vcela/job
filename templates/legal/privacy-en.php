@@ -1,7 +1,7 @@
 <?php $mail = '<a href="mailto:ondrej.huk@gmail.com">ondrej.huk@gmail.com</a>'; ?>
 <p class="legal-updated">Last updated 18 December 2026</p>
 <h2>Who processes your data</h2>
-<p>The controller is <strong>Ondřej “Andy” Huk</strong>, a self-employed person, company ID (IČO) 88259081, registered at Bendova 28, 301 00 Plzeň, Czech Republic, who runs czech-this.com and the JOB app at czech-this.com/job. You can reach me any time at <?= $mail ?>.</p>
+<p>The controller is <strong>Ondřej “Andy” Huk</strong>, a self-employed person, company ID (IČO) 88259081, registered at Bendova 28, 301 00 Plzeň, Czech Republic, who runs czech-this.com and the Job Ikigai app at czech-this.com/job. You can reach me any time at <?= $mail ?>.</p>
 
 <h2>What data and why</h2>
 <ul>
@@ -22,14 +22,24 @@
 <h2>AI features (OpenAI)</h2>
 <p>Some features, such as career path suggestions or estimates of how AI affects a job, use OpenAI. They run only when you use them. OpenAI receives only the text needed for the answer (for example a description of your skills), never your e-mail or name. OpenAI is based in the USA; the transfer relies on the EU–US Data Privacy Framework and standard contractual clauses, and under its terms OpenAI does not use data sent through its API to train models. AI answers are indicative only.</p>
 <p><strong>CV import:</strong> when you upload a CV, I send its content to OpenAI to pick out skills, languages and interests. A CV may contain data I otherwise never send to AI (such as your name or contact details), so I recommend removing them before uploading. I do not keep the file; it is deleted right after reading, and I ask OpenAI not to store the response. Only what you confirm is saved to your profile. Under its terms OpenAI may briefly retain API data for abuse monitoring (usually up to 30 days).</p>
+<p><strong>Tailored CV and cover letter:</strong> when you ask for them, I send OpenAI the text of the job offer and data from your profile (experience including company names, education, skills and languages, without your name or e-mail); the request and the result are stored with your account and you can delete them at any time.</p>
 <p><strong>Own-project ideas:</strong> when you ask for ideas in Career paths, I send OpenAI only your skills, interests, country and values (no name or e-mail). The suggestions are stored with your account. Questionnaire results and your goal plan are stored only on my server and are used for recommendations.</p>
 
 <h2>Job search and notifications</h2>
 <p><strong>Search:</strong> when you search for jobs, I send the search term, country and place to public job services (Bundesagentur für Arbeit, Arbeitnow, Remotive, Adzuna, Jooble). I never send them your e-mail, name or profile. The fit with your profile is calculated only on my server. Found offers are cached for at most 60 days; they are public job ads, not your data. For companies you watch, I download the public list of open positions from their careers page.</p>
 <p><strong>Notifications:</strong> watched searches, companies and tracker reminders create notifications in the app (deleted after 120 days). If you turn on browser notifications, I store the address your browser created for your device (Google, Apple, Mozilla or Microsoft) and the encryption keys; the content is encrypted and delivered by your browser's push service. You can turn off notifications and the e-mail summary in App → Notifications, and browser notifications at any time in your browser settings.</p>
 
+<h2>Public profile</h2>
+<p>The public profile at <code>/u/nickname</code> is optional and switched off by default. When you turn it on, anyone with the link can see what you choose to show: your name, photo, introduction, dreams, selected parts of your ikigai and profile, and your portfolio. Search engines only see it if you explicitly allow it. Turning it off hides it immediately, and deleting your account removes it with all its content. <strong>Only upload portfolio photos you have the rights to, and photos of other people only with their consent.</strong> YouTube and Vimeo videos load only after you press play (nothing is sent to them before that); YouTube runs in its privacy-enhanced mode. <strong>Contact form:</strong> the message and the sender's name and e-mail are stored with your account and e-mailed to you; the sender never sees your e-mail address. I do not store IP addresses of senders or reporters. Reports of inappropriate content are seen only by the administrator. You can delete messages at any time.</p>
+
+<h2>Career type test and sharing results</h2>
+<p>You can take the career type test without an account. We then keep your answers only in your browser session for at most 24 hours; if you sign up or sign in, we save them to your profile. A share link is only created when you ask for it and contains only the result you see on the page (and your first name, if you switch it on yourself). You can delete the link and its picture at any time; they also disappear when your account is deleted. For a link we only count views, with no data about who opened it.</p>
+
+<h2>Account and security</h2>
+<p>If you sign in with Google, I receive only your name, e-mail and an anonymous account identifier from Google; I see nothing else from your Google account. If you turn on two-step verification, I store an encrypted key for the codes and hashes of your backup codes. In your account settings you can download all your data as a file at any time and delete the account yourself immediately; this also removes uploaded photos and share links.</p>
+
 <h2>How long I keep it</h2>
-<p>Account data and what you enter are kept while you use the account. When you close it, I delete them within 30 days; backups may keep them for up to another 30 days. Links for e-mail verification and password reset are short-lived and expire once used.</p>
+<p>Account data and what you enter are kept while you use the account. When you delete it in the settings, it is gone immediately; if you ask by e-mail, I delete it within 30 days; backups may keep them for up to another 30 days. Links for e-mail verification and password reset are short-lived and expire once used.</p>
 
 <h2>Who receives it</h2>
 <p>The app and e-mail run on <strong>Webglobe hosting</strong> (a Czech provider) which stores data in the EU as a processor. For AI features, OpenAI is a processor (see above). I do not share or sell your data to anyone else and do not use it for advertising.</p>

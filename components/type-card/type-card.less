@@ -1,0 +1,17 @@
+@import (reference) '../../src/less/tokens.less';
+
+.type-card {
+  display: grid; gap: var(--sp-5);
+  &__lead { display: grid; gap: var(--grid-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  &__type { position: relative; padding: var(--sp-5); border-radius: var(--r-lg); background: var(--dark); color: var(--on-dark); box-shadow: var(--drop-dark); overflow: hidden;
+    animation: type-pop .6s var(--ease-pop) both;
+    & + & { animation-delay: .12s; } }
+  &__letter { position: absolute; right: 12px; top: -18px; margin: 0; font-size: 120px; font-weight: 800; line-height: 1; color: var(--accent); opacity: .18; }
+  &__name { margin: 0 0 var(--sp-2); font-size: var(--size-h3); color: var(--accent); }
+  &__desc { margin: 0; color: var(--on-dark); }
+  &__h { margin: 0; font-size: var(--size-h3); }
+  &__fits { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+  &__fit--grow::after { content: ' ↑'; color: var(--success); font-weight: 800; }
+}
+@keyframes type-pop { from { opacity: 0; transform: translateY(14px) rotate(-1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .type-card__type { animation: none; } }

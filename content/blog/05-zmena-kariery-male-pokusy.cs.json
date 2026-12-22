@@ -1,0 +1,115 @@
+{
+  "translation_key": "zmena-kariery-male-pokusy",
+  "order": 5,
+  "lang": "cs",
+  "slug": "zmena-kariery-bez-skoku-do-neznama",
+  "title": "Změna kariéry bez skoku do neznáma: začni malým pokusem",
+  "perex": "Čekáš, až budeš mít jasno, a pak to konečně změníš? Výzkum kariérních změn naznačuje opačné pořadí. Jasno přichází až ve chvíli, kdy začneš zkoušet.",
+  "category_slug": "karierni-prechod",
+  "tags": [
+    "změna kariéry",
+    "podnikání při zaměstnání",
+    "malé kroky"
+  ],
+  "status": "draft",
+  "published_at": null,
+  "cover_path": "/job/assets/img/blog/male-pokusy.webp",
+  "cover_alt": "Tři origami kapři koi nad třemi jezírky, každý větší než ten předchozí",
+  "seo_title": "Změna kariéry bez skoku do neznáma: malé pokusy",
+  "seo_description": "Nemusíš mít jasno ani dát výpověď. Jak si nový směr vyzkoušet nanečisto, co o tom říká výzkum a plán malých pokusů na 30 dní.",
+  "reading_minutes": 3,
+  "body": [
+    {
+      "type": "p",
+      "text": "Rozšířená představa o změně kariéry vypadá takhle: dlouho přemýšlíš, najdeš svou vášeň, napíšeš plán, dáš výpověď a skočíš. Zní to odvážně. V praxi ale spousta lidí uvízne hned u prvního bodu, někdy na celé roky."
+    },
+    {
+      "type": "h2",
+      "text": "Nejdřív dělat, potom vědět"
+    },
+    {
+      "type": "p",
+      "text": "Herminia Ibarra, která zkoumá kariérní změny, ve svém článku [Jak zůstat trčet ve špatné kariéře](https://herminiaibarra.com/how-to-stay-stuck-in-the-wrong-career/) popisuje, že obvyklá rada „ujasni si, co chceš, a pak jednej“ lidi spíš brzdí. U těch, kterým se změna povedla, to šlo obráceně. Dělali tři věci:"
+    },
+    {
+      "type": "list",
+      "text": "**Zkoušeli v malém.** Vedlejší projekt, kurz nebo zakázka, a to ještě při stávající práci.\n**Hledali nové lidi.** Nejbližší okolí tě zná v současné roli a často tě v ní nechtěně drží.\n**Skládali si příběh.** Průběžně si vysvětlovali, kam to celé míří a proč. Jasno přišlo spíš na konci než na začátku."
+    },
+    {
+      "type": "h2",
+      "text": "Vášeň se spíš pěstuje, než hledá"
+    },
+    {
+      "type": "p",
+      "text": "Rada „najdi svou vášeň“ má ještě jeden háček. [Pět studií psychologů Paula O'Keefa, Carol Dweck a Gregoryho Waltona](https://pmc.ncbi.nlm.nih.gov/articles/PMC6180666) ukázalo, že lidé, kteří věří, že zájmy jsou dané a stačí je objevit, se méně otevírají novým oblastem. A když nový zájem začne být těžký, snáz ho pustí. Účastníky byli převážně studenti, takže se to nedá beze zbytku přenést na každého. Ale jako pojistka to funguje dobře: když tě nová věc po třech týdnech přestane bavit, protože je najednou náročná, ještě to neznamená, že není pro tebe."
+    },
+    {
+      "type": "h2",
+      "text": "Nedávat hned výpověď se vyplácí"
+    },
+    {
+      "type": "p",
+      "text": "Platí to i pro podnikání. [Studie, kterou napsali Joseph Raffiee a Jie Feng,](https://msbfile03.usc.edu/digitalmeasures/joe.raffiee/intellcont/Raffiee_Feng_2014_AMJ-1.pdF) sledovala v amerických datech z let 1994 až 2008 lidi, kteří začali pracovat na sebe. U těch, kdo nejdřív podnikali při zaměstnání a teprve potom přešli naplno, bylo riziko, že skončí, o třetinu nižší než u těch, kdo do toho šli rovnou."
+    },
+    {
+      "type": "p",
+      "text": "Rozjezd při práci není nedostatek odvahy. Získáš čas zjistit, jestli o to někdo stojí, dokud ti ještě chodí výplata."
+    },
+    {
+      "type": "h2",
+      "text": "Plán na 30 dní"
+    },
+    {
+      "type": "h3",
+      "text": "Týden 1: vyber jednu otázku"
+    },
+    {
+      "type": "p",
+      "text": "Ne „co chci dělat se životem“, ale něco ověřitelného. Třeba: „Bavilo by mě učit dospělé?“ nebo „Zaplatil by mi někdo za fotky z dronu?“"
+    },
+    {
+      "type": "h3",
+      "text": "Týden 2: promluv si se dvěma lidmi z oboru"
+    },
+    {
+      "type": "p",
+      "text": "Ptej se na obyčejné úterý, ne na úspěchy. Co dělají od rána do večera? Co je štve? Co by dnes udělali jinak? Půl hodiny takového rozhovoru ti ušetří měsíce představ."
+    },
+    {
+      "type": "h3",
+      "text": "Týden 3: udělej to v malém"
+    },
+    {
+      "type": "p",
+      "text": "Jedna lekce, jedna zakázka, jeden víkend, jedna směna na zkoušku. Mělo by to být tak malé, že to zvládneš bez výpovědi a bez půjčky."
+    },
+    {
+      "type": "h3",
+      "text": "Týden 4: vyhodnoť to"
+    },
+    {
+      "type": "list",
+      "text": "Těšil(a) ses na to, i když to bylo těžké?\nChtěl by to po tobě někdo znovu?\nCo je další nejmenší krok?"
+    },
+    {
+      "type": "p",
+      "text": "Pokud vyjde dvakrát ano, udělej pokus o kousek větší. Pokud ne, nejde o prohru. Za měsíc máš odpověď, na kterou by se dalo čekat roky."
+    },
+    {
+      "type": "callout",
+      "text": "**Než pokus zvětšíš, ověř si dvě věci:** co ti o vedlejší činnosti říká pracovní smlouva a zákon a na kolik měsíců ti vystačí rezerva. Obojí je lepší vědět předem."
+    },
+    {
+      "type": "h2",
+      "text": "Aby to nezapadlo"
+    },
+    {
+      "type": "p",
+      "text": "Malé pokusy mají jednu slabinu, snadno se na ně zapomene. V aplikaci si proto vyber směr v [Kariérních cestách](/job/app/cesty) a nastav si ho jako **Můj cíl**. Vznikne ti [plán kroků](/job/app/cil) s termíny a připomínkami a jednotlivé kroky pošleš do trackeru, kde máš i oslovené lidi a firmy."
+    },
+    {
+      "type": "p",
+      "text": "Láká tě něco vlastního? Dotazník [Vlastní podnikání](/job/app/dotazniky/business) ti za tři minuty napoví, jestli začít naplno, vedle práce, nebo zatím jen sbírat nápady."
+    }
+  ]
+}

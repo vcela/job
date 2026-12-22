@@ -35,6 +35,7 @@ $open = $errors !== [] || !empty($form['company_id']);
       ]) as $m): ?><span><?= e($m) ?></span><?php endforeach; ?>
     </p>
     <div class="entity-card__actions">
+      <a class="btn btn--ghost btn--sm" href="<?= e(url('/app/prizpusobit') . '?job=' . (int) $j['id']) ?>"><?= e(t('aidocs.link')) ?></a>
       <?php if ($j['url']): ?><a class="btn btn--ghost btn--sm" href="<?= e($j['url']) ?>" target="_blank" rel="noopener noreferrer nofollow"><?= e(t('jobs.open')) ?> ↗</a><?php endif; ?>
       <?php if ($j['tracker_id']): ?>
         <a class="btn btn--ghost btn--sm" href="<?= e(url('/app/tracker/' . $j['tracker_id'])) ?>"><?= e(t('tracker.title')) ?></a>

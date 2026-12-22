@@ -59,7 +59,7 @@ final class Cv extends Controller
         if ($this->request->isPost()) {
             $pick = fn(string $k): array => array_map('intval', (array) ($this->request->post[$k] ?? []));
             $picked = [];
-            foreach (['skills', 'languages', 'interests'] as $k) {
+            foreach (['skills', 'languages', 'interests', 'experience'] as $k) {
                 $picked[$k] = array_values(array_intersect_key($items[$k], array_flip($pick($k))));
             }
             foreach (['headline', 'location'] as $k) {

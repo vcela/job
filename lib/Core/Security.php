@@ -37,7 +37,7 @@ final class Security
         header('Content-Security-Policy: ' . $csp);
         header('X-Content-Type-Options: nosniff');
         header('Referrer-Policy: strict-origin-when-cross-origin');
-        header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()');
+        header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()');
         header('Cross-Origin-Opener-Policy: same-origin');
         header('X-Frame-Options: DENY');
         if (Config::get('security.hsts')) {

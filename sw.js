@@ -1,5 +1,5 @@
 // Service worker for /job/: cache-first for static assets, network-first for pages.
-const VERSION = 'job-v1';
+const VERSION = 'job-v2';
 const ASSETS = `${VERSION}-assets`;
 const PAGES = `${VERSION}-pages`;
 
@@ -35,7 +35,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res.ok && !url.pathname.startsWith('/job/app')) {
+          if (res.ok && !/^\/job\/(en\/)?(app|admin|u\/)/.test(url.pathname)) {
             const copy = res.clone();
             caches.open(PAGES).then((c) => c.put(req, copy));
           }
@@ -51,10 +51,10 @@ self.addEventListener('push', (event) => {
   try {
     data = event.data ? event.data.json() : {};
   } catch {
-    data = { title: 'JOB', body: event.data?.text() || '' };
+    data = { title: 'Job Ikigai', body: event.data?.text() || '' };
   }
   event.waitUntil(
-    self.registration.showNotification(data.title || 'JOB', {
+    self.registration.showNotification(data.title || 'Job Ikigai', {
       body: data.body || '',
       icon: '/job/assets/img/icon-192.png',
       badge: '/job/assets/img/icon-192.png',

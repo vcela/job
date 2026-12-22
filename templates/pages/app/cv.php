@@ -4,6 +4,8 @@
   <p class="page-intro__lede"><?= e(t('cv.lede')) ?></p>
 </header>
 
+<?= component('cvdoc-card') ?>
+
 <?php if ($error): ?><p class="notice notice--error" role="alert"><?= e(t($error)) ?></p><?php endif; ?>
 
 <?php if (!$available): ?>

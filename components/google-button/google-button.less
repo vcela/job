@@ -1,0 +1,10 @@
+.google-button {
+  display: grid; gap: var(--sp-3);
+  &__or {
+    display: flex; align-items: center; gap: var(--sp-3); margin: 0; color: var(--text); font-size: 14px;
+    &::before, &::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: .25; }
+  }
+  &__link { gap: var(--sp-2); }
+  &__logo { width: 20px; height: 20px; flex: none; }
+  &__note { margin: 0; font-size: 13px; color: var(--text); }
+}

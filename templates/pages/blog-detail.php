@@ -26,7 +26,7 @@ $url = abs_url('/blog/' . $a['slug']);
         [
             '@type' => 'BreadcrumbList',
             'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => 'JOB', 'item' => abs_url('/')],
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Job Ikigai', 'item' => abs_url('/')],
                 ['@type' => 'ListItem', 'position' => 2, 'name' => 'Blog', 'item' => abs_url('/blog')],
                 ['@type' => 'ListItem', 'position' => 3, 'name' => $a['title']],
             ],

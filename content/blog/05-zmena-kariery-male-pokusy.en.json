@@ -1,0 +1,115 @@
+{
+  "translation_key": "zmena-kariery-male-pokusy",
+  "order": 5,
+  "lang": "en",
+  "slug": "career-change-without-a-leap",
+  "title": "Career change without a leap into the unknown: start with a small experiment",
+  "perex": "Are you waiting until everything is clear before you finally make a change? Research on career change suggests the opposite order. Clarity comes once you start trying things.",
+  "category_slug": "karierni-prechod",
+  "tags": [
+    "career change",
+    "side business",
+    "small steps"
+  ],
+  "status": "draft",
+  "published_at": null,
+  "cover_path": "/job/assets/img/blog/male-pokusy.webp",
+  "cover_alt": "Three origami koi above three ponds, each bigger than the one before",
+  "seo_title": "Career change without a leap: start with experiments",
+  "seo_description": "You do not need to be certain or quit your job. How to try a new direction first, what research says about it and a 30-day plan of small experiments.",
+  "reading_minutes": 3,
+  "body": [
+    {
+      "type": "p",
+      "text": "The popular picture of a career change goes like this: you think for a long time, find your passion, write a plan, quit and jump. It sounds brave. In practice many people get stuck at the first step, sometimes for years."
+    },
+    {
+      "type": "h2",
+      "text": "Do first, know later"
+    },
+    {
+      "type": "p",
+      "text": "Herminia Ibarra, who studies career change, describes in [How to stay stuck in the wrong career](https://herminiaibarra.com/how-to-stay-stuck-in-the-wrong-career/) why the usual advice, \"work out what you want and then act\", tends to hold people back. For those who managed to change, it worked the other way round. They did three things:"
+    },
+    {
+      "type": "list",
+      "text": "**They experimented on a small scale.** A side project, a course or a freelance job, while still in their current work.\n**They found new people.** Those closest to you know you in your present role and often keep you in it without meaning to.\n**They pieced together a story.** They kept explaining to themselves where all this was heading and why. Clarity came towards the end rather than at the beginning."
+    },
+    {
+      "type": "h2",
+      "text": "Passion is grown more than found"
+    },
+    {
+      "type": "p",
+      "text": "\"Find your passion\" has another catch. [Five studies by the psychologists Paul O'Keefe, Carol Dweck and Gregory Walton](https://pmc.ncbi.nlm.nih.gov/articles/PMC6180666) showed that people who believe interests are fixed and only need to be discovered are less open to new areas. And when a new interest gets difficult, they let go of it more easily. Most participants were students, so it may not apply to everyone in full. It is a good safeguard, though: if something new stops being fun after three weeks because it suddenly got hard, that does not mean it is not for you."
+    },
+    {
+      "type": "h2",
+      "text": "Not quitting straight away pays off"
+    },
+    {
+      "type": "p",
+      "text": "This holds for starting a business too. [A study by Joseph Raffiee and Jie Feng](https://msbfile03.usc.edu/digitalmeasures/joe.raffiee/intellcont/Raffiee_Feng_2014_AMJ-1.pdF) used US data from 1994 to 2008 to follow people who became self-employed. Those who first ran their business alongside a job and only then went full time had a one third lower risk of giving up than those who went all in at once."
+    },
+    {
+      "type": "p",
+      "text": "Starting alongside a job is not a lack of courage. It buys you time to find out whether anyone wants what you offer, while your salary keeps coming in."
+    },
+    {
+      "type": "h2",
+      "text": "A 30-day plan"
+    },
+    {
+      "type": "h3",
+      "text": "Week 1: choose one question"
+    },
+    {
+      "type": "p",
+      "text": "Not \"what do I want to do with my life\", but something you can test. For example: \"Would I enjoy teaching adults?\" or \"Would anyone pay me for drone photos?\""
+    },
+    {
+      "type": "h3",
+      "text": "Week 2: talk to two people in the field"
+    },
+    {
+      "type": "p",
+      "text": "Ask about an ordinary Tuesday, not about successes. What do they do from morning to evening? What annoys them? What would they do differently today? Half an hour of that kind of talk saves months of guessing."
+    },
+    {
+      "type": "h3",
+      "text": "Week 3: do it on a small scale"
+    },
+    {
+      "type": "p",
+      "text": "One lesson, one commission, one weekend, one trial shift. It should be small enough to manage without quitting or borrowing money."
+    },
+    {
+      "type": "h3",
+      "text": "Week 4: look at the result"
+    },
+    {
+      "type": "list",
+      "text": "Did you look forward to it, even when it was hard?\nWould someone want it from you again?\nWhat is the next smallest step?"
+    },
+    {
+      "type": "p",
+      "text": "If you get two yeses, make the next experiment a little bigger. If not, it is not a failure. In a month you have an answer that people can wait years for."
+    },
+    {
+      "type": "callout",
+      "text": "**Before you scale up, check two things:** what your employment contract and the law say about working on the side, and how many months your savings would last. Both are better known in advance."
+    },
+    {
+      "type": "h2",
+      "text": "Keep it from fading away"
+    },
+    {
+      "type": "p",
+      "text": "Small experiments have one weakness: they are easy to forget. So choose a direction in [Career paths](/job/en/app/cesty) and set it as **My goal**. You get a [plan of steps](/job/en/app/cil) with dates and reminders, and you can send individual steps to the tracker, next to the people and companies you have contacted."
+    },
+    {
+      "type": "p",
+      "text": "Tempted by something of your own? The [Your own business](/job/en/app/dotazniky/business) questionnaire takes three minutes and suggests whether to go full time, start alongside your job or just collect ideas for now."
+    }
+  ]
+}

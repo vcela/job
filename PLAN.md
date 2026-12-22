@@ -1,4 +1,7 @@
-# JOB – kariérní navigátor (czech-this.com/job)
+# Job Ikigai – kariérní navigátor (czech-this.com/job)
+
+> **Stav k 22. 12. 2026:** hotové F2–F6. Nový název **Job Ikigai** (adresa zůstává `/job`), maskot **kapr koi** (plave proti proudu, zlátne s vyplněnými kruhy ikigai). F5: simulátor přechodu (M8), CV do PDF (M14), veřejné profily (M14b), zkušenosti a vzdělání v profilu, veřejný test kariérního typu, odkazy ke sdílení s obrázkem, „cesta proti proudu“ (12 šupin, M13), interaktivní ikigai na úvodu, menu ve 4 skupinách, 6 článků jako koncepty. F6: relokační karty 7 zemí (M15), přizpůsobení CV a motivační dopis přes AI, účet a zabezpečení (2FA se záložními kódy, přihlášení Google, export dat, smazání účtu). Čeká na Andyho: Google OAuth klíče a ověření AI funkcí se skutečným klíčem OpenAI.
+
 
 **Produktový a technický plán, verze 0.5** · 16. 12. 2026
 Stav: návrh k připomínkám. Kód ani grafika zatím nevznikají – nejdřív schválení plánu a odpovědi na zbývající otázky (kapitola 10).

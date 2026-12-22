@@ -71,6 +71,8 @@ final class Blog extends Controller
         Events::track('article_view', ['article' => (int) $a['id']]);
 
         $translation = Articles::translation($a);
+        // Without a translation the language switch leads to the other language's blog instead of a 404.
+        \App\Core\View::share('langSwitch', $translation ? url('/blog/' . $translation['slug'], $translation['lang']) : url('/blog', $a['lang'] === 'cs' ? 'en' : 'cs'));
         $this->view('pages/blog-detail', [
             'meta' => [
                 'title' => $a['seo_title'] ?: $a['title'],

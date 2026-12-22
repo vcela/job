@@ -1,4 +1,4 @@
-# Nasazení a provoz – JOB (Webglobe, czech-this.com/job)
+# Nasazení a provoz – Job Ikigai (Webglobe, czech-this.com/job)
 
 ## Příkazy
 
@@ -10,6 +10,8 @@
 | Lokální migrace DB | `php tools/migrate.php` |
 | Lokální admin | `php tools/create-admin.php email "Jméno"` |
 | Cron ručně (lokálně) | `php tools/cron.php` |
+| Kontrola překladů (cs = en) | `php tools/lang-check.php` |
+| Import připravených článků (lokálně) | `php tools/import-articles.php` |
 | Lokální server | ze složky nad `job/`: `php -S localhost:8000 job/tools/dev-router.php` |
 
 Composer není potřeba (žádné PHP závislosti; web push je napsaný nad OpenSSL).
@@ -75,8 +77,21 @@ Pozor: žádná složka v kořeni aplikace se nesmí jmenovat stejně jako URL c
 - Klíč patří jen do `config.php` na serveru (`openai.api_key`), nikdy do Gitu ani do chatu.
 - Model, ceny za 1M tokenů, měsíční rozpočet a denní limit importů CV se nastavují v **Admin → AI a náklady**. Po vyčerpání rozpočtu se AI funkce do konce měsíce samy vypnou.
 - Výchozí model `gpt-6-luna` (umí strukturovaný výstup i čtení PDF). Při změně modelu uprav i ceny podle ceníku OpenAI.
-- Ukládá se jen log volání (tokeny, cena, chyba), ne obsah životopisů ani odpovědi. Nahraný soubor se maže hned po přečtení, odpověď AI je jen v session do potvrzení (max. 1 hodina).
+- U volání se loguje jen tokeny, cena a chyba. Obsah životopisů se neukládá; jedinou výjimkou jsou CV na míru a motivační dopisy (tabulka `ai_documents`). Nahraný soubor se maže hned po přečtení, odpověď AI je jen v session do potvrzení (max. 1 hodina).
 - Lokálně bez klíče: v `config.php` nastav `env` na `development` a `openai.fake` na `true`, odpovědi se pak berou z `tools/fake/cv.json`.
+
+## CV na míru a motivační dopis
+
+- Migrace `012_ai_docs.sql` (Admin → Databáze): tabulka `ai_documents` a limity `ai.tailor_daily_limit`, `ai.letter_daily_limit` (výchozí 10 na uživatele a den, mění se v Admin → AI a náklady).
+- Stránka `/app/prizpusobit`; nahrát `lib/Ai/`, `lib/Controllers/AiDocs.php`, `lib/Repos/AiDocs.php`, `lib/routes/ai-docs.php`, `lib/Docs/`, `components/ai-*/` a `components/cvdoc-*/`, šablony a `lang/*/aidocs.php`.
+- OpenAI dostane text nabídky a profil bez jména a e-mailu. Server navíc vyřadí dovednosti, které v profilu nejsou, a věty s čísly, která v podkladech nejsou.
+- Lokálně bez klíče odpovídá `tools/fake/cv_tailor.json` a `tools/fake/cover_letter.json`.
+
+## CV do PDF
+
+- Bez migrace i bez PHP knihovny: `/app/cv/dokument` je stránka pro tisk a PDF vytvoří prohlížeč („Uložit jako PDF“).
+- Nahrát: `lib/Docs/`, `lib/Controllers/CvDoc.php`, `lib/routes.php`, `templates/layouts/print.php`, `templates/pages/app/cv-doc.php`, `templates/pages/app/cv.php`, `components/cvdoc-*/` (stačí `.php`), `lang/cs/cvdoc.php`, `lang/en/cvdoc.php`, `assets/` (po `npm run build`).
+- Údaje z formuláře se neukládají, ale jsou v adrese stránky (GET), takže se objeví i v přístupovém logu serveru.
 
 ## AI radar
 
@@ -121,6 +136,37 @@ Pozor: žádná složka v kořeni aplikace se nesmí jmenovat stejně jako URL c
 - Doporučení kariérních cest počítá aplikace sama (bez AI) z profilu, dotazníků a redakčních vlastností profesí v `lib/Guide/traits.php` (typ RIASEC, platové pásmo 1–5, náročnost přechodu, klíčová slova). Při přidání profese do AI radaru přidej i řádek sem.
 - AI se volá jen pro „Vytvoř si to sám“ (3 nápady na vlastní projekt, funkce `own_ideas` v Admin → AI a náklady, denní limit `ai.ideas_daily_limit`).
 - Cron posílá připomínky kroků k cíli v den termínu.
+
+## Veřejné profily
+
+- Migrace `008_public.sql` (sloupec `profiles.avatar`, tabulky `public_profiles`, `portfolio_items`, `profile_messages`, `profile_reports`; IP adresy se neukládají).
+- Na FTP musí být zapisovatelné složky `uploads/avatars/` a `uploads/portfolio/` (vytvoří se samy, pokud je zapisovatelné `uploads/`). PHP se v `uploads/` nespouští díky `uploads/.htaccess`, ten musí na serveru zůstat.
+- Profil je ve výchozím stavu vypnutý; vyhledávačům a do sitemap jde jen se zaškrtnutou indexací. Hlášení nevhodného obsahu a skrývání profilů: Admin → Veřejné profily.
+- Zprávy z kontaktního formuláře se posílají majiteli profilu přes `mail()` (adresa odesílatele z `mail.from`); limity: 10 zpráv za hodinu na profil, 3 za 15 minut na relaci.
+
+## Zkušenosti, simulátor, hra a sdílení (F5)
+
+- Migrace `009_experience.sql` (tabulky `user_experience`, `user_education`: profil, CV a veřejný profil) a `010_play.sql` (tabulka `shares` pro odkazy ke sdílení).
+- Simulátor přechodu `/app/simulator` nic neukládá; model je v `lib/Guide/Simulator.php` (orientační, bez AI).
+- Veřejný test kariérního typu `/test` bez registrace; výsledek je 24 h v relaci a po registraci/přihlášení se uloží k profilu.
+- Odkazy ke sdílení `/s/{token}` s obrázkem 1200 × 630 `/s/{token}/obrazek.png`. Obrázek kreslí PHP GD s písmy `lib/Play/fonts/*.ttf` (Montserrat Alternates, licence SIL OFL) a kaprem `lib/Play/koi.png`; ukládá se do `storage/share/` (musí být zapisovatelná, je mimo Git a z webu zamčená).
+- Šupiny na přehledu (`lib/Play/Journey.php`) se počítají z existujících dat, nic dalšího se neukládá.
+- Překlady: hlavní soubory `lang/cs.php`, `lang/en.php` a části podle funkcí `lang/cs/*.php`, `lang/en/*.php` (načítají se automaticky). Po úpravě spusť `php tools/lang-check.php`.
+- Maskot kapr koi: komponenta `components/koi` (+ `koi-stream`), ikona `src/icons/koi.svg`, favicony v `assets/img/`.
+
+## Články z `content/blog`
+
+- Připravené články (JSON, cs + en) jsou v `content/blog/`, úvodní obrázky v `assets/img/blog/`. Složka `content/` je z webu zamčená (`.htaccess`).
+- Na serveru: Admin → Články → **Načíst připravené články**. Vloží je jako koncepty (už existující slugy přeskočí), zveřejníš je ručně po přečtení.
+
+## Účet, zabezpečení a relokace (F6)
+
+- Migrace `011_account.sql` (Admin → Databáze): sloupce v `users` pro dvoufázové ověření a Google, tabulka `user_recovery_codes`.
+- `/app/ucet`: změna hesla, dvoufázové ověření (TOTP, kompatibilní s Google/Microsoft Authenticator), 8 záložních kódů, export všech dat (JSON) a smazání účtu (soubory se smažou, řádky odejdou přes ON DELETE CASCADE). Jediný administrátor účet smazat nemůže.
+- Tajný klíč 2FA je v DB šifrovaný klíčem odvozeným z `security.app_key`. **`app_key` po spuštění neměň**, jinak si uživatelé musí 2FA nastavit znovu.
+- Přihlášení přes Google: v Google Cloud Console → APIs & Services → Credentials vytvoř OAuth client ID typu *Web application*, přidej Authorized redirect URI `https://czech-this.com/job/prihlaseni/google/zpet`, v OAuth consent screen nastav název Job Ikigai a scopes `openid email profile`. `client_id` a `client_secret` dej do `config.php` → `google`. Bez nich se tlačítko neukazuje. Administrátor se přes Google přihlásit nemůže (jen heslem + 2FA v administraci).
+- Relokační karty `/relokace`, `/relokace/{kód}` a `/app/relokace`: data v `lib/Relocate/countries.php` (redakční odhad 2026, aktualizuj ročně). Bez migrace.
+- Trasy nových funkcí jsou v `lib/routes/*.php` (načítají se automaticky za `lib/routes.php`).
 
 ## 6. Cron
 

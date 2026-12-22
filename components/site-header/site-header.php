@@ -9,9 +9,9 @@ $home = url('/');
 ?>
 <header class="site-header" data-site-header>
   <div class="site-header__inner">
-    <a class="site-header__brand" href="<?= e($home) ?>" aria-label="JOB – <?= e(t('brand.tagline')) ?>">
-      <?= icon('ikigai', 'site-header__mark') ?>
-      <span class="site-header__word">JOB</span>
+    <a class="site-header__brand" href="<?= e($home) ?>" aria-label="Job Ikigai – <?= e(t('brand.tagline')) ?>">
+      <?= icon('koi', 'site-header__mark') ?>
+      <span class="site-header__word">Job Ikigai</span>
       <span class="site-header__sub">/ czech-this</span>
     </a>
     <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
@@ -31,7 +31,7 @@ $home = url('/');
         <?php endif; ?>
       </ul>
       <div class="site-header__actions">
-        <a class="site-header__lang" href="<?= e(url($currentPath ?? '/', $other)) ?>" hreflang="<?= e($other) ?>" lang="<?= e($other) ?>" aria-label="<?= e(t('nav.lang')) ?>"><?= e(t('nav.lang_code')) ?></a>
+        <a class="site-header__lang" href="<?= e($langSwitch ?? url($currentPath ?? '/', $other)) ?>" hreflang="<?= e($other) ?>" lang="<?= e($other) ?>" aria-label="<?= e(t('nav.lang')) ?>"><?= e(t('nav.lang_code')) ?></a>
         <?php if (Auth::check()): ?>
           <?php if (!$app): ?><a class="btn btn--primary btn--sm" href="<?= e(url('/app')) ?>"><?= e(t('nav.app')) ?></a><?php endif; ?>
           <form method="post" action="<?= e(url('/odhlaseni')) ?>" class="site-header__logout">

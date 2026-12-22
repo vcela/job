@@ -1,0 +1,18 @@
+.video-embed {
+  position: relative; display: grid; gap: var(--sp-2); min-width: 0;
+  &__play {
+    display: grid; place-content: center; justify-items: center; gap: var(--sp-2); width: 100%; min-width: 0; aspect-ratio: 16 / 9;
+    padding: var(--sp-4); border: 0; border-radius: var(--r-md); background: var(--dark); color: var(--on-dark); cursor: pointer;
+    text-align: center; box-shadow: var(--drop-dark); transition: transform var(--dur) var(--ease);
+    &:hover { transform: translateY(-2px); }
+    &:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 3px; }
+  }
+  &__icon {
+    display: block; width: 56px; height: 56px; border-radius: 50%; background: var(--accent); position: relative;
+    &::after { content: ''; position: absolute; left: 22px; top: 17px; border-style: solid; border-width: 11px 0 11px 17px; border-color: transparent transparent transparent var(--accent-ink); }
+  }
+  &__label { font-weight: 700; font-size: 15px; overflow-wrap: anywhere; }
+  &__note { font-size: 12px; color: var(--on-dark-muted); }
+  &__frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--r-md); background: var(--dark); }
+  &__link { font-size: 13px; }
+}

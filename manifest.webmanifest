@@ -1,6 +1,6 @@
 {
-  "name": "JOB · kariérní navigátor",
-  "short_name": "JOB",
+  "name": "Job Ikigai · kariérní navigátor",
+  "short_name": "Job Ikigai",
   "description": "Najdi práci, která má smysl i budoucnost.",
   "lang": "cs",
   "start_url": "/job/app?source=pwa",

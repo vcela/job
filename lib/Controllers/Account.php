@@ -57,6 +57,7 @@ final class Account extends Controller
             $this->sendToken($id, $email, 'verify');
             Events::track('signup', [], $id);
             $user = Db::one('SELECT * FROM users WHERE id = ?', [$id]);
+            \App\Play\Test::claim($id);
             Auth::login($user);
             Session::flash('success', t('auth.welcome_verify'));
             redirect(url('/app'));
@@ -82,15 +83,61 @@ final class Account extends Controller
                 $this->back($here, 'error', t('auth.bad_credentials'));
             }
             RateLimit::clear('login', $r->ip() . '|' . $email);
-            Auth::login($user);
-            Events::track($admin ? 'admin_login' : 'login', [], (int) $user['id']);
-            redirect($target);
+            self::completeLogin($user, $admin, $target, $admin ? 'admin_login' : 'login');
         }
         $this->view('pages/auth/login', [
             'meta' => ['title' => $admin ? 'Administrace' : t('auth.login_title'), 'robots' => 'noindex'],
             'admin' => $admin,
             'next' => $this->request->input('next'),
         ], $admin ? 'admin-bare' : 'site');
+    }
+
+    /** Logs the user in, or asks for the second factor first when 2FA is on. */
+    public static function completeLogin(array $user, bool $admin, string $target, string $event): never
+    {
+        if (!empty($user['totp_enabled_at'])) {
+            Session::regenerate();
+            Session::set('2fa', ['uid' => (int) $user['id'], 'admin' => $admin, 'target' => $target, 'event' => $event, 'at' => time()]);
+            redirect(url('/prihlaseni/overeni'));
+        }
+        if (!$admin) {
+            \App\Play\Test::claim((int) $user['id']);
+        }
+        Auth::login($user);
+        Events::track($event, [], (int) $user['id']);
+        redirect($target);
+    }
+
+    public function twoFactor(): void
+    {
+        $pending = Session::get('2fa');
+        if (!is_array($pending) || time() - (int) $pending['at'] > 600) {
+            Session::forget('2fa');
+            Session::flash('error', t('account.2fa_expired'));
+            redirect(url('/prihlaseni'));
+        }
+        if ($this->request->isPost()) {
+            $uid = (int) $pending['uid'];
+            if (!RateLimit::hit('2fa', (string) $uid, 6, 900)) {
+                $this->back(url('/prihlaseni/overeni'), 'error', t('auth.too_many'));
+            }
+            if (!\App\Account\TwoFactor::check($uid, $this->request->input('code'))) {
+                $this->back(url('/prihlaseni/overeni'), 'error', t('account.2fa_bad_code'));
+            }
+            RateLimit::clear('2fa', (string) $uid);
+            Session::forget('2fa');
+            $user = Db::one('SELECT * FROM users WHERE id = ? AND deleted_at IS NULL', [$uid]);
+            if (!$user) {
+                redirect(url('/prihlaseni'));
+            }
+            if (!$pending['admin']) {
+                \App\Play\Test::claim($uid);
+            }
+            Auth::login($user);
+            Events::track((string) $pending['event'], ['2fa' => true], $uid);
+            redirect((string) $pending['target']);
+        }
+        $this->view('pages/auth/two-factor', ['meta' => ['title' => t('account.2fa_login_title'), 'robots' => 'noindex']], $pending['admin'] ? 'admin-bare' : 'site');
     }
 
     public function adminLogin(): void

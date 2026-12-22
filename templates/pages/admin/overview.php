@@ -1,7 +1,7 @@
 <header class="admin-head">
   <div>
     <p class="eyebrow">[ PŘEHLED ]</p>
-    <h1 class="admin-head__title">Jak se JOB daří</h1>
+    <h1 class="admin-head__title">Jak se Job Ikigai daří</h1>
   </div>
   <a class="btn btn--accent btn--sm" href="<?= e(url('/admin/clanky/novy')) ?>">Nový článek</a>
 </header>

@@ -12,6 +12,7 @@ $countryNames = ['CZ' => 'Česko / Czechia', 'DE' => 'Německo / Germany', 'AT' 
   <h1 class="page-intro__title"><?= e(t('profile.title')) ?></h1>
   <p class="page-intro__lede"><?= e(t('profile.lede')) ?></p>
   <a class="btn btn--ghost btn--sm page-intro__action" href="<?= e(url('/app/cv')) ?>"><?= icon('cv', 'btn__icon') ?><?= e(t('profile.from_cv')) ?></a>
+  <a class="btn btn--ghost btn--sm page-intro__action" href="<?= e(url('/app/verejny-profil')) ?>"><?= icon('profil-verejny', 'btn__icon') ?><?= e(t('pub.profile_cta')) ?></a>
   <div class="meter">
     <progress class="meter__bar" max="100" value="<?= (int) $completeness['percent'] ?>" aria-labelledby="meter-label"></progress>
     <span class="meter__label" id="meter-label"><?= e(t('dash.complete', ['n' => $completeness['percent']])) ?></span>
@@ -97,6 +98,41 @@ $countryNames = ['CZ' => 'Česko / Czechia', 'DE' => 'Německo / Germany', 'AT' 
         <div class="field"><label class="field__label" for="<?= e($id) ?>-kind"><?= e(t('profile.kind')) ?></label><select class="field__input" id="<?= e($id) ?>-kind" name="<?= e($n) ?>[kind]"><option value="hard"><?= e(t('profile.kind_hard')) ?></option><option value="soft"<?= $selected(($r['kind'] ?? '') === 'soft') ?>><?= e(t('profile.kind_soft')) ?></option></select></div>
         <div class="field"><label class="field__label" for="<?= e($id) ?>-level"><?= e(t('profile.level')) ?></label><select class="field__input" id="<?= e($id) ?>-level" name="<?= e($n) ?>[level]"><?php for ($l = 1; $l <= 5; $l++): ?><option<?= $selected((int) ($r['level'] ?? 3) === $l) ?>><?= $l ?></option><?php endfor; ?></select></div>
         <div class="field"><label class="field__label" for="<?= e($id) ?>-years"><?= e(t('profile.years')) ?></label><input class="field__input" id="<?= e($id) ?>-years" name="<?= e($n) ?>[years]" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="<?= e((string) ($r['years'] ?? '')) ?>"></div>
+      </div>
+            <?php return (string) ob_get_clean();
+        },
+    ]) ?>
+  </section>
+
+  <section class="panel" aria-labelledby="s-experience">
+    <h2 class="panel__title" id="s-experience"><?= e(t('profile.s_experience')) ?></h2>
+    <?= component('row-list', [
+        'name' => 'experience', 'rows' => $form['experience'], 'label' => t('profile.s_experience'), 'hint' => t('profile.experience_hint'),
+        'add' => t('profile.add_row'), 'remove' => t('profile.remove_row'),
+        'fields' => static function (string $n, array $r, string $id): string {
+            ob_start(); ?>
+      <div class="row-list__fields row-list__fields--wide">
+        <div class="field"><label class="field__label" for="<?= e($id) ?>-title"><?= e(t('profile.exp_title')) ?></label><input class="field__input" id="<?= e($id) ?>-title" name="<?= e($n) ?>[title]" maxlength="120" value="<?= e($r['title'] ?? '') ?>"></div>
+        <div class="field"><label class="field__label" for="<?= e($id) ?>-company"><?= e(t('profile.exp_company')) ?></label><input class="field__input" id="<?= e($id) ?>-company" name="<?= e($n) ?>[company]" maxlength="120" value="<?= e($r['company'] ?? '') ?>"></div>
+        <div class="field"><label class="field__label" for="<?= e($id) ?>-period"><?= e(t('profile.period')) ?></label><input class="field__input" id="<?= e($id) ?>-period" name="<?= e($n) ?>[period]" maxlength="40" placeholder="2019–2024" value="<?= e($r['period'] ?? '') ?>"></div>
+        <div class="field row-list__full"><label class="field__label" for="<?= e($id) ?>-desc"><?= e(t('profile.exp_desc')) ?></label><textarea class="field__input" id="<?= e($id) ?>-desc" name="<?= e($n) ?>[description]" maxlength="600" rows="2"><?= e($r['description'] ?? '') ?></textarea></div>
+      </div>
+            <?php return (string) ob_get_clean();
+        },
+    ]) ?>
+  </section>
+
+  <section class="panel" aria-labelledby="s-education">
+    <h2 class="panel__title" id="s-education"><?= e(t('profile.s_education')) ?></h2>
+    <?= component('row-list', [
+        'name' => 'education', 'rows' => $form['education'], 'label' => t('profile.s_education'), 'hint' => '',
+        'add' => t('profile.add_row'), 'remove' => t('profile.remove_row'),
+        'fields' => static function (string $n, array $r, string $id): string {
+            ob_start(); ?>
+      <div class="row-list__fields">
+        <div class="field"><label class="field__label" for="<?= e($id) ?>-school"><?= e(t('profile.edu_school')) ?></label><input class="field__input" id="<?= e($id) ?>-school" name="<?= e($n) ?>[school]" maxlength="160" value="<?= e($r['school'] ?? '') ?>"></div>
+        <div class="field"><label class="field__label" for="<?= e($id) ?>-field"><?= e(t('profile.edu_field')) ?></label><input class="field__input" id="<?= e($id) ?>-field" name="<?= e($n) ?>[field]" maxlength="160" value="<?= e($r['field'] ?? '') ?>"></div>
+        <div class="field"><label class="field__label" for="<?= e($id) ?>-period"><?= e(t('profile.period')) ?></label><input class="field__input" id="<?= e($id) ?>-period" name="<?= e($n) ?>[period]" maxlength="40" value="<?= e($r['period'] ?? '') ?>"></div>
       </div>
             <?php return (string) ob_get_clean();
         },

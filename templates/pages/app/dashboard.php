@@ -7,7 +7,7 @@ $missing = $completeness['missing'];
 $ikigaiDone = $ikigai['completed_at'] !== null;
 $ikigaiStarted = $ikigai['step'] > 1;
 $nextLinks = ['ikigai' => '/app/ikigai'];
-$soon = [['simulator', 'appnav.simulator']];
+$filled = count(array_filter($levels));
 $trackerTotal = array_sum($trackerCounts);
 ?>
 <header class="page-intro">
@@ -16,6 +16,21 @@ $trackerTotal = array_sum($trackerCounts);
   <p class="page-intro__lede"><?= e(t('dash.lede')) ?></p>
 </header>
 <?php if (!$user['verified_at']): ?><p class="notice"><?= e(t('app.verify_note')) ?></p><?php endif; ?>
+
+<section class="panel journey" aria-labelledby="journey-h">
+  <div class="journey__head">
+    <h2 class="panel__title" id="journey-h"><?= e(t('journey.title')) ?></h2>
+    <p class="journey__count"><?= e(t('journey.count', ['n' => $journey['earned'], 'total' => $journey['total']])) ?><?php if ($journey['streak'] > 0): ?> · <?= e(t('journey.streak', ['n' => $journey['streak']])) ?><?php endif; ?></p>
+  </div>
+  <div data-koi-click="jump"><?= component('koi-stream', ['percent' => $journey['percent'], 'label' => t('journey.count', ['n' => $journey['earned'], 'total' => $journey['total']]), 'level' => $filled]) ?></div>
+  <ul class="journey__badges">
+    <?php foreach ($journey['badges'] as $b => $on): ?>
+    <li><a class="journey__badge<?= $on ? ' journey__badge--on' : '' ?><?= $b === $journey['next'] ? ' journey__badge--next' : '' ?>" href="<?= e(url(\App\Play\Journey::BADGES[$b])) ?>"><span class="journey__scale" aria-hidden="true"></span><span><?= e(t('journey.b_' . $b)) ?></span><span class="visually-hidden"><?= e($on ? t('journey.done') : t('journey.todo')) ?></span></a></li>
+    <?php endforeach; ?>
+  </ul>
+  <?php if ($journey['next']): ?><p class="panel__text journey__next"><?= e(t('journey.next')) ?> <a href="<?= e(url(\App\Play\Journey::BADGES[$journey['next']])) ?>"><?= e(t('journey.h_' . $journey['next'])) ?></a></p><?php endif; ?>
+  <?php if ($journey['earned'] >= 3): ?><?= component('share-form', ['kind' => 'journey']) ?><?php endif; ?>
+</section>
 
 <div class="dash-grid">
   <section class="panel dash-grid__map" aria-labelledby="map-h">
@@ -85,15 +100,6 @@ $trackerTotal = array_sum($trackerCounts);
   <?php endif; ?>
 </section>
 
-<section class="dash-soon" aria-labelledby="soon-h">
-  <h2 class="dash-soon__title" id="soon-h"><?= e(t('dash.soon')) ?></h2>
-  <p class="dash-soon__lede"><?= e(t('dash.soon_p')) ?></p>
-  <ul class="dash-soon__list">
-    <?php foreach ($soon as [$ic, $label]): ?>
-    <li class="dash-soon__item"><?= icon($ic, 'dash-soon__icon') ?><span><?= e(t($label)) ?></span></li>
-    <?php endforeach; ?>
-  </ul>
-</section>
 
 <section class="dash-read" aria-labelledby="read-h">
   <h2 class="dash-soon__title" id="read-h"><?= e(t('dash.read')) ?></h2>

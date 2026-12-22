@@ -12,6 +12,7 @@
   </section>
   <div class="detail-grid__side">
     <section class="panel">
+      <a class="btn btn--accent btn--sm" href="<?= e(url('/app/prizpusobit') . '?job=' . (int) $job['id']) ?>"><?= e(t('aidocs.link')) ?></a>
       <?php if ($job['url']): ?><a class="btn btn--ghost btn--sm" href="<?= e($job['url']) ?>" target="_blank" rel="noopener noreferrer nofollow"><?= e(t('jobs.open')) ?> ↗</a><?php endif; ?>
       <form method="post" action="<?= e(url('/app/nabidky/' . $job['id'] . '/do-trackeru')) ?>"><?= csrf_field() ?><button class="btn btn--primary btn--sm" type="submit"><?= e(t('jobs.send_tracker')) ?></button></form>
     </section>

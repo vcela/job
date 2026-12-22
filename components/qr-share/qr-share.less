@@ -1,0 +1,10 @@
+.qr-share {
+  display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  @media (max-width: @bp-sm) { grid-template-columns: minmax(0, 1fr); }
+  &__main { display: grid; gap: var(--sp-2); min-width: 0; }
+  &__row { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+  &__url { flex: 1 1 220px; min-width: 0; font-family: var(--font-mono); font-size: 14px; }
+  &__qr { display: grid; gap: var(--sp-2); justify-items: center; margin: 0; }
+  &__cap { font-size: 13px; color: var(--muted); }
+  .qr { display: block; width: 168px; height: 168px; padding: 0; border-radius: var(--r-md); box-shadow: var(--out-sm); }
+}

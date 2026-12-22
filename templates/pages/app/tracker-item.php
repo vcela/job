@@ -38,6 +38,7 @@ foreach (Tracker::OUTCOMES as $o) {
   </section>
 
   <div class="detail-grid__side">
+    <?php if ($item['job_id']): ?><section class="panel"><a class="btn btn--accent btn--sm" href="<?= e(url('/app/prizpusobit') . '?job=' . (int) $item['job_id']) ?>"><?= e(t('aidocs.link')) ?></a></section><?php endif; ?>
     <?php if ($item['job_url']): ?>
     <section class="panel">
       <a class="btn btn--ghost btn--sm" href="<?= e($item['job_url']) ?>" target="_blank" rel="noopener noreferrer nofollow"><?= e(t('jobs.open')) ?> ↗</a>

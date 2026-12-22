@@ -15,3 +15,12 @@ export function initShare() {
     });
   });
 }
+
+// Native share sheet on phones; the button stays hidden where the Web Share API is missing.
+export function initNativeShare() {
+  if (!navigator.share) return;
+  document.querySelectorAll('[data-native-share]').forEach((btn) => {
+    btn.hidden = false;
+    btn.addEventListener('click', () => navigator.share({ title: btn.dataset.title, text: btn.dataset.title, url: btn.dataset.url }).catch(() => {}));
+  });
+}

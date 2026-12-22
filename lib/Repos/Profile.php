@@ -28,6 +28,8 @@ final class Profile
             'languages' => Db::all('SELECT lang, cefr FROM user_languages WHERE user_id = ? ORDER BY sort, id', [$userId]),
             'skills' => Db::all('SELECT name, kind, level, years FROM user_skills WHERE user_id = ? ORDER BY sort, id', [$userId]),
             'interests' => Db::all('SELECT name, depth FROM user_interests WHERE user_id = ? ORDER BY sort, id', [$userId]),
+            'experience' => Db::all('SELECT title, company, period, description FROM user_experience WHERE user_id = ? ORDER BY sort, id', [$userId]),
+            'education' => Db::all('SELECT school, field, period FROM user_education WHERE user_id = ? ORDER BY sort, id', [$userId]),
             'values' => $values,
         ];
     }
@@ -92,6 +94,28 @@ final class Profile
                 }
             }
 
+            Db::run('DELETE FROM user_experience WHERE user_id = ?', [$userId]);
+            foreach (self::rows($in['experience'] ?? []) as $i => $row) {
+                $title = self::text($row['title'] ?? '', 120);
+                if ($title !== null) {
+                    Db::insert('user_experience', [
+                        'user_id' => $userId, 'title' => $title, 'company' => self::text($row['company'] ?? '', 120),
+                        'period' => self::text($row['period'] ?? '', 40), 'description' => self::text($row['description'] ?? '', 600), 'sort' => $i,
+                    ]);
+                }
+            }
+
+            Db::run('DELETE FROM user_education WHERE user_id = ?', [$userId]);
+            foreach (self::rows($in['education'] ?? []) as $i => $row) {
+                $school = self::text($row['school'] ?? '', 160);
+                if ($school !== null) {
+                    Db::insert('user_education', [
+                        'user_id' => $userId, 'school' => $school, 'field' => self::text($row['field'] ?? '', 160),
+                        'period' => self::text($row['period'] ?? '', 40), 'sort' => $i,
+                    ]);
+                }
+            }
+
             $values = [];
             foreach (self::VALUES as $key) {
                 $values[$key] = max(1, min(5, (int) ($in['values'][$key] ?? 3)));
@@ -110,11 +134,11 @@ final class Profile
 
     /**
      * Adds items picked from an imported CV to the profile without removing anything.
-     * @return array{skills:int, languages:int, interests:int, basics:int}
+     * @return array{skills:int, languages:int, interests:int, basics:int, experience:int}
      */
     public static function merge(int $userId, array $picked): array
     {
-        $count = ['skills' => 0, 'languages' => 0, 'interests' => 0, 'basics' => 0];
+        $count = ['skills' => 0, 'languages' => 0, 'interests' => 0, 'basics' => 0, 'experience' => 0];
         $pdo = Db::pdo();
         $pdo->beginTransaction();
         try {
@@ -175,6 +199,19 @@ final class Profile
                 Db::insert('user_interests', ['user_id' => $userId, 'name' => $name, 'depth' => 'hobby', 'sort' => ++$sort]);
                 $have[] = $lower($name);
                 $count['interests']++;
+            }
+
+            $have = array_map(static fn($r) => $lower($r['title'] . '|' . $r['company']), Db::all('SELECT title, COALESCE(company, \'\') company FROM user_experience WHERE user_id = ?', [$userId]));
+            $sort = (int) Db::value('SELECT COALESCE(MAX(sort), -1) FROM user_experience WHERE user_id = ?', [$userId]);
+            foreach ($picked['experience'] ?? [] as $row) {
+                $title = self::text($row['title'] ?? '', 120);
+                $company = self::text($row['company'] ?? '', 120);
+                if ($title === null || in_array($lower($title . '|' . $company), $have, true) || count($have) >= self::MAX_ROWS) {
+                    continue;
+                }
+                Db::insert('user_experience', ['user_id' => $userId, 'title' => $title, 'company' => $company, 'period' => self::text($row['period'] ?? '', 40), 'sort' => ++$sort]);
+                $have[] = $lower($title . '|' . $company);
+                $count['experience']++;
             }
             $pdo->commit();
         } catch (\Throwable $e) {

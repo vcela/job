@@ -1,0 +1,111 @@
+{
+  "translation_key": "ktere-profese-porostou",
+  "order": 6,
+  "lang": "cs",
+  "slug": "ktere-profese-porostou-a-jak-cist-predpovedi",
+  "title": "Které profese porostou do roku 2035 a jak se v předpovědích neztratit",
+  "perex": "Zdravotnictví, technika, péče, data. Seznamy profesí budoucnosti se opakují pořád dokola, ale málokdo k nim přidá návod, jak je číst. Tady je obojí, i s čísly pro Česko.",
+  "category_slug": "budoucnost-profesi",
+  "tags": [
+    "budoucnost profesí",
+    "trh práce",
+    "Česko"
+  ],
+  "status": "draft",
+  "published_at": null,
+  "cover_path": "/job/assets/img/blog/profese-rust.webp",
+  "cover_alt": "Origami kapr koi stoupá nad papírovými sloupci, které nejdřív klesají a pak rostou",
+  "seo_title": "Které profese porostou do roku 2035 v Česku i ve světě",
+  "seo_description": "Co říkají Cedefop a Světové ekonomické fórum o rostoucích a mizejících profesích, proč nabírají i obory, které se zmenšují, a jak si z toho vybrat.",
+  "reading_minutes": 3,
+  "body": [
+    {
+      "type": "p",
+      "text": "Předpověď trhu práce se podobá předpovědi počasí na příští měsíc. Neřekne ti, jestli ve čtvrtek zmokneš, ale podle ní poznáš, že si na prosinec nemáš balit sandály. Když víš, co z ní číst jde a co ne, je při výběru dalšího směru docela užitečná."
+    },
+    {
+      "type": "h2",
+      "text": "Co se čeká ve světě"
+    },
+    {
+      "type": "p",
+      "text": "[Světové ekonomické fórum](https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/) na začátku roku 2025 odhadlo, že do roku 2030 vznikne 170 milionů pracovních míst a 92 milionů zanikne. Vychází to z průzkumu mezi více než tisícovkou velkých firem. Jde tedy o očekávání zaměstnavatelů, ne o hotovou věc."
+    },
+    {
+      "type": "list",
+      "text": "**Nejvíc míst přibude** v profesích, které znáš z ulice: v zemědělství, rozvozu, na stavbách a v prodeji. K nim se přidává péče, třeba zdravotní sestry, a učitelé.\n**Nejrychleji porostou** [technické role](https://www.weforum.org/publications/the-future-of-jobs-report-2025/digest/): specialisté na velká data, AI, finanční technologie a vývojáři softwaru.\n**Ubývat budou** hlavně pokladní, administrativní asistenti, pracovníci pošt a bankovních přepážek a zapisovatelé dat."
+    },
+    {
+      "type": "p",
+      "text": "Rozdíl mezi prvním a druhým bodem je důležitý. Obor, který roste o desítky procent z malého základu, může nabídnout méně míst než velký obor, který roste pomalu."
+    },
+    {
+      "type": "h2",
+      "text": "Co se čeká v Česku"
+    },
+    {
+      "type": "p",
+      "text": "Pro Česko má prognózu do roku 2035 [evropská agentura Cedefop](https://www.cedefop.europa.eu/files/skills_forecast_-_czechia_2025.pdf). Zaměstnanost má růst jen mírně, asi o 0,2 % ročně. Zajímavější je, co se děje uvnitř:"
+    },
+    {
+      "type": "list",
+      "text": "**Specialisté**, tedy náročnější odborné profese, mají přidat nejvíc míst a připadne na ně zhruba třetina všech pracovních příležitostí.\n**Služby a prodej** nabídnou asi 18 % příležitostí.\n**Řidiči a obsluha pojízdných strojů** asi 8 %. Pracovníci osobních služeb, odborníci ve vědě a technice a pečující profese po 7 %.\n**Úředníci** mají přijít o nejvíc míst.\nVe veřejných službách potáhne růst **zdravotnictví**."
+    },
+    {
+      "type": "p",
+      "text": "A vysoká škola není podmínka. Zhruba polovina příležitostí má být pro lidi se středním vzděláním, 46 % pro vysokoškoláky. Jen asi tři ze sta zůstanou pro lidi se základním vzděláním."
+    },
+    {
+      "type": "h2",
+      "text": "Tři věci, které v titulcích chybí"
+    },
+    {
+      "type": "h3",
+      "text": "Volná místa budou i v oborech, které se zmenšují"
+    },
+    {
+      "type": "p",
+      "text": "Lidé odcházejí do důchodu nebo jinam a někdo je musí nahradit. Podle Cedefopu takhle obvykle vzniká víc příležitostí než díky růstu. Klesající obor proto může být pár let dobrou volbou. Jen potřebuješ vědět, kam z něj půjdeš dál."
+    },
+    {
+      "type": "h3",
+      "text": "Růst neznamená dobré podmínky"
+    },
+    {
+      "type": "p",
+      "text": "Že je po profesi poptávka, neříká nic o platu, směnách ani o tom, jestli by tě bavila. Proto se vyplatí dívat se na výhled společně s výdělkem a s tím, co ti dává energii."
+    },
+    {
+      "type": "h3",
+      "text": "Profese s růstem se taky mění"
+    },
+    {
+      "type": "p",
+      "text": "Vývojáři softwaru patří k rostoucím profesím, a přitom velkou část běžného kódu už píše AI. V našem [AI radaru](/job/ai-radar/vyvojar-softwaru) mají proto růst i poměrně vysoký dopad AI zároveň. Poptávka je po lidech, kteří umí systém navrhnout a výsledek zkontrolovat."
+    },
+    {
+      "type": "h2",
+      "text": "Jak z toho vybrat svůj směr"
+    },
+    {
+      "type": "list",
+      "text": "**Vyškrtni, co nechceš.** Kdo nesnáší pohled na krev, nemusí na zdravotnictví myslet, ani kdyby rostlo sebevíc.\n**Hledej svou verzi oboru.** Zdravotnictví potřebuje i techniky, koordinátory a datové analytiky. Energetika potřebuje obchodníky i elektrikáře.\n**Porovnej dvě až tři profese, ne třicet.** U každé si zjisti plat, délku přípravy a to, jak vypadá běžný den.\n**Ověř si to v inzerátech.** Prognóza mluví o celé zemi, nabídky ukážou tvůj kraj."
+    },
+    {
+      "type": "callout",
+      "text": "Rostoucí obor ti dá vítr do zad. Směr si ale musíš zvolit podle sebe, jinak v tom oboru dlouho nevydržíš."
+    },
+    {
+      "type": "h2",
+      "text": "Kde začít"
+    },
+    {
+      "type": "p",
+      "text": "[AI radar profesí](/job/ai-radar) můžeš procházet bez registrace. Vyfiltruj si profese, které rostou, a otevři si ty, které tě zaujmou. Třeba [všeobecnou sestru](/job/ai-radar/zdravotni-sestra), [elektrikáře](/job/ai-radar/elektrikar) nebo [montážníka tepelných čerpadel](/job/ai-radar/montaznik-tepelnych-cerpadel). Naše hodnocení je redakční odhad z veřejných studií a u každé profese najdeš i to, co se naučit."
+    },
+    {
+      "type": "p",
+      "text": "Po přihlášení ti graf [Peníze × zábava](/job/app/cesty/matice) ukáže, kde se u tebe potkává výdělek s tím, co tě baví. Čím větší bublina, tím lepší výhled. A až budeš mít favorita, zkus nejdřív [malý pokus](/job/blog/zmena-kariery-bez-skoku-do-neznama), než do něj skočíš po hlavě."
+    }
+  ]
+}

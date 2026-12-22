@@ -1,0 +1,111 @@
+{
+  "translation_key": "smysluplna-prace",
+  "order": 2,
+  "lang": "cs",
+  "slug": "smysluplna-prace-se-da-postavit",
+  "title": "Smysluplnou práci nemusíš jen hledat. Dá se i postavit",
+  "perex": "Dva lidé dělají stejnou práci za stejné peníze. Jeden odpočítává hodiny do konce směny, druhý v ní vidí smysl. Čím to je a co z toho si můžeš vzít pro sebe, ještě než podáš výpověď?",
+  "category_slug": "ikigai",
+  "tags": [
+    "smysl práce",
+    "job crafting",
+    "spokojenost v práci"
+  ],
+  "status": "draft",
+  "published_at": null,
+  "cover_path": "/job/assets/img/blog/smysluplna-prace.webp",
+  "cover_alt": "Arch papíru s vyznačenými přehyby se postupně skládá v origami kapra koi",
+  "seo_title": "Smysluplná práce: jak si ji postavit i bez výpovědi",
+  "seo_description": "Dva lidé na stejné pozici můžou svou práci vidět úplně jinak. Co o smysluplné práci říká výzkum a tři způsoby, jak si ji upravit bez výpovědi.",
+  "reading_minutes": 3,
+  "body": [
+    {
+      "type": "p",
+      "text": "O smysluplné práci se často mluví, jako by to byla vlastnost povolání. Lékařka ji má, účetní ne. Výzkum ukazuje něco zajímavějšího: hodně záleží na tom, jaký máš ke své práci vztah. A ten se dá do jisté míry změnit."
+    },
+    {
+      "type": "h2",
+      "text": "Zaměstnání, kariéra, nebo poslání"
+    },
+    {
+      "type": "p",
+      "text": "Psycholožka Amy Wrzesniewski a její kolegové popsali [tři způsoby, jak lidé svou práci vnímají](https://works.swarthmore.edu/fac-psychology/193):"
+    },
+    {
+      "type": "list",
+      "text": "**Zaměstnání** je hlavně zdroj peněz. Život se odehrává jinde.\n**Kariéra** je cesta nahoru. Baví tě postup, uznání, další stupínek.\n**Poslání** je práce, která tě naplňuje sama o sobě a připadá ti užitečná pro druhé."
+    },
+    {
+      "type": "p",
+      "text": "Ve studii ze 196 zaměstnanců se lidé, které šlo jasně zařadit, rozdělili na tři podobně velké skupiny. A nešlo to vysvětlit jen tím, jakou profesi měli. Podobně se rozdělila i malá skupina 24 administrativních pracovnic a pracovníků na vysoké škole. Titul na vizitce byl stejný, vztah k práci úplně jiný."
+    },
+    {
+      "type": "p",
+      "text": "Žádná z těch tří možností není špatně. Brát práci jako zdroj peněz je poctivý postoj, pokud ti to tak vyhovuje. Potíž začíná ve chvíli, kdy chceš něco jiného, než máš."
+    },
+    {
+      "type": "h2",
+      "text": "Co se smyslem souvisí"
+    },
+    {
+      "type": "p",
+      "text": "[Souhrn 44 studií s více než 23 tisíci lidmi](https://ideas.repec.org/a/bla/jomstd/v56y2019i3p500-528.html) ukázal, že smysluplnost práce velmi silně souvisí se spokojeností, zaujetím a vztahem k firmě. Souvislost s výkonem, jak ho hodnotili sami lidé, byla slabší. Smysl tedy z nikoho automaticky neudělá nejlepšího pracovníka. Ale pozná se na tom, jak se v práci cítíš."
+    },
+    {
+      "type": "h2",
+      "text": "Uklízeči, kteří pomáhali léčit"
+    },
+    {
+      "type": "p",
+      "text": "Známý příklad pochází z výzkumu, ve kterém [Amy Wrzesniewski a Jane Dutton](https://cdn.shopify.com/s/files/1/0813/8179/files/Wrzesniewski_Dutton_2001.pdf) popisují nemocniční uklízeče. Jedni dělali jen nutné minimum. Druzí si k práci přibírali drobnosti navíc, víc mluvili s pacienty i personálem a sami sebe viděli jako součást léčby. Stejná nemocnice, stejná pozice, jiná práce."
+    },
+    {
+      "type": "p",
+      "text": "Autorky tomu říkají **job crafting**, česky třeba „úprava práce zevnitř“. Dá se dělat třemi způsoby."
+    },
+    {
+      "type": "h3",
+      "text": "1. Uprav, co děláš"
+    },
+    {
+      "type": "p",
+      "text": "Přidej si trochu toho, co tě baví a jde ti, a zkus ubrat z toho, co tě vysává. Baví tě vysvětlovat? Nabídni se, že zaučíš nováčka. Trápí tě stále stejný report? Zjisti, jestli ho nejde zautomatizovat."
+    },
+    {
+      "type": "h3",
+      "text": "2. Uprav, s kým ho děláš"
+    },
+    {
+      "type": "p",
+      "text": "Smysl často přichází přes lidi. Domluv si schůzku s někým, komu tvoje práce opravdu pomáhá, nebo se přidej k projektu s kolegy, od kterých se chceš učit."
+    },
+    {
+      "type": "h3",
+      "text": "3. Uprav, jak se na práci díváš"
+    },
+    {
+      "type": "p",
+      "text": "Dopiš si větu: „Dělám to proto, aby…“ Ajťák ve skladu neladí databázi, ale stará se o to, aby lidem včas dorazil balík. Není to trik na přemlouvání sebe sama. Jen dohledáš, kam tvoje práce doopravdy vede."
+    },
+    {
+      "type": "h2",
+      "text": "Kdy to nestačí"
+    },
+    {
+      "type": "p",
+      "text": "Upravovat práci zevnitř má své meze. Když tě ničí šéf, dostáváš málo nebo firma dělá něco, za čím nestojíš, přerámování to nespraví. Pak je poctivější začít hledat jinde. Dobrý test je zkusit měsíc práci vědomě upravovat. Pokud se nezmění vůbec nic, víš aspoň jistě, že problém není v tobě."
+    },
+    {
+      "type": "callout",
+      "text": "**Úkol na tento týden:** pět dní si večer napiš jednu věc, která ti dnes v práci dala energii, a jednu, která ti ji vzala. V pátek hledej, co se opakuje. První seznam rozšiřuj, druhý zkracuj."
+    },
+    {
+      "type": "h2",
+      "text": "Co dál"
+    },
+    {
+      "type": "p",
+      "text": "Seznam z pátku se hodí i do aplikace. To, co ti energii dává, patří v [ikigai dotazníku](/job/app/ikigai) do kruhu „co miluješ“. A když zjistíš, že práci přece jen chceš změnit, [Kariérní cesty](/job/app/cesty) ti ukážou směry blízko tvého oboru, na pomezí i úplně mimo něj. U každého uvidíš, proč se k tobě hodí a který ze čtyř kruhů je nejslabší."
+    }
+  ]
+}

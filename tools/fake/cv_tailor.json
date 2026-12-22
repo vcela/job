@@ -1,0 +1,14 @@
+{
+  "headline": "Specialista, který propojuje pečlivou práci s lidmi a s daty",
+  "summary": "Mám praktické zkušenosti, které se hodí právě pro tuhle pozici. Dotahuji věci do konce a umím je vysvětlit srozumitelně. Baví mě zlepšovat, jak se pracuje, a učit se za pochodu.",
+  "skills_order": ["Komunikace", "Excel", "Angličtina pro práci", "Vymyšlená dovednost"],
+  "experience": [
+    {"id": 0, "bullets": ["Každodenní chod svěřené oblasti.", "Domluva s kolegy a zákazníky na dalších krocích."]},
+    {"id": 1, "bullets": ["Příprava podkladů a kontrola jejich správnosti.", "Zjednodušování opakovaných úkolů."]}
+  ],
+  "gaps": [
+    {"skill": "SQL", "tip": "Projdi si základní kurz a zkus si pár dotazů nad vlastní tabulkou."},
+    {"skill": "Projektové řízení", "tip": "Veď malou interní změnu a sepiš si, co se povedlo."}
+  ],
+  "keywords": ["komunikace", "Excel", "SQL", "zákazníci"]
+}

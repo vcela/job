@@ -4,8 +4,16 @@ import { initRowLists } from '../../components/row-list/row-list.js';
 import { initTagInputs } from '../../components/tag-input/tag-input.js';
 import { initPushToggle } from '../../components/push-toggle/push-toggle.js';
 import { initCvForm } from '../../components/cv-form/cv-form.js';
-import { initShare } from '../../components/share/share.js';
+import { initShare, initNativeShare } from '../../components/share/share.js';
+import { initQuizSteps } from '../../components/quiz-steps/quiz-steps.js';
+import '../../components/video-embed/video-embed.js';
+import { initAiDocs } from '../../components/ai-form/ai-form.js';
+import { initCvDocToolbar } from '../../components/cvdoc-toolbar/cvdoc-toolbar.js';
+import { initKoi, initKoiStreams } from '../../components/koi/koi.js';
+import { initIkigaiDiagram } from '../../components/ikigai-diagram/ikigai-diagram.js';
+import { initSimulator } from '../../components/sim-chart/sim-chart.js';
 import { initBlockEditor, initCoverUpload } from '../../components/block-editor/block-editor.js';
+import { initReloChecklists } from '../../components/relo-checklist/relo-checklist.js';
 
 document.documentElement.classList.replace('no-js', 'js');
 
@@ -46,6 +54,8 @@ ready(() => {
   initSiteHeader();
   initReveal();
   initShare();
+  initNativeShare();
+  initQuizSteps();
   initBlockEditor();
   initCoverUpload();
   initConfirm();
@@ -53,6 +63,13 @@ ready(() => {
   initRowLists();
   initTagInputs();
   initCvForm();
+  initCvDocToolbar();
+  initAiDocs();
+  initSimulator();
+  initIkigaiDiagram();
+  initKoi();
+  initKoiStreams();
   initPushToggle();
+  initReloChecklists();
   initServiceWorker();
 });

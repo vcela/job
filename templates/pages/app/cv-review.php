@@ -70,8 +70,8 @@ foreach ($items['skills'] as $i => $s) {
     <h2 class="panel__title" id="r-exp"><?= e(t('cv.experience')) ?></h2>
     <p class="panel__text"><?= e(t('cv.experience_note')) ?></p>
     <ul class="mini-list">
-      <?php foreach ($items['experience'] as $x): ?>
-      <li class="mini-list__item"><span><strong><?= e($x['title']) ?></strong><?= $x['company'] ? ', ' . e($x['company']) : '' ?></span><?php if ($x['period']): ?><span class="field__hint"><?= e($x['period']) ?></span><?php endif; ?></li>
+      <?php foreach ($items['experience'] as $i => $x): ?>
+      <li class="mini-list__item"><label class="choice__item"><input type="checkbox" name="experience[]" value="<?= (int) $i ?>" checked><span><strong><?= e($x['title']) ?></strong><?= $x['company'] ? ', ' . e($x['company']) : '' ?></span></label><?php if ($x['period']): ?><span class="field__hint"><?= e($x['period']) ?></span><?php endif; ?></li>
       <?php endforeach; ?>
     </ul>
   </section>

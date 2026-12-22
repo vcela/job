@@ -1,0 +1,7 @@
+@import (reference) '../../src/less/tokens.less';
+
+.quiz-steps__nav { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.quiz-steps__count { font-family: var(--font-mono); font-size: 14px; color: var(--muted); }
+.quiz--steps .quiz__q { animation: quiz-step-in .35s var(--ease) both; min-height: 210px; }
+@keyframes quiz-step-in { from { opacity: 0; transform: translateX(24px); } }
+@media (prefers-reduced-motion: reduce) { .quiz--steps .quiz__q { animation: none; } }

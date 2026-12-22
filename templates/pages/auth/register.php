@@ -27,5 +27,6 @@
     </div>
     <button class="btn btn--accent btn--block" type="submit"><?= e(t('auth.register_btn')) ?></button>
   </form>
+  <?= component('google-button', ['label' => t('account.google_register'), 'note' => t('auth.terms_google', ['terms' => e(url('/podminky')), 'privacy' => e(url('/soukromi'))])]) ?>
   <p class="auth-card__alt"><?= e(t('auth.have_account')) ?> <a href="<?= e(url('/prihlaseni')) ?>"><?= e(t('nav.login')) ?></a></p>
 </section>

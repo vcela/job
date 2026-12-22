@@ -5,7 +5,7 @@ use App\Core\Security;
 
 $meta = $meta ?? [];
 $lang = Lang::current();
-$title = ($meta['title'] ?? 'JOB') . (str_contains($meta['title'] ?? '', 'JOB') ? '' : ' · JOB');
+$title = ($meta['title'] ?? 'Job Ikigai') . (str_contains($meta['title'] ?? '', 'Job Ikigai') ? '' : ' · Job Ikigai');
 $desc = $meta['description'] ?? t('home.meta_description');
 $canonical = $meta['canonical'] ?? null;
 $image = $meta['image'] ?? rtrim((string) Config::get('base_url'), '/') . base_path() . '/assets/img/share-' . $lang . '.png';
@@ -31,7 +31,7 @@ if (!empty($meta['alternates'])) {
 <?php if (isset($alts[Config::get('default_lang', 'cs')])): ?><link rel="alternate" hreflang="x-default" href="<?= e($alts[Config::get('default_lang', 'cs')]) ?>">
 <?php endif; ?>
 <meta property="og:type" content="<?= e($meta['type'] ?? 'website') ?>">
-<meta property="og:title" content="<?= e($meta['title'] ?? 'JOB') ?>">
+<meta property="og:title" content="<?= e($meta['title'] ?? 'Job Ikigai') ?>">
 <meta property="og:description" content="<?= e($desc) ?>">
 <?php if ($canonical): ?><meta property="og:url" content="<?= e($canonical) ?>">
 <?php endif; ?>
@@ -39,9 +39,9 @@ if (!empty($meta['alternates'])) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="<?= $lang === 'cs' ? 'cs_CZ' : 'en_GB' ?>">
-<meta property="og:site_name" content="JOB · Czech Th!s">
+<meta property="og:site_name" content="Job Ikigai · Czech Th!s">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="<?= e($meta['title'] ?? 'JOB') ?>">
+<meta name="twitter:title" content="<?= e($meta['title'] ?? 'Job Ikigai') ?>">
 <meta name="twitter:description" content="<?= e($desc) ?>">
 <meta name="twitter:image" content="<?= e($image) ?>">
 <meta name="theme-color" content="#e7eaef">
@@ -49,7 +49,7 @@ if (!empty($meta['alternates'])) {
 <link rel="icon" href="<?= e(base_path()) ?>/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="<?= e(base_path()) ?>/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="<?= e(base_path()) ?>/manifest.webmanifest">
-<?php if (!empty($meta['rss'])): ?><link rel="alternate" type="application/rss+xml" title="JOB blog" href="<?= e(url('/blog/feed.xml')) ?>">
+<?php if (!empty($meta['rss'])): ?><link rel="alternate" type="application/rss+xml" title="Job Ikigai blog" href="<?= e(url('/blog/feed.xml')) ?>">
 <?php endif; ?>
 <link rel="preload" href="<?= e(base_path()) ?>/assets/fonts/montserrat-alternates-800-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('css/app.min.css')) ?>">
