@@ -390,3 +390,11 @@
 .steps-add { display: grid !important; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: var(--sp-3); align-items: end; margin-top: var(--sp-4);
   @media (max-width: 760px) { grid-template-columns: minmax(0, 1fr); } }
 .goal-abandon { margin-top: var(--sp-5); }
+
+.radar-chips {
+  margin: 0 0 var(--sp-5);
+  &__list { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+  &__chip { text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; gap: 6px; }
+  &__chip:hover { box-shadow: var(--inset-sm); }
+  &__n { font-size: 12px; opacity: .75; }
+}

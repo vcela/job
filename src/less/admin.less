@@ -33,10 +33,15 @@
   li { display: list-item; } span { margin-right: var(--sp-2); } }
 
 .editor {
-  display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--grid-gap); align-items: start;
-  @media (max-width: 1100px) { grid-template-columns: 1fr; }
-  &__side { display: grid; gap: var(--grid-gap); }
-  &__cover { border-radius: var(--r-md); }
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: var(--grid-gap); align-items: start;
+  @media (max-width: 1100px) { grid-template-columns: minmax(0, 1fr); }
+  &__main, &__side { min-width: 0; }
+  &__side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--grid-gap); }
+  &__side .panel { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  &__side .field { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  &__side input[type="file"] { width: 100%; }
+  &__side .field__input { width: 100%; min-width: 0; max-width: 100%; }
+  &__cover { border-radius: var(--r-md); width: 100%; height: auto; }
   &__danger { margin-top: var(--sp-5); }
 }
 .admin-body--bare .auth-card { margin-top: clamp(40px, 10vh, 120px); }

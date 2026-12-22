@@ -22,7 +22,13 @@ final class Paths
 
     public static function traits(): array
     {
-        return self::$traits ??= require __DIR__ . '/traits.php';
+        if (self::$traits === null) {
+            self::$traits = require __DIR__ . '/traits.php';
+            foreach (glob(__DIR__ . '/traits-more/*.php') ?: [] as $file) {
+                self::$traits += require $file;
+            }
+        }
+        return self::$traits;
     }
 
     /** Everything the recommender needs about the user, loaded once. */

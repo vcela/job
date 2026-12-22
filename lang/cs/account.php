@@ -1,5 +1,10 @@
 <?php
 return [
+    'radar.c_science' => 'Věda a výzkum',
+    'radar.c_industry' => 'Výroba a průmysl',
+    'radar.c_services' => 'Osobní služby a bezpečnost',
+    'radar.c_hospitality' => 'Gastronomie, hotely a cestovní ruch',
+    'radar.chips' => 'Rychlý výběr oboru',
     'appnav.relocate' => 'Relokace',
     'appnav.aidocs' => 'Přizpůsobit CV a dopis',
     'appnav.account' => 'Účet a zabezpečení',

@@ -28,7 +28,7 @@ final class Articles extends Controller
     public function import(): void
     {
         $r = \App\Repos\ArticleImport::run((int) Auth::id());
-        Session::flash('success', "Načteno jako koncepty: {$r['added']}, přeskočeno (už existují): {$r['skipped']}.");
+        Session::flash('success', "Zveřejněno: {$r['published']} (z toho nově načteno {$r['added']}), beze změny: {$r['skipped']}.");
         redirect(url('/admin/clanky'));
     }
 

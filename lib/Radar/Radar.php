@@ -8,15 +8,21 @@ use App\Core\Lang;
 /** Curated, static AI radar dataset (see professions.php). */
 final class Radar
 {
-    public const REVIEWED = '2026-12-17';
+    public const REVIEWED = '2026-12-22';
     public const TRENDS = ['grow', 'transform', 'stable', 'decline'];
-    public const CATEGORIES = ['office', 'it', 'creative', 'sales', 'health', 'education', 'legal', 'trades', 'green', 'logistics'];
+    public const CATEGORIES = ['office', 'it', 'science', 'creative', 'sales', 'health', 'education', 'services', 'legal', 'trades', 'industry', 'green', 'logistics', 'hospitality'];
 
     private static ?array $raw = null;
 
     private static function raw(): array
     {
-        return self::$raw ??= require __DIR__ . '/professions.php';
+        if (self::$raw === null) {
+            self::$raw = require __DIR__ . '/professions.php';
+            foreach (glob(__DIR__ . '/more/*.php') ?: [] as $file) {
+                self::$raw += require $file;
+            }
+        }
+        return self::$raw;
     }
 
     private static function shape(string $slug, array $p, string $lang): array
@@ -74,7 +80,9 @@ final class Radar
     /** @return array<string, list<array>> professions grouped by trend, filtered. */
     public static function grouped(?string $cat, string $query, ?string $trend): array
     {
-        $q = mb_strtolower(trim($query));
+        // Diacritics-insensitive, matches both language names and the slug ("zednik" finds "Zedník").
+        $q = \App\Feeds\Text::fold(trim($query));
+        $raw = self::raw();
         $groups = array_fill_keys(self::TRENDS, []);
         foreach (self::all() as $p) {
             if ($cat !== null && $p['cat'] !== $cat) {
@@ -83,7 +91,8 @@ final class Radar
             if ($trend !== null && $p['trend'] !== $trend) {
                 continue;
             }
-            if ($q !== '' && !str_contains(mb_strtolower($p['name'] . ' ' . $p['summary']), $q)) {
+            $hay = $p['slug'] . ' ' . $p['name'] . ' ' . $p['summary'] . ' ' . ($raw[$p['slug']]['cs']['name'] ?? '') . ' ' . ($raw[$p['slug']]['en']['name'] ?? '');
+            if ($q !== '' && !str_contains(\App\Feeds\Text::fold($hay), $q)) {
                 continue;
             }
             $groups[$p['trend']][] = $p;

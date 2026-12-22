@@ -1,5 +1,10 @@
 <?php
 return [
+    'radar.c_science' => 'Science and research',
+    'radar.c_industry' => 'Manufacturing and industry',
+    'radar.c_services' => 'Personal services and safety',
+    'radar.c_hospitality' => 'Hospitality and tourism',
+    'radar.chips' => 'Jump to a field',
     'appnav.relocate' => 'Relocation',
     'appnav.aidocs' => 'Tailor CV & letter',
     'appnav.account' => 'Account & security',

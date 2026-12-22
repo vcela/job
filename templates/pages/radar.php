@@ -36,6 +36,15 @@ $shown = array_sum(array_map('count', $groups));
   </div>
 </form>
 
+<?php $catCounts = array_count_values(array_column(Radar::all(), 'cat')); ?>
+<nav class="radar-chips" aria-label="<?= e(t('radar.chips')) ?>">
+  <ul class="radar-chips__list">
+    <?php foreach (Radar::CATEGORIES as $c): if (empty($catCounts[$c])) continue; ?>
+    <li><a class="chip radar-chips__chip<?= $cat === $c ? ' chip--accent' : '' ?>" href="<?= e(url('/ai-radar') . '?obor=' . $c) ?>"<?= $cat === $c ? ' aria-current="page"' : '' ?>><?= e(t('radar.c_' . $c)) ?> <span class="radar-chips__n"><?= (int) $catCounts[$c] ?></span></a></li>
+    <?php endforeach; ?>
+  </ul>
+</nav>
+
 <?php if ($shown === 0): ?>
   <p class="empty"><?= e(t('radar.none')) ?></p>
 <?php endif; ?>
