@@ -1,10 +1,10 @@
 <?php
 return [
-    'relo.meta_title' => 'Práce v zahraničí: relokační karty 7 zemí',
+    'relo.meta_title' => 'Práce v zahraničí: relokační karty 22 zemí',
     'relo.meta_description' => 'Povolení k práci, jazyk, registrace, pojištění, mzdy vs. náklady a plán prvních 90 dní pro Česko, Německo, Rakousko, Švýcarsko, Itálii, Španělsko a Británii.',
     'relo.eyebrow' => 'Relokace',
     'relo.h1' => 'Kde bude tvoje práce dávat smysl?',
-    'relo.lede' => 'Sedm zemí bez růžových brýlí: co musíš vyřídit, jak moc potřebuješ jazyk a co ti zbude po zaplacení života.',
+    'relo.lede' => 'Země, kam lidé z Česka za prací nejčastěji míří, bez růžových brýlí: co musíš vyřídit, jak moc potřebuješ jazyk a co ti zbude po zaplacení života.',
     'relo.countries' => 'Země',
     'relo.updated' => 'Zdroj: redakční přehled Job Ikigai podle oficiálních webů, aktualizováno {date}.',
     'relo.disclaimer' => 'Pravidla se mění. Před rozhodnutím si všechno ověř na oficiálních webech; nejde o právní ani daňové poradenství.',
@@ -13,6 +13,7 @@ return [
     'relo.access' => 'Přístup k práci',
     'relo.access_free' => 'Volný pohyb v EU',
     'relo.access_bilateral' => 'Bez víza, s povolením',
+    'relo.access_holiday' => 'Pracovní prázdniny',
     'relo.access_visa' => 'Potřebuješ vízum',
     'relo.currency' => 'Měna',
     'relo.languages' => 'Úřední jazyk',

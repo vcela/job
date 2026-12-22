@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="<?= e(Lang::current()) ?>" class="no-js">
 <head>
-<?php require ROOT . '/templates/partials/head.php'; ?>
+<?php $ctrReport = false; require ROOT . '/templates/partials/head.php'; ?>
 <meta name="referrer" content="origin">
 </head>
 <body class="print-body">

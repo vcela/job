@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="cs" class="no-js">
 <head>
-<?php require ROOT . '/templates/partials/head.php'; ?>
+<?php $ctrReport = false; require ROOT . '/templates/partials/head.php'; ?>
 </head>
 <body class="admin-body">
 <a class="skip-link" href="#main">Přeskočit na obsah</a>

@@ -52,6 +52,9 @@ return [
         'client_secret' => '',
     ],
 
+    // Czech Th!s Report crawler log (ctr-bots.php); secret key from the report dashboard, never commit it.
+    'ctr' => ['bot_key' => ''],
+
     // Secret for the cron URL /job/cron/{key}; empty = URL disabled (CLI tools/cron.php still works).
     'cron_key' => '',
 ];

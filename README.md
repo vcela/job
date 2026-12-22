@@ -15,7 +15,7 @@ Fáze F2 (MVP) – hotový základ:
 - CV na míru a motivační dopis k nabídce přes OpenAI (`/app/prizpusobit`): jen přeskládá a přeformuluje údaje z profilu, ukáže mezery a klíčová slova, výstup do PDF,
 - CV a dokumenty: životopis z profilu (Europass, německý, UK/US; čeština i angličtina) s přizpůsobením nabídce, uložení do PDF přes tisk v prohlížeči,
 - administrace: přehled, uživatelé, pseudonymní produktová analytika, správa článků s blokovým editorem a nahráváním obrázků (WebP), migrace databáze,
-- relokační karty 7 zemí (`/relokace`, `/app/relokace`): povolení k práci, registrace, mzdy vs. náklady, porovnání dvou zemí a checklist prvních 90 dní (data v `lib/Relocate/countries.php`),
+- relokační karty 22 zemí (`/relokace`, `/app/relokace`): povolení k práci, registrace, mzdy vs. náklady, porovnání dvou zemí a checklist prvních 90 dní (data v `lib/Relocate/countries.php` a `lib/Relocate/more/*.php`),
 - PWA: manifest, service worker, web push (RFC 8291 + VAPID bez knihoven, `lib/Notify/WebPush.php`).
 
 Statistiky návštěvnosti (Admin → Návštěvnost) běží na modulu ze skillu „statistiky-webu“, zabudovaném do MariaDB: bez cookies a bez IP adres, roboti zvlášť (`lib/Stats/`, `src/js/navstevy.js`, tabulky `stats_*`).

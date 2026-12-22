@@ -67,8 +67,8 @@ $countryNames = ['CZ' => 'Česko / Czechia', 'DE' => 'Německo / Germany', 'AT' 
     <fieldset class="choice">
       <legend class="field__label"><?= e(t('profile.relocate')) ?></legend>
       <div class="choice__list">
-        <?php foreach (Profile::COUNTRIES as $c): ?>
-        <label class="choice__item"><input type="checkbox" name="relocate[]" value="<?= e($c) ?>"<?= $checked(in_array($c, $form['relocate'], true)) ?>><span><?= e(explode(' / ', $countryNames[$c])[\App\Core\Lang::current() === 'en' ? 1 : 0]) ?></span></label>
+        <?php foreach (Profile::relocateCodes() as $c): ?>
+        <label class="choice__item"><input type="checkbox" name="relocate[]" value="<?= e($c) ?>"<?= $checked(in_array($c, $form['relocate'], true)) ?>><span><?= e(\App\Relocate\Relocate::find(strtolower($c))['name'] ?? $c) ?></span></label>
         <?php endforeach; ?>
       </div>
     </fieldset>

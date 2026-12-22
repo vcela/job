@@ -11,6 +11,9 @@
       <li><a href="<?= e(url('/soukromi')) ?>"><?= e(t('legal.privacy')) ?></a></li>
       <li><a href="https://czech-this.com/contact"><?= e(t('footer.contact')) ?></a></li>
     </ul>
-    <p class="site-footer__copy">© <?= date('Y') ?> Job Ikigai · <?= e(t('footer.credit')) ?> <a class="site-footer__credit" href="https://czech-this.com">Czech Th!s</a></p>
+    <div class="site-footer__bottom">
+      <p class="site-footer__copy">© <?= date('Y') ?> Job Ikigai</p>
+      <p class="site-footer__credit"><?= component('ct-credit') ?></p>
+    </div>
   </div>
 </footer>

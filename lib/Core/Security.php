@@ -20,11 +20,11 @@ final class Security
         $n = self::nonce();
         $csp = implode('; ', [
             "default-src 'self'",
-            "script-src 'self' 'nonce-$n'",
+            "script-src 'self' 'nonce-$n' https://report.czech-this.com",
             "style-src 'self'",
             "img-src 'self' data: blob:",
             "font-src 'self'",
-            "connect-src 'self'",
+            "connect-src 'self' https://report.czech-this.com",
             "manifest-src 'self'",
             "worker-src 'self'",
             "media-src 'self'",

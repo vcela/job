@@ -12,13 +12,19 @@ final class Relocate
     public const REVIEWED = '2026-12-22';
 
     // CZK for one unit; rough planning rates, not exchange quotes.
-    public const RATES = ['CZK' => 1.0, 'EUR' => 24.5, 'CHF' => 26.0, 'GBP' => 28.0];
+    public const RATES = ['CZK' => 1.0, 'EUR' => 24.5, 'CHF' => 26.0, 'GBP' => 28.0, 'PLN' => 5.8, 'DKK' => 3.3, 'SEK' => 2.2, 'NOK' => 2.1, 'CAD' => 17.0, 'AUD' => 15.5, 'NZD' => 14.0];
 
     private static ?array $raw = null;
 
     private static function raw(): array
     {
-        return self::$raw ??= require __DIR__ . '/countries.php';
+        if (self::$raw === null) {
+            self::$raw = require __DIR__ . '/countries.php';
+            foreach (glob(__DIR__ . '/more/*.php') ?: [] as $file) {
+                self::$raw += require $file;
+            }
+        }
+        return self::$raw;
     }
 
     /** @return list<string> lowercase country codes */

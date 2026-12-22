@@ -1,3 +1,4 @@
+import { initCtCredit } from '../../components/ct-credit/ct-credit.js';
 import { initSiteHeader } from '../../components/site-header/site-header.js';
 import { initTraffic } from '../../components/traffic/traffic.js';
 import { initRowLists } from '../../components/row-list/row-list.js';
@@ -52,6 +53,7 @@ function initServiceWorker() {
 const ready = (fn) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn());
 ready(() => {
   initSiteHeader();
+  initCtCredit();
   initReveal();
   initShare();
   initNativeShare();

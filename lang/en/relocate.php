@@ -1,10 +1,10 @@
 <?php
 return [
-    'relo.meta_title' => 'Working abroad: relocation cards for 7 countries',
+    'relo.meta_title' => 'Working abroad: relocation cards for 22 countries',
     'relo.meta_description' => 'Work permits, language, registration, insurance, pay vs. cost and a first 90 days plan for Czechia, Germany, Austria, Switzerland, Italy, Spain and the UK.',
     'relo.eyebrow' => 'Relocation',
     'relo.h1' => 'Where could your work make sense?',
-    'relo.lede' => 'Seven countries without rose-tinted glasses: what you have to arrange, how much language you need and what is left after living costs.',
+    'relo.lede' => 'The countries people from Czechia most often move to for work, without rose-tinted glasses: what you have to arrange, how much language you need and what is left after living costs.',
     'relo.countries' => 'Countries',
     'relo.updated' => 'Source: Job Ikigai editorial overview based on official websites, updated {date}.',
     'relo.disclaimer' => 'Rules change. Check everything on official websites before deciding; this is not legal or tax advice.',
@@ -13,6 +13,7 @@ return [
     'relo.access' => 'Access to work',
     'relo.access_free' => 'EU free movement',
     'relo.access_bilateral' => 'No visa, permit needed',
+    'relo.access_holiday' => 'Working holiday',
     'relo.access_visa' => 'Visa required',
     'relo.currency' => 'Currency',
     'relo.languages' => 'Official language',

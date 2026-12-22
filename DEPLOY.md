@@ -166,8 +166,14 @@ Pozor: žádná složka v kořeni aplikace se nesmí jmenovat stejně jako URL c
 - Tajný klíč 2FA je v DB šifrovaný klíčem odvozeným z `security.app_key`. **`app_key` po spuštění neměň**, jinak si uživatelé musí 2FA nastavit znovu.
 - Přihlášení přes Google: v Google Cloud Console → APIs & Services → Credentials vytvoř OAuth client ID typu *Web application*, přidej Authorized redirect URI `https://czech-this.com/job/prihlaseni/google/zpet`, v OAuth consent screen nastav název Job Ikigai a scopes `openid email profile`. `client_id` a `client_secret` dej do `config.php` → `google`. Bez nich se tlačítko neukazuje. Administrátor se přes Google přihlásit nemůže (jen heslem + 2FA v administraci).
 - AI radar má 190 profesí: základ v `lib/Radar/professions.php`, doplňky v `lib/Radar/more/*.php`, rysy pro doporučování v `lib/Guide/traits.php` a `lib/Guide/traits-more/*.php` (každá profese musí mít obojí).
-- Relokační karty `/relokace`, `/relokace/{kód}` a `/app/relokace`: data v `lib/Relocate/countries.php` (redakční odhad 2026, aktualizuj ročně). Bez migrace.
+- Relokační karty `/relokace`, `/relokace/{kód}` a `/app/relokace`: 22 zemí, data v `lib/Relocate/countries.php` a doplňcích `lib/Relocate/more/*.php` (redakční odhad 2026, aktualizuj ročně). Bez migrace.
 - Trasy nových funkcí jsou v `lib/routes/*.php` (načítají se automaticky za `lib/routes.php`).
+
+## Czech Th!s Report
+
+- Ověření vlastnictví (`czech-this-verify`) a měřicí skript `report.czech-this.com/ctr.js` jsou v `templates/partials/head.php`. Skript se nevkládá do administrace a tiskových stránek (`$ctrReport = false` v jejich layoutu). CSP povoluje `https://report.czech-this.com` ve `script-src` a `connect-src` (`lib/Core/Security.php`).
+- Záznam robotů: `ctr-bots.php` v kořeni, načítá ho `index.php` hned po bootstrapu. Tajný klíč je v `config.php` jako `ctr.bot_key`; bez klíče se nic neposílá.
+- IndexNow: soubor `a214d703aaa01f3c65561956fc83f4ee.txt` v kořeni `/job/`.
 
 ## 6. Cron
 

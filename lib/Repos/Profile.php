@@ -11,6 +11,12 @@ final class Profile
     public const WORK_MODES = ['onsite', 'hybrid', 'remote'];
     public const EMPLOYMENT = ['full', 'part', 'contract', 'seasonal'];
     public const COUNTRIES = ['CZ', 'DE', 'AT', 'CH', 'IT', 'ES', 'GB'];
+
+    /** Countries offered as relocation targets: every country with a relocation card. */
+    public static function relocateCodes(): array
+    {
+        return array_map('strtoupper', \App\Relocate\Relocate::codes());
+    }
     public const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
     public const DEPTHS = ['hobby', 'advanced', 'semipro'];
     public const VALUES = ['money', 'fun', 'meaning', 'freedom', 'stability', 'risk'];
@@ -56,7 +62,7 @@ final class Profile
                     $goal,
                     self::pick($in['work_modes'] ?? [], self::WORK_MODES),
                     self::pick($in['employment_types'] ?? [], self::EMPLOYMENT),
-                    self::pick($in['relocate'] ?? [], self::COUNTRIES),
+                    self::pick($in['relocate'] ?? [], self::relocateCodes()),
                     $salary > 0 ? min($salary, 99_999_999) : null,
                     $currency,
                 ]

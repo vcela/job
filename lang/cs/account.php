@@ -1,6 +1,5 @@
 <?php
 return [
-    'footer.credit' => 'Vytvořilo studio',
     'radar.c_science' => 'Věda a výzkum',
     'radar.c_industry' => 'Výroba a průmysl',
     'radar.c_services' => 'Osobní služby a bezpečnost',
