@@ -6,7 +6,7 @@ foreach ($items['skills'] as $i => $s) {
 }
 ?>
 <header class="page-intro">
-  <p class="eyebrow"><?= icon('cv', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('cv.title'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('cv', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('cv.title'))) ?></p>
   <h1 class="page-intro__title"><?= e(t('cv.review_title')) ?></h1>
   <p class="page-intro__lede"><?= e(t('cv.review_lede')) ?></p>
 </header>

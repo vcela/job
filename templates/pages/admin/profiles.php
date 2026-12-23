@@ -1,6 +1,6 @@
 <?php use App\Core\Csrf; ?>
 <header class="admin-head">
-  <div><p class="eyebrow">[ VEŘEJNÉ PROFILY ]</p><h1 class="admin-head__title">Veřejné profily <span class="admin-head__count"><?= count($profiles) ?></span></h1></div>
+  <div><p class="eyebrow">VEŘEJNÉ PROFILY</p><h1 class="admin-head__title">Veřejné profily <span class="admin-head__count"><?= count($profiles) ?></span></h1></div>
 </header>
 <p class="admin-note">Skrytý profil vrací veřejně 404, i když ho má uživatel zapnutý. Uživatel to vidí ve svém nastavení.</p>
 

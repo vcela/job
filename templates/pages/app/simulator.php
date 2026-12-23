@@ -3,7 +3,7 @@ $sel = static fn(bool $on): string => $on ? ' selected' : '';
 $num = static fn(string $name, int $value, string $hint = '') => [$name, $value, $hint];
 ?>
 <header class="page-intro">
-  <p class="eyebrow"><?= icon('simulator', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('sim.title'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('simulator', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('sim.title'))) ?></p>
   <h1 class="page-intro__title"><?= e(t('sim.h1')) ?></h1>
   <p class="page-intro__lede"><?= e(t('sim.lede')) ?></p>
 </header>

@@ -3,7 +3,7 @@ $usd = static fn($v): string => '$' . number_format((float) $v, (float) $v > 0 &
 $budget = (float) $settings['monthly_budget'];
 $pct = $budget > 0 ? min(100, (int) round($spend / $budget * 100)) : 100;
 ?>
-<header class="admin-head"><div><p class="eyebrow">[ AI ]</p><h1 class="admin-head__title">AI a náklady</h1></div></header>
+<header class="admin-head"><div><p class="eyebrow">AI</p><h1 class="admin-head__title">AI a náklady</h1></div></header>
 
 <div class="admin-grid">
   <section class="panel" aria-labelledby="ai-month">

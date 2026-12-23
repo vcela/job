@@ -6,11 +6,14 @@ import * as esbuild from 'esbuild';
 const watch = process.argv.includes('--watch');
 
 async function css() {
-  const src = await readFile('src/less/app.less', 'utf8');
-  const out = await less.render(src, { filename: 'src/less/app.less' });
-  const min = await esbuild.transform(out.css, { loader: 'css', minify: true, target: ['chrome100', 'safari15', 'firefox100'] });
   await mkdir('assets/css', { recursive: true });
-  await writeFile('assets/css/app.min.css', min.code);
+  const bundles = { 'site.less': 'site.min.css', 'app.less': 'app.min.css', 'admin-bundle.less': 'admin.min.css' };
+  await Promise.all(Object.entries(bundles).map(async ([entry, file]) => {
+    const src = await readFile(`src/less/${entry}`, 'utf8');
+    const out = await less.render(src, { filename: `src/less/${entry}` });
+    const min = await esbuild.transform(out.css, { loader: 'css', minify: true, target: ['chrome100', 'safari15', 'firefox100'] });
+    await writeFile(`assets/css/${file}`, min.code);
+  }));
 }
 
 async function js() {

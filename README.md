@@ -23,7 +23,8 @@ Statistiky návštěvnosti (Admin → Návštěvnost) běží na modulu ze skill
 ## Stack
 
 - PHP 8.3+ (server má 8.5) bez frameworku (vlastní router, PDO, šablony), MariaDB (utf8mb4)
-- LESS s BEM → minifikované CSS, vanilla JS (ES moduly → jeden bundle přes esbuild)
+- LESS s BEM → tři minifikované CSS (web, aplikace, admin), vanilla JS (ES moduly → jeden bundle přes esbuild)
+- Písma Bricolage Grotesque a Outfit (lokální WOFF2)
 - Build jen lokálně (Node 18+), na server jde hotové `assets/`
 - Fonty lokálně (Montserrat Alternates, IBM Plex Mono, WOFF2), ikony jako SVG sprite
 

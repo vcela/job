@@ -1,6 +1,6 @@
 <?php use App\Guide\Quizzes; ?>
 <header class="page-intro">
-  <p class="eyebrow"><?= icon('dotazniky', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('quiz.title'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('dotazniky', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('quiz.title'))) ?></p>
   <h1 class="page-intro__title"><?= e(t('quiz.title')) ?></h1>
   <p class="page-intro__lede"><?= e(t('quiz.lede')) ?></p>
 </header>

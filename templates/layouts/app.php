@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="<?= e(Lang::current()) ?>" class="no-js">
 <head>
-<?php require ROOT . '/templates/partials/head.php'; ?>
+<?php $cssBundles = ['app']; require ROOT . '/templates/partials/head.php'; ?>
 </head>
 <body class="app-body">
 <a class="skip-link" href="#main"><?= e(t('nav.skip')) ?></a>

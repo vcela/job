@@ -1,8 +1,8 @@
 .stat-tile {
-  display: grid; gap: 4px; padding: 22px; border-radius: var(--r-lg); box-shadow: var(--out);
+  display: grid; gap: 4px; padding: 22px; border-radius: var(--r-lg); background-color: var(--surface); box-shadow: var(--out);
   &__icon { width: 34px; height: 34px; margin-bottom: var(--sp-2); }
-  &__value { color: var(--ink); font-size: 30px; font-weight: 800; line-height: 1.1; }
-  &__label { font-family: var(--font-mono); font-size: 12px; }
+  &__value { color: var(--ink); font-size: clamp(34px, 3.4vw, 48px); font-weight: 250; letter-spacing: -.04em; line-height: 1; }
+  &__label { font-size: 13px; color: var(--muted); }
   &--dark { background: var(--dark); box-shadow: var(--drop-dark); .stat-tile__value { color: #fff; } .stat-tile__label { color: var(--on-dark-muted); } }
 }
 .stat-tile--dark .stat-tile__icon { padding: 5px; border-radius: 10px; background: var(--bg); width: 40px; height: 40px; }

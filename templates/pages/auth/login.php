@@ -1,5 +1,5 @@
 <section class="auth-card">
-  <?php if ($admin): ?><p class="eyebrow"><?= icon('ikigai', 'eyebrow__icon') ?>[ Job Ikigai · ADMIN ]</p><?php endif; ?>
+  <?php if ($admin): ?><p class="eyebrow"><?= icon('ikigai', 'eyebrow__icon') ?>Job Ikigai · ADMIN</p><?php endif; ?>
   <h1 class="auth-card__title"><?= e($admin ? 'Administrace' : t('auth.login_title')) ?></h1>
   <form method="post" action="<?= e($admin ? url('/admin/prihlaseni') : url('/prihlaseni')) ?>" class="form">
     <?= csrf_field() ?>

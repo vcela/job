@@ -1,13 +1,19 @@
 .feature-card {
   display: grid; align-content: start; gap: var(--sp-3); height: 100%; padding: 28px;
-  border-radius: var(--r-lg); box-shadow: var(--out);
+  border-radius: var(--r-lg); background-color: var(--surface); box-shadow: var(--out);
   transition: transform var(--dur) var(--ease);
   &:hover { transform: translateY(-3px); }
   &:hover &__icon { transform: translateY(-3px) rotate(-5deg); }
   &__top { display: flex; align-items: center; justify-content: space-between; }
-  &__tile { display: grid; place-items: center; width: 60px; height: 60px; border-radius: var(--r-md); box-shadow: var(--out-sm); }
+  &__tile { display: grid; place-items: center; width: 60px; height: 60px; border-radius: var(--r-md); background-color: var(--surface); box-shadow: var(--out-sm); }
   &__icon { width: 36px; height: 36px; transition: transform .5s var(--ease-pop); }
-  &__num { display: grid; place-items: center; width: 42px; height: 42px; border-radius: var(--r-sm); box-shadow: var(--inset-sm); font-family: var(--font-mono); font-weight: 600; color: var(--orange); }
+  &__num { display: grid; place-items: center; width: 42px; height: 42px; border-radius: var(--r-sm); box-shadow: var(--inset-sm); font-family: var(--font-label); font-weight: 600; color: var(--orange); }
   &__title { font-size: 20px; }
   &__text { font-size: 15px; }
 }
+// Each card in a row gets one of the four ikigai colours behind its icon.
+.feature-card__tile { background-color: var(--accent-soft); box-shadow: none; }
+:nth-child(4n+1) > .feature-card .feature-card__tile, .grid > .feature-card:nth-child(4n+1) .feature-card__tile { background-color: var(--coral-soft); }
+:nth-child(4n+3) > .feature-card .feature-card__tile, .grid > .feature-card:nth-child(4n+3) .feature-card__tile { background-color: var(--teal-soft); }
+:nth-child(4n+4) > .feature-card .feature-card__tile, .grid > .feature-card:nth-child(4n+4) .feature-card__tile { background-color: var(--plum-soft); }
+

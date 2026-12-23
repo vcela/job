@@ -7,7 +7,7 @@ $p = $s['payload'];
 $link = abs_url('/s/' . $s['token']);
 ?>
 <section class="page-head share-head">
-  <p class="eyebrow"><?= icon('koi', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper($eyebrow)) ?> ]</p>
+  <p class="eyebrow"><?= icon('koi', 'eyebrow__icon') ?><?= e(mb_strtoupper($eyebrow)) ?></p>
   <h1 class="page-head__title"><?= e($headline) ?></h1>
 </section>
 

@@ -12,6 +12,7 @@
 | Cron ručně (lokálně) | `php tools/cron.php` |
 | Kontrola překladů (cs = en) | `php tools/lang-check.php` |
 | Import připravených článků (lokálně) | `php tools/import-articles.php` |
+| Výchozí share obrázky `assets/img/share-{cs,en}.png` | `php tools/share-image.php` |
 | Lokální server | ze složky nad `job/`: `php -S localhost:8000 job/tools/dev-router.php` |
 
 Composer není potřeba (žádné PHP závislosti; web push je napsaný nad OpenSSL).
@@ -149,7 +150,7 @@ Pozor: žádná složka v kořeni aplikace se nesmí jmenovat stejně jako URL c
 - Migrace `009_experience.sql` (tabulky `user_experience`, `user_education`: profil, CV a veřejný profil) a `010_play.sql` (tabulka `shares` pro odkazy ke sdílení).
 - Simulátor přechodu `/app/simulator` nic neukládá; model je v `lib/Guide/Simulator.php` (orientační, bez AI).
 - Veřejný test kariérního typu `/test` bez registrace; výsledek je 24 h v relaci a po registraci/přihlášení se uloží k profilu.
-- Odkazy ke sdílení `/s/{token}` s obrázkem 1200 × 630 `/s/{token}/obrazek.png`. Obrázek kreslí PHP GD s písmy `lib/Play/fonts/*.ttf` (Montserrat Alternates, licence SIL OFL) a kaprem `lib/Play/koi.png`; ukládá se do `storage/share/` (musí být zapisovatelná, je mimo Git a z webu zamčená).
+- Odkazy ke sdílení `/s/{token}` s obrázkem 1200 × 630 `/s/{token}/obrazek.png`. Obrázek kreslí PHP GD s písmy `lib/Play/fonts/*.ttf` (Bricolage Grotesque a Outfit, licence SIL OFL) a kaprem `lib/Play/koi.png`; ukládá se do `storage/share/` (musí být zapisovatelná, je mimo Git a z webu zamčená).
 - Šupiny na přehledu (`lib/Play/Journey.php`) se počítají z existujících dat, nic dalšího se neukládá.
 - Překlady: hlavní soubory `lang/cs.php`, `lang/en.php` a části podle funkcí `lang/cs/*.php`, `lang/en/*.php` (načítají se automaticky). Po úpravě spusť `php tools/lang-check.php`.
 - Maskot kapr koi: komponenta `components/koi` (+ `koi-stream`), ikona `src/icons/koi.svg`, favicony v `assets/img/`.
@@ -174,6 +175,14 @@ Pozor: žádná složka v kořeni aplikace se nesmí jmenovat stejně jako URL c
 - Ověření vlastnictví (`czech-this-verify`) a měřicí skript `report.czech-this.com/ctr.js` jsou v `templates/partials/head.php`. Skript se nevkládá do administrace a tiskových stránek (`$ctrReport = false` v jejich layoutu). CSP povoluje `https://report.czech-this.com` ve `script-src` a `connect-src` (`lib/Core/Security.php`).
 - Záznam robotů: `ctr-bots.php` v kořeni, načítá ho `index.php` hned po bootstrapu. Tajný klíč je v `config.php` jako `ctr.bot_key`; bez klíče se nic neposílá.
 - IndexNow: soubor `a214d703aaa01f3c65561956fc83f4ee.txt` v kořeni `/job/`.
+
+## Vzhled a rychlost (23. 12. 2026)
+
+- Vlastní vzhled odlišný od czech-this.com: krémové pozadí, písma Bricolage Grotesque (nadpisy) a Outfit (text), lokální WOFF2 ve variabilní podobě. Čtyři barvy ikigai: korálová, žlutá, tyrkysová, fialová. Tokeny jsou v `src/less/tokens.less`.
+- CSS je rozdělené na tři soubory: `site.min.css` (každá stránka), `app.min.css` (aplikace, admin, tisk) a `admin.min.css` (administrace). Který layout co načítá, určuje `$cssBundles` v `templates/layouts/*.php`. Vstupy buildu: `src/less/site.less`, `app.less`, `admin-bundle.less`.
+- Obálky článků mají vedle sebe zmenšenou verzi `název-800.webp`, web ji sám nabídne přes `srcset` (`cover_srcset()` v `lib/helpers.php`).
+- Service worker má verzi `job-v3`, po nasazení si prohlížeče stáhnou nové soubory.
+- Na FTP lze smazat už nepoužívané soubory: `assets/css/app.min.css` se teď používá jen v aplikaci (nepřepisuj ho starým), staré písmo `assets/fonts/montserrat-alternates-*`, `assets/fonts/ibm-plex-mono-*` a `lib/Play/fonts/montserrat-alternates-*.ttf`.
 
 ## 6. Cron
 

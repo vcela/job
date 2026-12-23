@@ -6,7 +6,7 @@ $lists = [['ai', 'radar.ai_takes'], ['human', 'radar.human_keeps'], ['learn', 'r
 ?>
 <article class="radar-detail">
   <header class="page-head">
-    <p class="eyebrow"><?= icon('radar', 'eyebrow__icon') ?>[ AI RADAR · <?= e(mb_strtoupper(t('radar.c_' . $p['cat']))) ?> ]</p>
+    <p class="eyebrow"><?= icon('radar', 'eyebrow__icon') ?>AI radar · <?= e(mb_strtoupper(t('radar.c_' . $p['cat']))) ?></p>
     <h1 class="page-head__title"><?= e($p['name']) ?></h1>
     <p class="page-head__lede"><?= e($p['summary']) ?></p>
     <p class="radar-meta"><a href="<?= e(url('/ai-radar')) ?>">← <?= e(t('radar.back')) ?></a></p>

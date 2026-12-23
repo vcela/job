@@ -11,7 +11,7 @@ foreach (Tracker::OUTCOMES as $o) {
 }
 ?>
 <header class="page-intro">
-  <p class="eyebrow"><?= icon('tracker', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('tracker.title'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('tracker', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('tracker.title'))) ?></p>
   <h1 class="page-intro__title"><?= e($item['title']) ?></h1>
   <p class="page-intro__lede">
     <a href="<?= e(url('/app/tracker')) ?>#item-<?= (int) $item['id'] ?>">← <?= e(t('tracker.board')) ?></a>

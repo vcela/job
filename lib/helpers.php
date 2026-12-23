@@ -130,3 +130,15 @@ function money_range(?int $min, ?int $max, string $currency): string
     }
     return '';
 }
+
+/** srcset for a cover image when a 800 px sibling (name-800.webp) exists next to it. */
+function cover_srcset(string $path): string
+{
+    $base = base_path();
+    $rel = str_starts_with($path, $base . '/') ? substr($path, strlen($base)) : $path;
+    $small = preg_replace('/\.(webp|jpe?g|png|avif)$/i', '-800.$1', $rel);
+    if ($small === null || $small === $rel || !is_file(ROOT . $small)) {
+        return '';
+    }
+    return $base . $small . ' 800w, ' . $path . ' 1600w';
+}

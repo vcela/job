@@ -40,7 +40,7 @@ $url = abs_url('/blog/' . $a['slug']);
     <?php endforeach; endif; ?>
   </header>
   <?php if ($a['cover_path']): ?>
-    <figure class="article__cover"><img src="<?= e($a['cover_path']) ?>" alt="<?= e($a['cover_alt'] ?? '') ?>" width="1600" height="900" fetchpriority="high"></figure>
+    <figure class="article__cover"><?php $srcset = cover_srcset((string) $a['cover_path']); ?><img src="<?= e($a['cover_path']) ?>"<?php if ($srcset): ?> srcset="<?= e($srcset) ?>" sizes="(min-width: 1200px) 1100px, 100vw"<?php endif; ?> alt="<?= e($a['cover_alt'] ?? '') ?>" width="1600" height="900" fetchpriority="high"></figure>
   <?php endif; ?>
   <div class="article__layout">
     <div class="prose"><?= $html ?></div>

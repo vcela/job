@@ -47,15 +47,18 @@ if (!empty($meta['alternates'])) {
 <meta name="twitter:title" content="<?= e($meta['title'] ?? 'Job Ikigai') ?>">
 <meta name="twitter:description" content="<?= e($desc) ?>">
 <meta name="twitter:image" content="<?= e($image) ?>">
-<meta name="theme-color" content="#e7eaef">
+<meta name="theme-color" content="#f6f2ea">
 <link rel="icon" href="<?= e(base_path()) ?>/assets/img/favicon.ico" sizes="32x32">
 <link rel="icon" href="<?= e(base_path()) ?>/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="<?= e(base_path()) ?>/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="<?= e(base_path()) ?>/manifest.webmanifest">
 <?php if (!empty($meta['rss'])): ?><link rel="alternate" type="application/rss+xml" title="Job Ikigai blog" href="<?= e(url('/blog/feed.xml')) ?>">
 <?php endif; ?>
-<link rel="preload" href="<?= e(base_path()) ?>/assets/fonts/montserrat-alternates-800-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="<?= e(asset('css/app.min.css')) ?>">
+<link rel="preload" href="<?= e(base_path()) ?>/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="<?= e(base_path()) ?>/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="<?= e(asset('css/site.min.css')) ?>">
+<?php foreach ($cssBundles ?? [] as $bundle): ?><link rel="stylesheet" href="<?= e(asset('css/' . $bundle . '.min.css')) ?>">
+<?php endforeach; ?>
 <script src="<?= e(asset('js/app.min.js')) ?>" defer></script>
 <?php if (!empty($jsonLd)): ?><script type="application/ld+json" nonce="<?= e(Security::nonce()) ?>"><?= json_encode($jsonLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
 <?php endif; ?>

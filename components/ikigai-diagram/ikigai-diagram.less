@@ -1,20 +1,20 @@
 .ikigai-diagram {
   display: grid; gap: var(--sp-4); width: 100%;
   &__svg { width: 100%; max-width: 360px; margin: 0 auto; overflow: visible; }
-  &__c { mix-blend-mode: multiply; stroke: rgba(35, 38, 44, .25); stroke-width: 1.5;
-    &--love { fill: rgba(255, 184, 0, .55); }
-    &--good { fill: rgba(77, 81, 90, .35); }
-    &--need { fill: rgba(58, 61, 69, .28); }
-    &--paid { fill: rgba(209, 151, 0, .35); } }
+  &__c { mix-blend-mode: multiply; stroke: rgba(21, 22, 26, .18); stroke-width: 1.5;
+    &--love { fill: rgba(255, 107, 74, .5); }
+    &--good { fill: rgba(247, 201, 72, .62); }
+    &--need { fill: rgba(19, 121, 109, .38); }
+    &--paid { fill: rgba(106, 79, 214, .32); } }
   &__core { fill: var(--dark); }
-  &__core-label { fill: #fff; font-family: var(--font-mono); font-size: 13px; }
+  &__core-label { fill: #fff; font-family: var(--font-display); font-weight: 600; font-size: 14px; }
   &__labels { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2) var(--sp-4); }
   &__label { display: flex; align-items: center; gap: var(--sp-2); font-size: 14px; font-weight: 600; color: var(--text);
     &::before { content: ''; width: 12px; height: 12px; border-radius: 50%; flex: none; }
-    &--love::before { background: #ffb800; }
-    &--good::before { background: #4d515a; }
-    &--need::before { background: #8a8f98; }
-    &--paid::before { background: #d19700; } }
+    &--love::before { background: var(--coral); }
+    &--good::before { background: var(--accent); }
+    &--need::before { background: var(--teal); }
+    &--paid::before { background: var(--plum); } }
 }
 .js .ikigai-diagram__c { transform-origin: 200px 200px; transform: scale(.85); opacity: 0; transition: transform .9s var(--ease-pop), opacity .6s; }
 .js .is-in .ikigai-diagram__c { transform: none; opacity: 1; }
@@ -31,11 +31,11 @@
 .ikigai-diagram__koi { position: absolute; top: -2%; left: 50%; --koi-size: 78px; transform: translateX(-50%); pointer-events: auto; cursor: pointer; }
 @keyframes ikigai-orbit { to { transform: rotate(360deg); } }
 .ikigai-diagram--interactive {
-  .ikigai-diagram__label { min-height: 40px; padding: 6px 14px 6px 10px; border-radius: var(--r-pill); box-shadow: var(--out-sm); cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; color: var(--text); background: transparent; border: 0;
+  .ikigai-diagram__label { min-height: 40px; padding: 6px 14px 6px 10px; border-radius: var(--r-pill); box-shadow: var(--out-sm); cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; color: var(--text); background: var(--surface); border: 0;
     &:hover { color: var(--ink); }
-    &[aria-pressed='true'] { box-shadow: var(--inset); color: var(--ink); }
-    &:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 2px; } }
-  .ikigai-diagram__label--core { grid-column: 1 / -1; justify-self: center; &::before { background: var(--dark); } }
+    &[aria-pressed='true'] { background: var(--dark); box-shadow: none; color: var(--on-dark); }
+    &:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; } }
+  .ikigai-diagram__label--core { grid-column: 1 / -1; justify-self: center; &::before { background: var(--dark); box-shadow: 0 0 0 2px var(--surface); } }
   .ikigai-diagram__c { transition: opacity .35s var(--ease), transform .9s var(--ease-pop), filter .35s; }
   &[data-active='love'] .ikigai-diagram__c:not(.ikigai-diagram__c--love),
   &[data-active='good'] .ikigai-diagram__c:not(.ikigai-diagram__c--good),
@@ -43,7 +43,7 @@
   &[data-active='paid'] .ikigai-diagram__c:not(.ikigai-diagram__c--paid) { opacity: .25; }
   &[data-active='core'] .ikigai-diagram__core { animation: ikigai-pulse 1.4s ease-in-out infinite; transform-origin: 200px 200px; }
 }
-.ikigai-diagram__info { min-height: 5.2em; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); box-shadow: var(--inset-sm); }
+.ikigai-diagram__info { min-height: 5.2em; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); box-shadow: var(--inset-sm); }
 .ikigai-diagram__text { margin: 0; font-size: 15px; color: var(--text); strong { color: var(--ink); } }
 @keyframes ikigai-pulse { 50% { transform: scale(1.25); } }
 @media (prefers-reduced-motion: reduce) { .ikigai-diagram__orbit, .ikigai-diagram--interactive .ikigai-diagram__core { animation: none !important; } }

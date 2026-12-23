@@ -5,7 +5,7 @@ $L = Lang::current() === 'en' ? 'en' : 'cs';
 $title = $def[$L]['title'];
 ?>
 <header class="page-intro">
-  <p class="eyebrow"><?= icon('dotazniky', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('quiz.title'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('dotazniky', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('quiz.title'))) ?></p>
   <h1 class="page-intro__title"><?= e($title) ?></h1>
   <p class="page-intro__lede"><?= e($def[$L]['lede']) ?> <a href="<?= e(url('/app/dotazniky')) ?>">← <?= e(t('form.back')) ?></a></p>
 </header>

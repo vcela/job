@@ -28,7 +28,7 @@
 }
 .traffic-kpi {
   display: grid; align-content: start; gap: var(--sp-1); padding: var(--sp-4) clamp(14px, 2vw, 24px);
-  border-radius: var(--r-lg); box-shadow: var(--out);
+  border-radius: var(--r-lg); background-color: var(--surface); box-shadow: var(--out);
   &__label { font-size: 14px; font-weight: 600; color: var(--text); }
   &__value { font-family: var(--font-display); font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; color: var(--ink); white-space: nowrap; }
   &__delta {
@@ -51,7 +51,7 @@
   &__svg { display: block; width: 100%; min-width: 640px; height: auto; touch-action: pan-x pan-y; border-radius: var(--r-sm);
     &:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 3px; } }
   &__grid { stroke: var(--line); }
-  &__axis { fill: var(--muted); font-size: 12.5px; font-family: var(--font-mono); }
+  &__axis { fill: var(--muted); font-size: 12.5px; font-family: var(--font-label); }
   &__area { fill: var(--accent); fill-opacity: .22; }
   &__line { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round;
     &--views { stroke: var(--accent-strong); stroke-dasharray: 6 3; } }

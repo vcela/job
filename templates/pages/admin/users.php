@@ -1,5 +1,5 @@
 <header class="admin-head">
-  <div><p class="eyebrow">[ UŽIVATELÉ ]</p><h1 class="admin-head__title">Uživatelé <span class="admin-head__count"><?= (int) $total ?></span></h1></div>
+  <div><p class="eyebrow">UŽIVATELÉ</p><h1 class="admin-head__title">Uživatelé <span class="admin-head__count"><?= (int) $total ?></span></h1></div>
   <form class="admin-search" method="get" action="<?= e(url('/admin/uzivatele')) ?>" role="search">
     <label class="visually-hidden" for="q">Hledat e-mail nebo jméno</label>
     <input class="field__input" id="q" name="q" type="search" value="<?= e($q) ?>" placeholder="Hledat e-mail nebo jméno">

@@ -3,7 +3,7 @@ $jobs = $result['jobs'] ?? [];
 $countryOptions = ['' => t('search.any_country')] + array_slice(country_options(false), 0, null, true);
 ?>
 <header class="page-intro">
-  <p class="eyebrow"><?= icon('hledani', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('search.title'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('hledani', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('search.title'))) ?></p>
   <h1 class="page-intro__title"><?= e(t('search.title')) ?></h1>
   <p class="page-intro__lede"><?= e(t('search.lede')) ?></p>
 </header>

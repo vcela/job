@@ -12,7 +12,8 @@ $href = url('/blog/' . $a['slug']);
   <a class="article-card__link" href="<?= e($href) ?>">
     <div class="article-card__media">
       <?php if ($a['cover_path']): ?>
-        <img src="<?= e($a['cover_path']) ?>" alt="<?= e($a['cover_alt'] ?? '') ?>" loading="lazy" decoding="async" width="800" height="450">
+        <?php $srcset = cover_srcset((string) $a['cover_path']); ?>
+        <img src="<?= e($a['cover_path']) ?>"<?php if ($srcset): ?> srcset="<?= e($srcset) ?>" sizes="<?= $featured ? '(min-width: 900px) 640px, 100vw' : '(min-width: 1100px) 400px, (min-width: 700px) 50vw, 100vw' ?>"<?php endif; ?> alt="<?= e($a['cover_alt'] ?? '') ?>" loading="lazy" decoding="async" width="800" height="450">
       <?php else: ?>
         <?= icon('blog', 'article-card__placeholder') ?>
       <?php endif; ?>

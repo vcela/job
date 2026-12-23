@@ -1,7 +1,7 @@
 .account {
   display: grid; gap: var(--grid-gap); max-width: 760px;
   &__panel { display: grid; gap: var(--sp-4); align-content: start; }
-  &__panel--danger { box-shadow: var(--out), inset 4px 0 0 var(--error); }
+  &__panel--danger { background-color: var(--surface); box-shadow: var(--out), inset 4px 0 0 var(--error); }
   &__status {
     margin: 0; font-weight: 600; color: var(--ink); display: flex; gap: var(--sp-2); align-items: center;
     &--on::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--success); flex: none; }

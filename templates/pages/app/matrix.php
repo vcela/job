@@ -48,7 +48,7 @@ foreach ($order as $i) {
 }
 ?>
 <header class="page-intro">
-  <p class="eyebrow"><?= icon('cesty', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('paths.title'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('cesty', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('paths.title'))) ?></p>
   <h1 class="page-intro__title"><?= e(t('matrix.title')) ?></h1>
   <p class="page-intro__lede"><?= e(t('matrix.lede')) ?> <a href="<?= e(url('/app/cesty')) ?>">← <?= e(t('form.back')) ?></a></p>
 </header>

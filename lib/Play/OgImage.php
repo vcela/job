@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace App\Play;
 
-/** 1200 × 630 share images drawn with GD: a dark card with the headline, the origami koi and the brand. */
+/** 1200 × 630 share images drawn with GD: a light card with the headline, the origami koi and the brand. */
 final class OgImage
 {
     private const W = 1200;
@@ -18,47 +18,60 @@ final class OgImage
      * @param string $eyebrow small caps line above the title
      * @param string $title big headline (wrapped to 3 lines)
      * @param list<array{0:string,1:int}> $bars optional label + 0–100 value rows
-     * @param int $level koi gilding 0–4, drawn as golden scales
+     * @param int $level koi gilding 0–4, drawn as golden scales; -1 hides them
      */
     public static function render(string $eyebrow, string $title, string $footer, array $bars = [], int $level = 0): string
     {
-        $bold = __DIR__ . '/fonts/montserrat-alternates-800.ttf';
-        $semi = __DIR__ . '/fonts/montserrat-alternates-600.ttf';
+        $bold = __DIR__ . '/fonts/bricolage-750.ttf';
+        $semi = __DIR__ . '/fonts/outfit-500.ttf';
         $im = imagecreatetruecolor(self::W, self::H);
         imagesavealpha($im, true);
-        $c = static fn(string $hex) => imagecolorallocate($im, hexdec(substr($hex, 1, 2)), hexdec(substr($hex, 3, 2)), hexdec(substr($hex, 5, 2)));
-        imagefill($im, 0, 0, $c('#e7eaef'));
-        self::rounded($im, 48, 48, 760, 582, 36, $c('#23262c'));
+        $c = static fn(string $hex, int $a = 0) => imagecolorallocatealpha($im, hexdec(substr($hex, 1, 2)), hexdec(substr($hex, 3, 2)), hexdec(substr($hex, 5, 2)), $a);
+        imagefill($im, 0, 0, $c('#f6f2ea'));
+        imagealphablending($im, true);
+        foreach ([['#ff6b4a', 1000, 100], ['#f7c948', 1120, 200], ['#13796d', 960, 300], ['#6a4fd6', 1090, 370]] as [$hex, $x, $y]) {
+            imagefilledellipse($im, $x, $y, 250, 250, $c($hex, 70));
+        }
+        self::rounded($im, 48, 48, 790, 582, 40, $c('#fffdf9'));
 
-        imagettftext($im, 20, 0, 96, 130, $c('#ffb800'), $semi, mb_strtoupper($eyebrow));
-        $size = mb_strlen($title) > 46 ? 44 : 54;
-        $y = 130 + $size + 34;
-        foreach (array_slice(self::wrap($title, $bold, $size, 600), 0, 3) as $line) {
-            imagettftext($im, $size, 0, 94, $y, $c('#eff2f6'), $bold, $line);
-            $y += (int) ($size * 1.28);
+        $label = mb_strtoupper($eyebrow);
+        $box = imagettfbbox(17, 0, $semi, $label);
+        self::rounded($im, 88, 92, 88 + 52 + $box[2] - $box[0], 136, 22, $c('#f6f2ea'));
+        imagefilledellipse($im, 113, 114, 12, 12, $c('#ff6b4a'));
+        imagettftext($im, 17, 0, 128, 121, $c('#15161a'), $semi, $label);
+        foreach ($bars ? [46, 40, 36, 32] : [56, 48, 42, 36] as $size) {
+            $lines = self::wrap($title, $bold, $size, 640);
+            if (count($lines) <= ($bars ? 2 : 3)) {
+                break;
+            }
+        }
+        $y = 150 + $size + 30;
+        foreach (array_slice($lines, 0, 3) as $line) {
+            imagettftext($im, $size, 0, 90, $y, $c('#15161a'), $bold, $line);
+            $y += (int) ($size * 1.2);
         }
         if ($bars) {
-            $y += 4;
-            foreach (array_slice($bars, 0, 4) as [$label, $value]) {
-                imagettftext($im, 18, 0, 96, $y + 18, $c('#b7bcc6'), $semi, $label);
-                self::rounded($im, 330, $y, 700, $y + 22, 11, $c('#3a3e46'));
+            $y += 6;
+            foreach (array_slice($bars, 0, 3) as [$label, $value]) {
+                imagettftext($im, 18, 0, 92, $y + 18, $c('#3b3d45'), $semi, $label);
+                self::rounded($im, 330, $y, 730, $y + 22, 11, $c('#eee7da'));
                 if ($value > 0) {
-                    self::rounded($im, 330, $y, 330 + (int) (370 * min(100, $value) / 100), $y + 22, 11, $c('#ffb800'));
+                    self::rounded($im, 330, $y, 330 + (int) (400 * min(100, $value) / 100), $y + 22, 11, $c('#f7c948'));
                 }
                 $y += 40;
             }
         }
-        imagettftext($im, 20, 0, 96, 548, $c('#b7bcc6'), $semi, $footer);
+        imagettftext($im, 19, 0, 92, 546, $c('#595b63'), $semi, $footer);
 
         $koi = imagecreatefrompng(__DIR__ . '/koi.png');
-        imagecopyresampled($im, $koi, 770, 150, 0, 0, 400, 333, imagesx($koi), imagesy($koi));
-        for ($i = 0; $i < 4; $i++) {
-            $col = $i < $level ? $c('#ffb800') : $c('#c6cbd4');
+        imagecopyresampled($im, $koi, 820, 110, 0, 0, 340, 283, imagesx($koi), imagesy($koi));
+        for ($i = 0; $level >= 0 && $i < 4; $i++) {
+            $col = $i < $level ? $c('#e3a90a') : $c('#d8d0c0');
             $cx = 900 + $i * 44;
-            imagefilledpolygon($im, [$cx, 488, $cx + 14, 502, $cx, 516, $cx - 14, 502], $col);
+            imagefilledpolygon($im, [$cx, 478, $cx + 14, 492, $cx, 506, $cx - 14, 492], $col);
         }
-        imagettftext($im, 30, 0, 820, 574, $c('#23262c'), $bold, 'Job Ikigai');
-        imagettftext($im, 16, 0, 822, 604, $c('#595e67'), $semi, 'czech-this.com/job');
+        imagettftext($im, 32, 0, 830, 566, $c('#15161a'), $bold, 'Job Ikigai');
+        imagettftext($im, 16, 0, 832, 596, $c('#595b63'), $semi, 'czech-this.com/job');
 
         ob_start();
         imagepng($im, null, 6);

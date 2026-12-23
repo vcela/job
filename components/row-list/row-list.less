@@ -10,7 +10,7 @@
   &__fields { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
     > .field:first-child { grid-column: span 2; @media (max-width: @bp-sm) { grid-column: auto; } } }
   &__remove {
-    width: 40px; height: 40px; margin-bottom: 3px; border-radius: 50%; box-shadow: var(--out-sm);
+    width: 40px; height: 40px; margin-bottom: 3px; border-radius: 50%; background-color: var(--surface); box-shadow: var(--out-sm);
     color: var(--muted); font-size: 22px; line-height: 1;
     &:hover { color: var(--error); }
     &:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 2px; }

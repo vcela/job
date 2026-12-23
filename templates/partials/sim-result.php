@@ -13,7 +13,7 @@ $months = static fn(?int $m): string => $m === null ? t('sim.never') : t('sim.mo
   </div>
 <?php else: $p = $result['profession']; ?>
   <div class="sim-summary panel panel--dark">
-    <p class="eyebrow eyebrow--on-dark">[ <?= e(mb_strtoupper(t('sim.to'))) ?> ]</p>
+    <p class="eyebrow eyebrow--on-dark"><?= e(mb_strtoupper(t('sim.to'))) ?></p>
     <h2 class="sim-summary__title"><?= e($p['name']) ?></h2>
     <p class="sim-summary__text"><?= e(t('sim.summary', ['h' => $result['hours_needed'], 'skill' => $p['skill'], 'target' => $money($result['target'])])) ?></p>
     <?php if ($result['stay_trend'] === 'decline' || $result['stay_trend'] === 'transform'): ?>

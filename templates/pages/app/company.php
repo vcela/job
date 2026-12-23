@@ -1,5 +1,5 @@
 <header class="page-intro">
-  <p class="eyebrow"><?= icon('firmy', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('companies.title'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('firmy', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('companies.title'))) ?></p>
   <h1 class="page-intro__title"><?= e($company['name']) ?></h1>
   <p class="page-intro__lede"><a href="<?= e(url('/app/firmy')) ?>">← <?= e(t('form.back')) ?></a></p>
 </header>

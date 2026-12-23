@@ -1,7 +1,7 @@
 @import (reference) '../../src/less/tokens.less';
 
 .radar-card {
-  position: relative; display: grid; align-content: start; gap: var(--sp-3); padding: var(--sp-5); border-radius: var(--r-lg); box-shadow: var(--out);
+  position: relative; display: grid; align-content: start; gap: var(--sp-3); padding: var(--sp-5); border-radius: var(--r-lg); background-color: var(--surface); box-shadow: var(--out);
   border-top: 6px solid var(--line); transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
   &:hover { transform: translateY(-2px); }
   &:focus-within { outline: 3px solid var(--accent-strong); outline-offset: 3px; }
@@ -9,7 +9,7 @@
   &--transform { border-top-color: var(--accent); }
   &--stable { border-top-color: #6d8fd6; }
   &--decline { border-top-color: var(--error); }
-  &__cat { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  &__cat { font-family: var(--font-label); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
   &__title { font-size: 19px; line-height: 1.25; }
   &__link { color: var(--ink); text-decoration: none; outline: none;
     &::after { content: ''; position: absolute; inset: 0; border-radius: inherit; } }

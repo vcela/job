@@ -3,7 +3,7 @@ $labels = ['signup' => 'Registrace', 'login' => 'Přihlášení', 'admin_login' 
 $top = max(1, ...array_map(static fn($f) => $f['n'], $funnel));
 ?>
 <header class="admin-head">
-  <div><p class="eyebrow">[ ANALYTIKA ]</p><h1 class="admin-head__title">Co lidé v Job Ikigai dělají</h1></div>
+  <div><p class="eyebrow">ANALYTIKA</p><h1 class="admin-head__title">Co lidé v Job Ikigai dělají</h1></div>
   <nav class="chips" aria-label="Období">
     <?php foreach ([7, 30, 90, 365] as $d): ?><a class="chip" href="<?= e(url('/admin/analytika')) ?>?dny=<?= $d ?>"<?= $d === $days ? ' aria-current="page"' : '' ?>><?= $d ?> dní</a><?php endforeach; ?>
   </nav>

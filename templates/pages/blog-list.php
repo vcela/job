@@ -1,6 +1,6 @@
 <?php use App\Core\Lang; $lang = Lang::current(); ?>
 <section class="page-head">
-  <p class="eyebrow"><?= icon('blog', 'eyebrow__icon') ?>[ BLOG ]</p>
+  <p class="eyebrow"><?= icon('blog', 'eyebrow__icon') ?>BLOG</p>
   <h1 class="page-head__title"><?= e(t('blog.h1')) ?></h1>
   <p class="page-head__lede"><?= e(t('blog.lede')) ?></p>
   <nav class="chips" aria-label="<?= e(t('blog.categories')) ?>">

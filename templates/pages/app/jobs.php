@@ -2,7 +2,7 @@
 $open = $errors !== [] || !empty($form['company_id']);
 ?>
 <header class="page-intro">
-  <p class="eyebrow"><?= icon('work', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('jobs.title'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('work', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('jobs.title'))) ?></p>
   <h1 class="page-intro__title"><?= e(t('jobs.title')) ?></h1>
   <p class="page-intro__lede"><?= e(t('jobs.lede')) ?></p>
 </header>

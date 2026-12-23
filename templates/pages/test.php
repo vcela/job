@@ -3,7 +3,7 @@ use App\Core\Lang;
 $L = Lang::current() === 'en' ? 'en' : 'cs';
 ?>
 <section class="page-head test-head">
-  <p class="eyebrow"><?= icon('koi', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('test.eyebrow'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('koi', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('test.eyebrow'))) ?></p>
   <h1 class="page-head__title"><?= e(t('test.h1')) ?></h1>
   <p class="page-head__lede"><?= e(t('test.lede')) ?></p>
 </section>

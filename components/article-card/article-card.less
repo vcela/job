@@ -4,16 +4,20 @@
   height: 100%;
   &__link {
     display: grid; grid-template-rows: auto 1fr; height: 100%; overflow: hidden;
-    border-radius: var(--r-lg); box-shadow: var(--out); color: inherit; text-decoration: none;
+    border-radius: var(--r-lg); background-color: var(--surface); box-shadow: var(--out); color: inherit; text-decoration: none;
     transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
-    &:hover { transform: translateY(-4px); box-shadow: var(--out-lg); color: inherit; }
+    &:hover { transform: translateY(-4px); background-color: var(--surface); box-shadow: var(--out-lg); color: inherit; }
     &:hover .article-card__more { color: var(--ink); gap: 10px; }
   }
-  &__media { display: grid; place-items: center; aspect-ratio: 16 / 9; background: var(--dark);
+  &__media { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; background: var(--accent-soft);
     img { width: 100%; height: 100%; object-fit: cover; } }
-  &__placeholder { width: 64px; height: 64px; opacity: .9; }
+  &__media:not(:has(img))::before, &__media:not(:has(img))::after { content: ''; position: absolute; width: 46%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); opacity: .45; }
+  &__media:not(:has(img))::before { left: -8%; bottom: -30%; }
+  &__media:not(:has(img))::after { right: -6%; top: -34%; background: var(--surface); opacity: .6; }
+  &__placeholder { position: relative; z-index: 1; width: 88px; height: 88px; transition: transform .5s var(--ease-pop); }
+  &__link:hover &__placeholder { transform: rotate(-8deg) scale(1.08); }
   &__body { display: grid; align-content: start; gap: var(--sp-2); padding: var(--sp-5); }
-  &__meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  &__meta { font-family: var(--font-label); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   &__title { font-size: 20px; line-height: 1.25; }
   &__perex { font-size: 15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   &__more { display: inline-flex; gap: 6px; margin-top: var(--sp-2); color: var(--ink); span { color: var(--orange); } font-weight: 700; font-size: 14px; transition: gap var(--dur), color var(--dur); }
@@ -24,3 +28,9 @@
   &--featured &__body { align-content: center; padding: var(--sp-6); }
   &--featured &__title { font-size: clamp(24px, 2.6vw, 34px); }
 }
+
+// Placeholder covers cycle through the four ikigai colours.
+.article-card:nth-child(4n+1) .article-card__media { background: var(--coral-soft); &::before { background: var(--coral); } }
+.article-card:nth-child(4n+3) .article-card__media { background: var(--teal-soft); &::before { background: var(--teal); } }
+.article-card:nth-child(4n+4) .article-card__media { background: var(--plum-soft); &::before { background: var(--plum); } }
+

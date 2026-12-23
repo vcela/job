@@ -1,5 +1,5 @@
 <section class="page-head">
-  <p class="eyebrow"><?= icon('koi', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('test.result_title'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('koi', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('test.result_title'))) ?></p>
   <h1 class="page-head__title"><?= e(t('test.you_are')) ?> <?= e(implode(' + ', array_map([\App\Guide\Quizzes::class, 'typeName'], str_split(substr($result['code'], 0, 2))))) ?></h1>
   <p class="page-head__lede"><?= e(t('test.result_lede')) ?></p>
 </section>

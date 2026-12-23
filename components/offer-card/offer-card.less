@@ -1,10 +1,10 @@
 .offer-list { display: grid; gap: var(--sp-4); padding: 0; list-style: none; }
 .offer-card {
-  display: grid; gap: var(--sp-2); padding: var(--sp-5); border-radius: var(--r-lg); box-shadow: var(--out); min-width: 0;
+  display: grid; gap: var(--sp-2); padding: var(--sp-5); border-radius: var(--r-lg); background-color: var(--surface); box-shadow: var(--out); min-width: 0;
   &__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); }
   &__title { font-size: 18px; overflow-wrap: anywhere;
     a { color: var(--ink); text-decoration: none; &:hover { text-decoration: underline; } } }
-  &__score { flex: none; padding: 4px 12px; border-radius: var(--r-pill); font-family: var(--font-mono); font-size: 13px; font-weight: 600;
+  &__score { flex: none; padding: 4px 12px; border-radius: var(--r-pill); font-family: var(--font-label); font-size: 13px; font-weight: 600;
     &--high { background: #d6f2e3; color: #1d5c3f; }
     &--mid { background: var(--accent-soft); color: var(--accent-text); }
     &--low { background: var(--line); color: var(--text); } }

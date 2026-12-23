@@ -5,7 +5,7 @@ for ($h = 0; $h < 24; $h++) {
 }
 ?>
 <header class="page-intro">
-  <p class="eyebrow"><?= icon('notifikace', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('notify.title'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('notifikace', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('notify.title'))) ?></p>
   <h1 class="page-intro__title"><?= e(t('notify.title')) ?></h1>
   <p class="page-intro__lede"><?= e(t('notify.lede')) ?></p>
 </header>

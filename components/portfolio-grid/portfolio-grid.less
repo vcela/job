@@ -1,12 +1,12 @@
 .portfolio-grid {
   display: grid; gap: var(--grid-gap); padding: 0; list-style: none;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  &__item { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--sp-3); min-width: 0; padding: var(--sp-3); border-radius: var(--r-lg); box-shadow: var(--out); }
+  &__item { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--sp-3); min-width: 0; padding: var(--sp-3); border-radius: var(--r-lg); background-color: var(--surface); box-shadow: var(--out); }
   &__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-md); background: var(--line); }
   &__body { display: grid; gap: var(--sp-2); padding: 0 var(--sp-2) var(--sp-2); }
   &__level {
     justify-self: start; padding: 3px 10px; border-radius: var(--r-pill);
-    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
+    font-family: var(--font-label); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
     &--pro { background: var(--dark); color: var(--on-dark); }
     &--learning { background: var(--accent-soft); color: var(--accent-text); }
   }

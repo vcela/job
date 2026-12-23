@@ -5,7 +5,7 @@ use App\Radar\Radar;
 $shown = array_sum(array_map('count', $groups));
 ?>
 <section class="page-head">
-  <p class="eyebrow"><?= icon('radar', 'eyebrow__icon') ?>[ AI RADAR ]</p>
+  <p class="eyebrow"><?= icon('radar', 'eyebrow__icon') ?>AI RADAR</p>
   <h1 class="page-head__title"><?= e(t('radar.h1')) ?></h1>
   <p class="page-head__lede"><?= e(t('radar.lede')) ?></p>
   <p class="radar-meta"><?= e(t('radar.count', ['n' => $total, 'date' => format_date(Radar::REVIEWED)])) ?> · <a href="#metodika"><?= e(t('radar.method_title')) ?></a></p>

@@ -1,5 +1,5 @@
 <section class="auth-card">
-  <p class="eyebrow"><?= icon('koi', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('account.2fa_short'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('koi', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('account.2fa_short'))) ?></p>
   <h1 class="auth-card__title"><?= e(t('account.2fa_login_title')) ?></h1>
   <p class="auth-card__lede"><?= e(t('account.2fa_login_p')) ?></p>
   <form method="post" action="<?= e(url('/prihlaseni/overeni')) ?>" class="form">

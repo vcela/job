@@ -1,7 +1,7 @@
 <?php
 $labels = ['searches' => 'Uložená hledání', 'companies' => 'Firmy s kariérním feedem', 'tracker' => 'Připomínky trackeru', 'push' => 'Odeslané push', 'digest' => 'E-mailové souhrny', 'prune' => 'Smazané staré nabídky', 'ms' => 'Doba běhu (ms)', 'skipped' => 'Přeskočeno'];
 ?>
-<header class="admin-head"><div><p class="eyebrow">[ F3 ]</p><h1 class="admin-head__title">Zdroje a upozornění</h1></div></header>
+<header class="admin-head"><div><p class="eyebrow">F3</p><h1 class="admin-head__title">Zdroje a upozornění</h1></div></header>
 
 <?php if ($fake): ?><p class="notice">Testovací režim (<code>feeds.fake</code>): zdroje se nevolají, odpovědi jsou z <code>tools/fake/feeds/</code>.</p><?php endif; ?>
 

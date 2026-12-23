@@ -6,7 +6,7 @@ foreach ($companies as $c) {
 $total = array_sum(array_map('count', $board));
 ?>
 <header class="page-intro">
-  <p class="eyebrow"><?= icon('tracker', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('tracker.title'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('tracker', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('tracker.title'))) ?></p>
   <h1 class="page-intro__title"><?= e(t('tracker.title')) ?></h1>
   <p class="page-intro__lede"><?= e(t('tracker.lede')) ?></p>
 </header>

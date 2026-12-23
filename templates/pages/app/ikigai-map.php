@@ -1,6 +1,6 @@
 <?php use App\Repos\Ikigai; $refl = array_filter($ik['reflections'] ?? []); ?>
 <header class="page-intro">
-  <p class="eyebrow"><?= icon('ikigai', 'eyebrow__icon') ?>[ IKIGAI ]</p>
+  <p class="eyebrow"><?= icon('ikigai', 'eyebrow__icon') ?>IKIGAI</p>
   <h1 class="page-intro__title"><?= e(t('ikigai.map_title')) ?></h1>
   <p class="page-intro__lede"><?= e(t('ikigai.map_lede')) ?></p>
   <a class="btn btn--ghost btn--sm page-intro__action" href="<?= e(url('/app/ikigai/krok/1')) ?>"><?= e(t('ikigai.edit')) ?></a>

@@ -30,7 +30,7 @@ for ($i = 1; $i <= 4; $i++) {
 <section class="hero">
   <div class="hero__glow" aria-hidden="true"></div>
   <div class="hero__text">
-    <p class="eyebrow eyebrow--pill"><span class="eyebrow__dot" aria-hidden="true"></span><?= e(mb_strtoupper(t('home.eyebrow'))) ?></p>
+    <p class="eyebrow eyebrow--pill"><?= e(mb_strtoupper(t('home.eyebrow'))) ?></p>
     <h1 class="hero__title"><?= e(t('home.h1_a')) ?> <em><?= e(t('home.h1_em')) ?></em> <?= e(t('home.h1_b')) ?></h1>
     <p class="hero__lede"><?= e(t('home.lede')) ?></p>
     <div class="hero__actions">
@@ -38,9 +38,14 @@ for ($i = 1; $i <= 4; $i++) {
       <a class="btn btn--ghost" href="<?= e(url('/ai-radar')) ?>"><?= icon('radar', 'btn__icon') ?><?= e(t('home.cta_secondary')) ?></a>
     </div>
     <p class="hero__trust"><span class="dot dot--ok" aria-hidden="true"></span><?= e(t('home.trust')) ?></p>
+    <dl class="hero__stats">
+      <div class="hero__stat"><dt><?= e(t('home.stat_radar')) ?></dt><dd><?= count(App\Radar\Radar::all()) ?></dd></div>
+      <div class="hero__stat"><dt><?= e(t('home.stat_countries')) ?></dt><dd><?= count(App\Relocate\Relocate::codes()) ?></dd></div>
+      <div class="hero__stat"><dt><?= e(t('home.stat_test')) ?></dt><dd>3<small>min</small></dd></div>
+    </dl>
   </div>
   <div class="hero__visual reveal">
-    <p class="eyebrow">[ <?= e(mb_strtoupper(t('home.ikigai_eyebrow'))) ?> ]</p>
+    <p class="eyebrow"><?= e(mb_strtoupper(t('home.ikigai_eyebrow'))) ?></p>
     <?= component('ikigai-diagram', ['interactive' => true, 'koi' => true]) ?>
   </div>
 </section>
@@ -57,7 +62,7 @@ for ($i = 1; $i <= 4; $i++) {
 <section class="section">
   <div class="test-teaser reveal" data-koi-click="jump">
     <div class="test-teaser__text">
-      <p class="eyebrow eyebrow--on-dark">[ <?= e(mb_strtoupper(t('home.test_eyebrow'))) ?> ]</p>
+      <p class="eyebrow eyebrow--on-dark"><?= e(mb_strtoupper(t('home.test_eyebrow'))) ?></p>
       <h2 class="test-teaser__title"><?= e(t('home.test_h2')) ?></h2>
       <p class="test-teaser__lede"><?= e(t('home.test_p')) ?></p>
       <ul class="test-teaser__types" aria-hidden="true">
@@ -136,7 +141,7 @@ for ($i = 1; $i <= 4; $i++) {
 <section class="section">
   <div class="cta-panel" data-koi-click="jump">
     <?= component('koi', ['class' => 'cta-panel__koi']) ?>
-    <p class="eyebrow eyebrow--on-accent">[ <?= e(mb_strtoupper(t('home.cta_eyebrow'))) ?> ]</p>
+    <p class="eyebrow eyebrow--on-accent"><?= e(mb_strtoupper(t('home.cta_eyebrow'))) ?></p>
     <h2 class="cta-panel__title"><?= e(t('home.cta_h2')) ?></h2>
     <a class="btn btn--primary" href="<?= e(url('/registrace')) ?>"><?= e(t('home.cta_button')) ?></a>
   </div>

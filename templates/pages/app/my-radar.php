@@ -1,5 +1,5 @@
 <header class="page-intro">
-  <p class="eyebrow"><?= icon('radar', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('myradar.title'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('radar', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('myradar.title'))) ?></p>
   <h1 class="page-intro__title"><?= e(t('myradar.title')) ?></h1>
   <p class="page-intro__lede"><?= e(t('myradar.lede')) ?> <a href="<?= e(url('/ai-radar')) ?>"><?= e(t('myradar.all')) ?></a></p>
 </header>

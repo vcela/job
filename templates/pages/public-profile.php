@@ -23,7 +23,7 @@ $nick = $pp['nick'];
     <span class="pub-avatar pub-avatar--lg pub-avatar--empty" aria-hidden="true"><?= icon('profil-verejny', 'pub-avatar__icon') ?></span>
     <?php endif; ?>
     <div class="pub-hero__text">
-      <p class="eyebrow"><?= icon('profil-verejny', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('pub.public_eyebrow'))) ?> ]</p>
+      <p class="eyebrow"><?= icon('profil-verejny', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('pub.public_eyebrow'))) ?></p>
       <h1 class="pub-hero__name"><?= e($name) ?></h1>
       <?php if (!empty($p['headline'])): ?><p class="pub-hero__headline"><?= e($p['headline']) ?></p><?php endif; ?>
       <?php if ($pp['intro']): ?><p class="pub-hero__intro"><?= nl2br(e($pp['intro'])) ?></p><?php endif; ?>

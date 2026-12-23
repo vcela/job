@@ -1,6 +1,6 @@
 <?php $labels = ['draft' => 'Koncept', 'scheduled' => 'Naplánováno', 'published' => 'Zveřejněno']; ?>
 <header class="admin-head">
-  <div><p class="eyebrow">[ ČLÁNKY ]</p><h1 class="admin-head__title">Články</h1></div>
+  <div><p class="eyebrow">ČLÁNKY</p><h1 class="admin-head__title">Články</h1></div>
   <div class="admin-head__actions">
     <?php if (glob(ROOT . '/content/blog/*.json')): ?>
     <form method="post" action="<?= e(url('/admin/clanky/import')) ?>"><?= csrf_field() ?><button class="btn btn--ghost btn--sm" type="submit">Zveřejnit připravené články</button></form>

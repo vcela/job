@@ -1,7 +1,7 @@
 @import (reference) '../../src/less/tokens.less';
 
 .app-shell {
-  display: grid; grid-template-columns: 252px minmax(0, 1fr); min-height: 100vh;
+  display: grid; grid-template-columns: 270px minmax(0, 1fr); min-height: 100vh;
   @media (max-width: (@bp-md - 1)) { grid-template-columns: minmax(0, 1fr); }
   &__main { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--sp-5); padding: var(--sp-6) clamp(18px, 3vw, 48px) var(--sp-8); max-width: 1240px; }
 }
@@ -9,27 +9,31 @@
 .app-nav {
   min-width: 0;
   display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-5) var(--sp-4);
-  box-shadow: 6px 0 20px -14px var(--nd);
-  @media (min-width: @bp-md) { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  @media (min-width: @bp-md) { position: sticky; top: 14px; height: calc(100vh - 28px); margin: 14px 0 14px 14px; overflow-y: auto; scrollbar-width: thin;
+    border-radius: var(--r-xl); background-color: var(--surface); box-shadow: var(--out); }
+  @media (max-width: (@bp-md - 1)) { background-color: var(--surface); box-shadow: 0 10px 30px -24px rgba(21, 22, 26, .5); }
   @media (max-width: (@bp-md - 1)) { gap: var(--sp-3); padding: var(--sp-4) var(--gutter) var(--sp-3); }
-  &__brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 20px; font-weight: 800; text-decoration: none; }
+  &__brand { display: flex; align-items: center; gap: 10px; padding: 0 6px; color: var(--ink); font-family: var(--font-head); font-size: 21px; font-weight: 750; letter-spacing: -.02em; text-decoration: none; }
   &__mark { width: 32px; height: 32px; }
   &__nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; min-width: 0;
     @media (max-width: (@bp-md - 1)) { display: flex; gap: 4px; overflow-x: auto; padding: 4px; margin: -4px; scroll-snap-type: x proximity; } }
   &__list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none;
     @media (max-width: (@bp-md - 1)) { display: contents; } }
   &__link { display: flex; align-items: center; gap: 12px; min-height: 42px; scroll-snap-align: start; padding: 0 14px; border-radius: var(--r-md); color: var(--text); font-weight: 600; text-decoration: none; white-space: nowrap;
-    &:hover { color: var(--ink); box-shadow: var(--out-sm); }
-    &[aria-current='page'] { color: var(--ink); box-shadow: var(--inset); } }
-  &__icon { width: 24px; height: 24px; flex: none; }
-  &__group { margin: var(--sp-3) 0 2px; padding: 0 14px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    border-radius: var(--r-pill); padding: 0 14px 0 6px; transition: background-color var(--dur), color var(--dur);
+    &:hover { color: var(--ink); background-color: var(--bg-2); }
+    &[aria-current='page'] { color: var(--on-dark); background-color: var(--dark); }
+    &[aria-current='page'] .app-nav__icon { background: var(--surface); } }
+  &__icon { width: 32px; height: 32px; padding: 4px; flex: none; border-radius: 50%; transition: transform .4s var(--ease-pop); }
+  &__link:hover &__icon { transform: rotate(-8deg); }
+  &__group { margin: var(--sp-3) 0 2px; padding: 0 14px; font-family: var(--font-label); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
     @media (max-width: (@bp-md - 1)) { display: none; } }
-  &__brand-accent { color: var(--orange); font-weight: 800; }
-  &__count { margin-left: auto; min-width: 22px; padding: 1px 7px; border-radius: var(--r-pill); background: var(--accent); color: var(--accent-ink); font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-align: center; }
+  &__brand-accent { color: inherit; background: linear-gradient(transparent 58%, var(--accent) 58%, var(--accent) 92%, transparent 92%); }
+  &__count { margin-left: auto; min-width: 22px; padding: 1px 7px; border-radius: var(--r-pill); background: var(--accent); color: var(--accent-ink); font-family: var(--font-label); font-size: 11px; font-weight: 600; text-align: center; }
   &__foot { display: grid; gap: var(--sp-2); margin-top: auto;
     @media (max-width: (@bp-md - 1)) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } }
-  &__lang { justify-self: start; font-family: var(--font-mono); font-size: 13px; font-weight: 600; }
+  &__lang { justify-self: start; font-family: var(--font-label); font-size: 13px; font-weight: 600; }
   &__site { font-size: 14px; }
-  &__user { font-family: var(--font-mono); font-size: 11px; word-break: break-all;
+  &__user { font-family: var(--font-label); font-size: 11px; word-break: break-all;
     @media (max-width: (@bp-md - 1)) { display: none; } }
 }

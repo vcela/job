@@ -12,7 +12,7 @@ $identity = static function () use ($hasPassword, $acct): string {
 };
 ?>
 <header class="page-intro">
-  <p class="eyebrow"><?= icon('uzivatele', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('account.title'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('uzivatele', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('account.title'))) ?></p>
   <h1 class="page-intro__title"><?= e(t('account.title')) ?></h1>
   <p class="page-intro__lede"><?= e(t('account.lede', ['email' => $acct['email']])) ?></p>
 </header>

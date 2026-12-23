@@ -1,5 +1,5 @@
 <header class="page-intro">
-  <p class="eyebrow"><?= icon('cv', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('aidocs.title'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('cv', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('aidocs.title'))) ?></p>
   <h1 class="page-intro__title"><?= e(t('aidocs.title')) ?></h1>
   <p class="page-intro__lede"><?= e(t('aidocs.lede')) ?></p>
 </header>

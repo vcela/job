@@ -5,7 +5,7 @@ $circles = ['love', 'good_at', 'world_needs', 'paid_for'];
 $empty = !array_filter($bands);
 ?>
 <header class="page-intro">
-  <p class="eyebrow"><?= icon('cesty', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('paths.title'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('cesty', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('paths.title'))) ?></p>
   <h1 class="page-intro__title"><?= e(t('paths.title')) ?></h1>
   <p class="page-intro__lede"><?= e(t('paths.lede')) ?></p>
 </header>

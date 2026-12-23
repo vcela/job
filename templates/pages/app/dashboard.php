@@ -11,7 +11,7 @@ $filled = count(array_filter($levels));
 $trackerTotal = array_sum($trackerCounts);
 ?>
 <header class="page-intro">
-  <p class="eyebrow"><?= icon('home', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('app.title'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('home', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('app.title'))) ?></p>
   <h1 class="page-intro__title"><?= e(t('app.hello', ['name' => $name !== '' ? ', ' . $name : ''])) ?></h1>
   <p class="page-intro__lede"><?= e(t('dash.lede')) ?></p>
 </header>

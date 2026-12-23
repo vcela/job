@@ -6,7 +6,7 @@ $total = count($o['keywords'] ?? []);
 $again = url('/app/prizpusobit') . '?kind=cover_letter' . ($doc['job_id'] ? '&job=' . (int) $doc['job_id'] : '');
 ?>
 <header class="page-intro">
-  <p class="eyebrow"><?= icon('cv', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('aidocs.kind_cv_tailor'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('cv', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('aidocs.kind_cv_tailor'))) ?></p>
   <h1 class="page-intro__title"><?= e($doc['title']) ?></h1>
   <p class="page-intro__lede"><a href="<?= e(url('/app/prizpusobit')) ?>">← <?= e(t('aidocs.back')) ?></a></p>
   <a class="btn btn--accent page-intro__action" href="<?= e(url('/app/cv/dokument') . '?ai=' . (int) $doc['id']) ?>"><?= e(t('aidocs.open_pdf')) ?></a>

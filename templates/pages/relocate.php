@@ -3,7 +3,7 @@ use App\Core\Auth;
 use App\Relocate\Relocate;
 ?>
 <section class="page-head">
-  <p class="eyebrow">[ <?= e(mb_strtoupper(t('relo.eyebrow'))) ?> ]</p>
+  <p class="eyebrow"><?= e(mb_strtoupper(t('relo.eyebrow'))) ?></p>
   <h1 class="page-head__title"><?= e(t('relo.h1')) ?></h1>
   <p class="page-head__lede"><?= e(t('relo.lede')) ?></p>
   <p class="relo-note"><?= e(t('relo.updated', ['date' => format_date(Relocate::REVIEWED)])) ?></p>

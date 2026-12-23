@@ -1,5 +1,5 @@
 // Service worker for /job/: cache-first for static assets, network-first for pages.
-const VERSION = 'job-v2';
+const VERSION = 'job-v3';
 const ASSETS = `${VERSION}-assets`;
 const PAGES = `${VERSION}-pages`;
 

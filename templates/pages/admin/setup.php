@@ -1,5 +1,5 @@
 <section class="auth-card">
-  <p class="eyebrow">[ INSTALACE ]</p>
+  <p class="eyebrow">INSTALACE</p>
   <h1 class="auth-card__title">První administrátor</h1>
   <?php if ($ran): ?><p class="notice">Databáze připravena: <?= e(implode(', ', $ran)) ?></p><?php endif; ?>
   <?php if ($error): ?><p class="flash__item flash__item--error" role="alert"><?= e($error) ?></p><?php endif; ?>

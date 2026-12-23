@@ -2,7 +2,7 @@
 $today = date('Y-m-d');
 ?>
 <header class="page-intro">
-  <p class="eyebrow"><?= icon('cil', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('goal.title'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('cil', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('goal.title'))) ?></p>
   <h1 class="page-intro__title"><?= e($goal ? $goal['title'] : t('goal.title')) ?></h1>
   <p class="page-intro__lede"><?= e($goal ? ($goal['why'] ?: t('goal.lede')) : t('goal.lede')) ?></p>
 </header>

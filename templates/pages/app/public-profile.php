@@ -13,7 +13,7 @@ $checked = static fn(bool $c): string => $c ? ' checked' : '';
 $err = static fn(string $f): string => isset($errors[$f]) ? ' aria-invalid="true" aria-describedby="' . $f . '-err"' : '';
 ?>
 <header class="page-intro">
-  <p class="eyebrow"><?= icon('profil-verejny', 'eyebrow__icon') ?>[ <?= e(mb_strtoupper(t('pub.eyebrow'))) ?> ]</p>
+  <p class="eyebrow"><?= icon('profil-verejny', 'eyebrow__icon') ?><?= e(mb_strtoupper(t('pub.eyebrow'))) ?></p>
   <h1 class="page-intro__title"><?= e(t('pub.title')) ?></h1>
   <p class="page-intro__lede"><?= e(t('pub.lede')) ?></p>
   <p class="pub-status">

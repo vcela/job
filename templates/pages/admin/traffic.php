@@ -125,7 +125,7 @@ $self = url('/admin/navstevnost');
 ?>
 <header class="admin-head">
   <div>
-    <p class="eyebrow">[ NÁVŠTĚVNOST ]</p>
+    <p class="eyebrow">NÁVŠTĚVNOST</p>
     <h1 class="admin-head__title">Statistiky návštěv</h1>
     <p class="traffic__range"><?= e($date($report->from)) ?> – <?= e($date($report->to)) ?><?php if ($p !== null): ?> · srovnání s <?= e($date($report->prevFrom)) ?> – <?= e($date($report->prevTo)) ?><?php endif; ?></p>
   </div>

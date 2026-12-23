@@ -8,7 +8,7 @@ $blocks = ['permit', 'language_need', 'register', 'health', 'tax', 'quals'];
 <article class="relo-page">
   <header class="relo-hero">
     <div class="relo-hero__intro">
-      <p class="eyebrow">[ <?= e(mb_strtoupper(t('relo.eyebrow'))) ?> · <?= e($c['short']) ?> ]</p>
+      <p class="eyebrow"><?= e(t('relo.eyebrow')) ?> · <?= e($c['short']) ?></p>
       <h1 class="page-head__title"><?= e(t('relo.detail_h1', ['name' => $c['name']])) ?></h1>
       <p class="page-head__lede"><?= e($c['summary']) ?></p>
       <p class="relo-hero__badges"><span class="relo-hero__access relo-hero__access--<?= e($c['access']) ?>"><?= e(t('relo.access_' . $c['access'])) ?></span><span class="relo-hero__lang"><?= e(t('relo.languages')) ?>: <?= e($c['languages']) ?></span></p>

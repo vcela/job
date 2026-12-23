@@ -14,7 +14,7 @@ $pair = [$a, $b];
 ?>
 <div class="relo-page relo-page--app">
   <header class="page-intro">
-    <p class="eyebrow">[ <?= e(mb_strtoupper(t('relo.eyebrow'))) ?> ]</p>
+    <p class="eyebrow"><?= e(mb_strtoupper(t('relo.eyebrow'))) ?></p>
     <h1 class="page-intro__title"><?= e(t('relo.app_h1')) ?></h1>
     <p class="page-intro__lede"><?= e(t($me['targets'] ? 'relo.app_lede' : 'relo.app_lede_empty')) ?></p>
   </header>
